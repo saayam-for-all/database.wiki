@@ -21,16 +21,16 @@ rolreplication | Can the role initiate replication? |
 rolbypassrls | Can bypass row-level security policies? |
 ### 1. Export Current User Roles:
 We need a baseline to know who currently has access and assess if it's appropriate. Query the Ireland DB to get a list of all users and their current roles (especially those with admin access).
--- List all roles and their attributes
-SELECT
-rolname AS role_name,
-rolsuper AS is_superuser,
-rolcreaterole AS can_create_roles,
-rolcreatedb AS can_create_db,
-rolreplication AS replication,
-rolbypassrls AS bypass_rls
-FROM pg_roles
-ORDER BY rolname;
+* -- List all roles and their attributes
+* SELECT
+* rolname AS role_name,
+* rolsuper AS is_superuser,
+* rolcreaterole AS can_create_roles,
+* rolcreatedb AS can_create_db,
+* rolreplication AS replication,
+* rolbypassrls AS bypass_rls
+* FROM pg_roles
+* ORDER BY rolname;
 One way, PgAdmin, after getting results from the query tool, click download.
 ### 2. Prepare a Stakeholder Communication Plan:
 People might have admin access for legacy reasons. Direct communication helps validate necessity, avoids confusion, and promotes transparency. Notify team leads and users that a role-based access cleanup is in progress. Share the current list with them. Make use of mail and normal messages.
