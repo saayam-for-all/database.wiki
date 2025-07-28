@@ -11,6 +11,7 @@ pg_roles is a predefined system catalog view.
 It is available in every PostgreSQL database by default.
 It’s a read-only view, so you can query it but not modify it directly.
 |Column Name | Description |
+| ------------- | ------------- |
 |rolname | Name of the role (user/group) |
 |rolsuper | Boolean - Is the role a superuser? |
 |rolcreaterole | Can the role create other roles? |
