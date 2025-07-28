@@ -80,10 +80,12 @@ Maintain a record of:
 - Who has what role
 - Approval timestamps
 - Review dates
-For audit trails and future access reviews. Sample below:
-| Username | Role Assigned | Approved By | Access Type| Review Date |
-| ------------- | ------------- |------------- | ------------- |------------- |
-| abc_user | db_admin | PallaviC | Permanent | 2025-09-01 |
+For audit trails and future access reviews. <br>
+Sample below: <br>
+| Username  | Role Assigned | Approved By | Access Type | Review Date |
+|-----------|---------------|--------------|-------------|-------------|
+| abc_user  | db_admin      | PallaviC     | Permanent   | 2025-09-01  |
+
 ### 9. Schedule Regular Access Reviews
 Set up a quarterly review of all user roles: every 3 or 6 months.
 10. Monitor & Audit Log Access
