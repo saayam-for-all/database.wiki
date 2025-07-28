@@ -1,4 +1,3 @@
-## Role-Based Authentication Procedure for RDBMS Ireland Region
 ### Objective:
 Implement a method of role-based authentication for the Ireland DB by identifying and granting admin privileges only to the necessary users, and removing them from others.
 ### Requirements:
@@ -11,14 +10,14 @@ control.
 pg_roles is a predefined system catalog view.
 It is available in every PostgreSQL database by default.
 It’s a read-only view, so you can query it but not modify it directly.
-> > > Column Name Description
-> > > rolname Name of the role (user/group)
-> > > rolsuper Boolean - Is the role a superuser?
-> > > rolcreaterole Can the role create other roles?
-> > > rolcreatedb Can the role create databases?
-> > > rolcanlogin Can the role log in?
-> > > rolreplication Can the role initiate replication?
-> > > rolbypassrls Can bypass row-level security policies?
+|Column Name | Description |
+|rolname | Name of the role (user/group) |
+|rolsuper | Boolean - Is the role a superuser? |
+|rolcreaterole | Can the role create other roles? |
+|rolcreatedb | Can the role create databases? |
+|rolcanlogin | Can the role log in? |
+rolreplication | Can the role initiate replication? |
+rolbypassrls | Can bypass row-level security policies? |
 1. Export Current User Roles:
 We need a baseline to know who currently has access and assess if it's appropriate.
 Query the Ireland DB to get a list of all users and their current roles (especially those
