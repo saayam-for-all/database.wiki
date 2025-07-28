@@ -82,8 +82,8 @@ Maintain a record of:
 - Review dates
 For audit trails and future access reviews. <br>
 Sample below: <br>
-| Username  | Role Assigned | Approved By | Access Type | Review Date |
-|-----------|---------------|--------------|-------------|-------------|
+| Username  | Role Assigned | Approved By | Access Type | Review Date |<br>
+|-----------|---------------|--------------|-------------|-------------|<br>
 | abc_user  | db_admin      | PallaviC     | Permanent   | 2025-09-01  |
 
 ### 9. Schedule Regular Access Reviews
