@@ -178,3 +178,8 @@ Using GUI tools like pgAdmin, DBeaver, or DataGrip:<br>
 > Username: first_last<br>
 > Password: 'StrongPassword123!'<br>
 > SSL: require or prefer<br>
+
+# Review & Final Method Implementation
+Right now, <br>
+The IAM authentication is tested on the Ireland Region only.
+And, database roles are created for the Virginia region, for developers from different teams to work on.
