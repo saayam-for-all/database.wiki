@@ -62,7 +62,7 @@ To enforce least-privilege access and reduce security risks.<br>
 `– Grant admin rights to user 'user_abc' only if necessary:`<br>
 `ALTER ROLE user_abc WITH SUPERUSER CREATEDB CREATEROLE;`<br>
 ### 7. Implement Role-Based Groups (Recommended):
-Create roles/groups like db_admin, read_only, analyst, etc., and assign users to those. Easier to manage access levels without updating individual users every time.
+Create roles/groups like db_admin, read_only, analyst, etc., and assign users to those. Easier to manage access levels without updating individual users every time.<br>
 Create roles:<br>
 `-- Admin Role`<br>
 `CREATE ROLE db_admin NOINHERIT;`<br>
@@ -82,7 +82,7 @@ Maintain a record of:
 - Review dates
 For audit trails and future access reviews. Sample below:
 | Username | Role Assigned | Approved By | Access Type| Review Date |
-| ------------- | ------------- |------------- | ------------- |------------- |------------- |
+| ------------- | ------------- |------------- | ------------- |------------- |
 | abc_user | db_admin | PallaviC | Permanent | 2025-09-01 |
 ### 9. Schedule Regular Access Reviews
 Set up a quarterly review of all user roles: every 3 or 6 months.
