@@ -54,27 +54,27 @@ If temporary, specify the end date: __________
 Review all requests and role decisions with relevant stakeholders (tech leads, managers). Prevents unauthorized or overprivileged access and provides accountability.
 ### 6. Update Roles in the Ireland DB:
 Revoke admin privileges from users not requiring them. Grant admin privileges to approved users only.
-To enforce least-privilege access and reduce security risks.
-`-- Revoke admin:`
-`REVOKE ALL PRIVILEGES ON DATABASE ireland_db FROM user_xyz;`
-`-- Grant admin (as per system setup):`
-`GRANT ALL PRIVILEGES ON DATABASE ireland_db TO user_abc;`
-`– Grant admin rights to user 'user_abc' only if necessary:`
-`ALTER ROLE user_abc WITH SUPERUSER CREATEDB CREATEROLE;`
+To enforce least-privilege access and reduce security risks.<br>
+`-- Revoke admin:`<br>
+`REVOKE ALL PRIVILEGES ON DATABASE ireland_db FROM user_xyz;`<br>
+`-- Grant admin (as per system setup):`<br>
+`GRANT ALL PRIVILEGES ON DATABASE ireland_db TO user_abc;`<br>
+`– Grant admin rights to user 'user_abc' only if necessary:`<br>
+`ALTER ROLE user_abc WITH SUPERUSER CREATEDB CREATEROLE;`<br>
 ### 7. Implement Role-Based Groups (Recommended):
 Create roles/groups like db_admin, read_only, analyst, etc., and assign users to those. Easier to manage access levels without updating individual users every time.
-Create roles:
-`-- Admin Role`
-`CREATE ROLE db_admin NOINHERIT;`
-`-- Read-only Role`
-`CREATE ROLE db_readonly NOINHERIT;`
-`-- Grant privileges to the roles`
-`GRANT ALL PRIVILEGES ON DATABASE ireland_db TO db_admin;`
-`GRANT CONNECT ON DATABASE ireland_db TO db_readonly;`
-Assign Users to Roles:
-`-- Assign user to role`
-`GRANT db_admin TO user_abc;`
-`GRANT db_readonly TO user_xyz;`
+Create roles:<br>
+`-- Admin Role`<br>
+`CREATE ROLE db_admin NOINHERIT;`<br>
+`-- Read-only Role`<br>
+`CREATE ROLE db_readonly NOINHERIT;`<br>
+`-- Grant privileges to the roles`<br>
+`GRANT ALL PRIVILEGES ON DATABASE ireland_db TO db_admin;`<br>
+`GRANT CONNECT ON DATABASE ireland_db TO db_readonly;`<br>
+Assign Users to Roles:<br>
+`-- Assign user to role`<br>
+`GRANT db_admin TO user_abc;`<br>
+`GRANT db_readonly TO user_xyz;`<br>
 ### 8. Document Role Assignments
 Maintain a record of:
 - Who has what role
@@ -82,14 +82,14 @@ Maintain a record of:
 - Review dates
 For audit trails and future access reviews. Sample below:
 | Username | Role Assigned | Approved By | Access Type| Review Date |
-| ------------- | ------------- |------------- | ------------- |------------- |
+| ------------- | ------------- |------------- | ------------- |------------- |------------- |
 | abc_user | db_admin | PallaviC | Permanent | 2025-09-01 |
 ### 9. Schedule Regular Access Reviews
 Set up a quarterly review of all user roles: every 3 or 6 months.
 10. Monitor & Audit Log Access
-Enable logging and monitor who is accessing what, especially for users with admin roles (postgresql.conf).
-> logging_collector = on
-> log_connections = on
+Enable logging and monitor who is accessing what, especially for users with admin roles (postgresql.conf).<br>
+> logging_collector = on<br>
+> log_connections = on<br>
 > log_disconnections = on
-> log_statement = 'ddl'
-> log_line_prefix = '%t [%p]: [%l-1] user=%u,db=%d,app=%a,client=%h'
+> log_statement = 'ddl'<br>
+> log_line_prefix = '%t [%p]: [%l-1] user=%u,db=%d,app=%a,client=%h'<br>
