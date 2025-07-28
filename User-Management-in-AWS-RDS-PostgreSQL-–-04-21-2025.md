@@ -1,4 +1,4 @@
-# Roles and Their Privileges
+## Roles and Their Privileges
 Below are the logical roles that can be created in PostgreSQL to define levels of access:
 ### 1. admin_role
 **Permissions:**<br>
