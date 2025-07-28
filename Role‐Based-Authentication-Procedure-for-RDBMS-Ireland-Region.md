@@ -22,6 +22,7 @@ rolbypassrls | Can bypass row-level security policies? |
 ### 1. Export Current User Roles:
 We need a baseline to know who currently has access and assess if it's appropriate. Query the Ireland DB to get a list of all users and their current roles (especially those with admin access).
 `-- List all roles and their attributes`
+
 `SELECT`
 `rolname AS role_name,`
 `rolsuper AS is_superuser,`
