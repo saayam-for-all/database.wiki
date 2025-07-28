@@ -62,10 +62,10 @@ which allows the users to connect to specific DB user inside PostgreSQL.<br>
 > <br>
 
 where,<br>
-<region> - us-east-1 or your RDS region<br>
-<account-id> - your AWS account number<br>
-<dbi-resource-id> - unique RDS instance ID (from RDS console)<br>
-<db-username> - the PostgreSQL username you will create (e.g., first_last)<br>
+region - us-east-1 or your RDS region<br>
+account-id - your AWS account number<br>
+dbi-resource-id - unique RDS instance ID (from RDS console)<br>
+db-username - the PostgreSQL username you will create (e.g., first_last)<br>
 ### 3. Enable IAM Authentication on RDS
 1. Go to RDS Console → Databases<br>
 2. Click on your DB instance<br>
