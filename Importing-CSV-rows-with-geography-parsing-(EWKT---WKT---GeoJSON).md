@@ -17,7 +17,7 @@ Ensure PostGIS is enabled
 
 Main Table
 
-`CREATE TABLE IF NOT EXISTS places (  `  
+`CREATE TABLE IF NOT EXISTS cities(  `  
   `city_id      VARCHAR(255) PRIMARY KEY,  `  
   `state_id     VARCHAR(255),    `  
   `city_name    VARCHAR(255),  `  
