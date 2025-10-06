@@ -37,9 +37,7 @@ Additionally, Pallavi introduced the use of Pulumi scripts for managing multiple
 
 Action Items:
 All Members: Complete onboarding and status forms; use the group chat for coordination.
-
 Pallavi: Finalize and share the wiki page with credentials and tool documentation.
-
 Mohan: Review and approve the pallavi-chitra branch for main merge.
 Gopi & Team: Develop automation scripts for CSV data population; update country, state, and city files.
 Arjun: Implement automation for the organization table.
