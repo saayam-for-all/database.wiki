@@ -22,8 +22,6 @@ Action Items: [List of action items with assigned owners and deadlines, if appli
 Date: 08/18/2025
 Attendees: 
 Pallavi (Team Lead / Database Head)
-Samhita (Absent)
-Anusha (Absent)
 Sharanya (Project Manager)
 Harathi (New Volunteer)
 Gopi (Database Contributor)
