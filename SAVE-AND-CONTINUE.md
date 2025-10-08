@@ -67,7 +67,7 @@ _last_completed_step_
 
 _updated_at_
 
-Step 3: Progress indicators
+**Step 3: Progress indicators**
 We can also add an indicator to show the progress of the application, which can be derived from the value 0f the last_completed_step and total number of steps in the form definition. This can encourage the user to complete the application and also reduces drop-off rate by giving a clarity of progress after each step
 
 example:
