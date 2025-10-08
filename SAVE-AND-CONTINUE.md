@@ -75,7 +75,7 @@ _Step X of Y  (e.g., “Step 2 of 5 — Experience & Availability”)_
 
 **Step 4: Resume and Return**:
 When a user revisits the application portal and provides their email address, the system first checks whether there is a previously saved draft associated with that email and marked as “in_progress.” If such a draft exists, the system automatically restores it and reloads the user’s previously entered information from the application_data field. The user is then returned directly to the step they last completed, as indicated by the last_completed_step value. If no draft is found for that email, a new application draft is created and the process begins from the first step, ensuring a seamless experience for both returning and first-time applicants.
-
+                                                                                                                                                                  
 **Step 5: Submit Application**
 Once the user completes the final step of the application and confirms submission, the system captures any remaining input and saves it to the existing application_data record. The draft is then transitioned from its “in_progress” state to a “submitted” status to clearly indicate completion. At this point, the draft becomes read-only to prevent further changes unless explicitly reopened by an administrator. This finalization ensures the submitted application is preserved as a complete and accurate record of the user’s responses.
 
