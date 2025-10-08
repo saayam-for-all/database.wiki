@@ -36,6 +36,7 @@ application_data: JSON/JSONB container for all form responses allowing nested st
 created_at and Updated_at: Timestamp for auditing and cleanup process and identifying stale drafts for automatic removal.
 
 **END 2 END WORKFLOW**
+
 STEP 1 : Email based identity 
 When an interested party or an applicant visits the application portal, they encounter a simple interface requesting their email address, and the system performs a quick check for existing drafts associated with the provided email. Now, if a draft exists with the same email-id, If a draft exists the user can be redirected to last_completed_step and complete the previous application and if No draft exists a new draft record can be created for the user. We can also add a pop-up or a option can be displayed to the user to either continue the previous application or discard and start a new application if a draft already exists and the applicant want to start again.
 if an existing draft occurs : 
@@ -59,6 +60,7 @@ After a user stops typing for a predetermined interval (typically 1-2 seconds), 
 Navigation Events
 When users move between form steps, either forward or backward, the system captures and saves all data from the current step before proceeding.
 The following data will be updated for every instance
+
 _application_data_
 
 _last_completed_step_
