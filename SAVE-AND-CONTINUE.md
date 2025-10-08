@@ -10,6 +10,7 @@ This helps in tracking the user current position and ensures the returned users 
 Together these provide state persistence, seamless resumability and Future proof form flexibility.
 3.Email-based identification
 instead of traditional username/password authentication, the system uses email as unique identifiers Even though it has some flaws,this approach provides with several advantages like automatic prevention of duplicate applications from the same individual and NO password recovery mechanisms required and familiar identification method for users of all technical levels.
+
 **DATABASE DESIGN AN IMPLEMENTATION**
 For this approach i have gone with the idea of Single Table Design, Significantly reducing complexity and maintainance requirements. Using PostgreSQL
 **PSUEDO CODE**
