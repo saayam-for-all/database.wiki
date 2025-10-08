@@ -25,6 +25,8 @@ CREATE TYPE application_status AS ENUM ('in_progress', 'submitted', 'abandoned')
     **_**created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),**_**
     **_**updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()**_**
 **_**);**_**
+
+
 Notes:
 user_id: stores applicant email address, ensures email format validity and allows only one active draft permitted per email address unless the existing application is discarded.
 status: Tracks the current state of the application either "in-progress","submitted","abandoned" 
