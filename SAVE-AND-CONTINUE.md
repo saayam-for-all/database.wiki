@@ -16,15 +16,15 @@ For this approach i have gone with the idea of Single Table Design, Significantl
 **PSUEDO CODE**
 CREATE TYPE application_status AS ENUM ('in_progress', 'submitted', 'abandoned');
 
-CREATE TABLE drafts (
-    draft_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    user_id TEXT NOT NULL, -- storing the user's email
-    status application_status NOT NULL DEFAULT 'in_progress',
-    last_completed_step TEXT,
-    application_data JSONB DEFAULT '{}'::jsonb,
-    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
+**_**CREATE TABLE drafts (**_**
+    **_**draft_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),**_**
+    **_**user_id TEXT NOT NULL, -- storing the user's email**_**
+    **_**status application_status NOT NULL DEFAULT 'in_progress',**_**
+    **_**last_completed_step TEXT,**_**
+    **_**application_data JSONB DEFAULT '{}'::jsonb,**_**
+    **_**created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),**_**
+    **_**updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()**_**
+**_**);**_**
 Notes:
 user_id: stores applicant email address, ensures email format validity and allows only one active draft permitted per email address unless the existing application is discarded.
 status: Tracks the current state of the application either "in-progress","submitted","abandoned" 
