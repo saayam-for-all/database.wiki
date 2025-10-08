@@ -13,6 +13,7 @@ instead of traditional username/password authentication, the system uses email a
 
 **DATABASE DESIGN AN IMPLEMENTATION**
 For this approach i have gone with the idea of Single Table Design, Significantly reducing complexity and maintainance requirements. Using PostgreSQL
+
 **PSUEDO CODE**
 CREATE TYPE application_status AS ENUM ('in_progress', 'submitted', 'abandoned');
 
@@ -57,3 +58,25 @@ Typing Pause Detection
 After a user stops typing for a predetermined interval (typically 1-2 seconds), the system automatically saves the current field values. This debounced approach balances performance with data protection.
 Navigation Events
 When users move between form steps, either forward or backward, the system captures and saves all data from the current step before proceeding.
+The following data will be updated for every instance
+_application_data_
+
+_last_completed_step_
+
+_updated_at_
+
+Step 3: Progress indicators
+We can also add an indicator to show the progress of the application, which can be derived from the value 0f the last_completed_step and total number of steps in the form definition. This can encourage the user to complete the application and also reduces drop-off rate by giving a clarity of progress after each step
+example:
+_Step X of Y  (e.g., “Step 2 of 5 — Experience & Availability”)_
+
+**Step 4: Resume and Return**:
+When a user revisits the application portal and provides their email address, the system first checks whether there is a previously saved draft associated with that email and marked as “in_progress.” If such a draft exists, the system automatically restores it and reloads the user’s previously entered information from the application_data field. The user is then returned directly to the step they last completed, as indicated by the last_completed_step value. If no draft is found for that email, a new application draft is created and the process begins from the first step, ensuring a seamless experience for both returning and first-time applicants.
+**Step 5: Submit Application**
+Once the user completes the final step of the application and confirms submission, the system captures any remaining input and saves it to the existing application_data record. The draft is then transitioned from its “in_progress” state to a “submitted” status to clearly indicate completion. At this point, the draft becomes read-only to prevent further changes unless explicitly reopened by an administrator. This finalization ensures the submitted application is preserved as a complete and accurate record of the user’s responses.
+
+**Step 6 — Automatic 30-Day Cleanup **
+To maintain a clean and privacy-conscious system, any draft that remains in an “in_progress” state without updates for 30 consecutive days is automatically removed. This cleanup is performed through a scheduled job—typically executed once per day—that evaluates the updated_at timestamp for each draft and deletes those that meet the inactivity threshold. Users can be informed of this policy through a brief message on the application portal, such as: “Unfinished applications are automatically deleted after 30 days of inactivity.” This approach prevents abandoned drafts from accumulating, safeguards personal data, and minimizes long-term storage requirements.
+
+**Conclusion**
+The Flexible Draft Model, enhanced with email-based identification, automatic progress saving, step tracking, and a 30-day cleanup policy, provides a practical and future-proof solution for volunteer-driven application systems. By relying on a single in-progress draft per email address, the process eliminates the need for traditional user accounts while still offering a seamless resume experience. Features like autosave and progress indicators reduce user frustration and abandonment, while automatic cleanup ensures storage remains efficient and secure over time. Taken together, these design choices strike a balance between simplicity, reliability, and long-term maintainability—making the system ideal for organizations operating with limited budgets and technical resources.
