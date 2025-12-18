@@ -267,12 +267,13 @@ Status:<br>
 - Ireland RDS: ✅ Active (serving EU users)<br>
 - Cognito: ✅ Global (serves both regions)<br>
 - Replication: ✅ Virginia → Ireland (lag ~2-5 seconds)<br>
+
 User Flow:<br>
 SID-123 user → Cognito login → Virginia app → Virginia RDS (full profile)<br>
 EU-456 user → Cognito login → Ireland app → Ireland RDS (full profile)<br>
 
 **What Happens Automatically when Virginia goes down:**<br>
-10:00:00 AM - Virginia RDS becomes unreachable<br>
+- 10:00:00 AM - Virginia RDS becomes unreachable<br>
 - Replication stops (last data received at 09:59:58 AM)<br>
 - Virginia application errors (cannot connect to the database)<br>
 - Route53 health check fails<br>
