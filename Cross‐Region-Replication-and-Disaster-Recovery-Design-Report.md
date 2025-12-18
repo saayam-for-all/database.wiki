@@ -335,48 +335,41 @@ Database Requirements
 * Amazon S3: DMS can log detailed CDC changes to S3 for audit purposes
 
 ### How is it done?
-Phase 1: Virginia Database Preparation
-Step 1.1: Enable Logical Replication
+**Phase 1: Virginia Database Preparation**<br>
+_Step 1.1: Enable Logical Replication<br>_
+```sql
 -- Enable WAL logical decoding (requires restart)
 ALTER SYSTEM SET wal_level = 'logical';
 ALTER SYSTEM SET max_wal_senders = 10;
 ALTER SYSTEM SET max_replication_slots = 10;
-
 -- For RDS: Modify parameter group, then reboot instance
+```
 
-Step 1.2: Add Authentication Columns
--- Ensure authentication fields exist
+_Step 1.2: Add Authentication Columns<br>_
+```sql
 ALTER TABLE virginia_dev_saayam_rdbms.users
   ADD COLUMN IF NOT EXISTS password_hash VARCHAR(255) NULL,
   ADD COLUMN IF NOT EXISTS oauth_provider VARCHAR(50) NULL,
   ADD COLUMN IF NOT EXISTS oauth_provider_id VARCHAR(255) NULL;
+```
 
--- Create indexes for DR login performance
-CREATE INDEX IF NOT EXISTS idx_users_email
-  ON virginia_dev_saayam_rdbms.users (primary_email_address);
-
-CREATE INDEX IF NOT EXISTS idx_users_oauth
-  ON virginia_dev_saayam_rdbms.users (oauth_provider, oauth_provider_id);
-
-Step 1.3: Create DMS Replication User
--- Create dedicated user for DMS
+_Step 1.3: Create DMS Replication User<br>_
+```sql
 CREATE USER dms_replication_user WITH PASSWORD 'secure_password_123';
 
--- Grant necessary permissions
 GRANT CONNECT ON DATABASE virginia_prod TO dms_replication_user;
 GRANT USAGE ON SCHEMA virginia_dev_saayam_rdbms TO dms_replication_user;
 GRANT SELECT ON ALL TABLES IN SCHEMA virginia_dev_saayam_rdbms TO dms_replication_user;
 
--- Grant replication permission (required for CDC)
 ALTER USER dms_replication_user WITH REPLICATION;
 
--- For future tables
 ALTER DEFAULT PRIVILEGES IN SCHEMA virginia_dev_saayam_rdbms
   GRANT SELECT ON TABLES TO dms_replication_user;
+```
 
-Phase 2: Ireland Database Preparation
-Step 2.1: Adjust Schema Constraints
--- Allow NULL values for PII columns (since they'll be stripped)
+**Phase 2: Ireland Database Preparation**<br>
+_Step 2.1: Adjust Schema Constraints<br>_
+```sql
 ALTER TABLE ireland_rdbms.users ALTER COLUMN full_name DROP NOT NULL;
 ALTER TABLE ireland_rdbms.users ALTER COLUMN first_name DROP NOT NULL;
 ALTER TABLE ireland_rdbms.users ALTER COLUMN last_name DROP NOT NULL;
@@ -388,8 +381,10 @@ ALTER TABLE ireland_rdbms.users ALTER COLUMN zip_code DROP NOT NULL;
 ALTER TABLE ireland_rdbms.users ALTER COLUMN last_location DROP NOT NULL;
 ALTER TABLE ireland_rdbms.users ALTER COLUMN profile_picture_path DROP NOT NULL;
 ALTER TABLE ireland_rdbms.users ALTER COLUMN gender DROP NOT NULL;
+```
 
-Step 2.2: Harden ID Generator Trigger
+_Step 2.2: Harden ID Generator Trigger<br>_
+```sql
 -- Prevent EU generator from overwriting incoming SID IDs
 CREATE OR REPLACE FUNCTION ireland_rdbms.generate_eu_if_missing()
 RETURNS TRIGGER AS $$
@@ -411,24 +406,23 @@ CREATE TRIGGER before_insert_users
 BEFORE INSERT ON ireland_rdbms.users
 FOR EACH ROW
 EXECUTE FUNCTION ireland_rdbms.generate_eu_if_missing();
+```
 
-Step 2.3: Create Target User for DMS
+_Step 2.3: Create Target User for DMS<br>_
+```
 -- Create user that DMS will use to write to Ireland
 CREATE USER dms_target_user WITH PASSWORD 'secure_password_456';
 
--- Grant write permissions
 GRANT CONNECT ON DATABASE ireland_prod TO dms_target_user;
 GRANT USAGE ON SCHEMA ireland_rdbms TO dms_target_user;
 GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA ireland_rdbms TO dms_target_user;
-
--- For sequences (if needed)
 GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA ireland_rdbms TO dms_target_user;
 ```
-Phase 3: AWS DMS Setup
-Step 3.1: Create Replication Instance**
+
+**Phase 3: AWS DMS Setup**<br>
+_Step 3.1: Create Replication Instance<br>_
 
 Via AWS Console:
-```
 1. Navigate to AWS DMS Console
 2. Click "Replication instances" → "Create replication instance"
 3. Configure:
@@ -442,6 +436,7 @@ Via AWS Console:
 4. Click "Create"
 
 Via AWS CLI:
+```
 aws dms create-replication-instance \
   --replication-instance-identifier virginia-ireland-repl \
   --replication-instance-class dms.c5.xlarge \
@@ -451,13 +446,15 @@ aws dms create-replication-instance \
   --availability-zone us-east-1a \
   --multi-az \
   --no-publicly-accessible
+```
 
-Step 3.2: Create Source Endpoint (Virginia)
+_Step 3.2: Create Source Endpoint (Virginia) and test it<br>_
+```
 aws dms create-endpoint \
   --endpoint-identifier virginia-source \
   --endpoint-type source \
   --engine-name postgres \
-  --server-name virginia-db.us-east-1.rds.amazonaws.com \
+  --server-name virginia000.amazonaws.com \
   --port 5432 \
   --database-name virginia_prod \
   --username dms_replication_user \
@@ -467,51 +464,48 @@ aws dms create-endpoint \
     "PluginName": "pglogical",
     "SlotName": "dms_cdc_slot"
   }'
+```
 
-Test the connection:
-aws dms test-connection \
-  --replication-instance-arn arn:aws:dms:us-east-1:123456789012:rep:ABC123 \
-  --endpoint-arn arn:aws:dms:us-east-1:123456789012:endpoint:virginia-source
-
-Step 3.3: Create Target Endpoint (Ireland)
+_Step 3.3: Create Target Endpoint (Ireland)<br>_
+```
 aws dms create-endpoint \
   --endpoint-identifier ireland-target \
   --endpoint-type target \
   --engine-name postgres \
-  --server-name ireland-db.eu-west-1.rds.amazonaws.com \
+  --server-name ireland000.amazonaws.com \
   --port 5432 \
   --database-name ireland_prod \
   --username dms_target_user \
   --password 'secure_password_456' \
   --ssl-mode require
+```
 
-Step 3.4: Create the Table Mapping (Privacy Filter)
+_Step 3.4: Create the Table Mapping (Privacy Filter)<br>_
 Save this as dms-mapping.json:
+```
 {
   "rules": [
-    {
-      "rule-type": "selection",
-      "rule-id": "1",
-      "rule-name": "IncludeAllTables",
-      "object-locator": {
-        "schema-name": "virginia_dev_saayam_rdbms",
-        "table-name": "%"
-      },
-      "rule-action": "include"
-    },
-    
-    {
-      "
-rule-type": "transformation",
-"rule-id": "10",
-"rule-name": "Users_Remove_full_name",
-"rule-target": "column",
-"object-locator": {
-"schema-name": "virginia_dev_saayam_rdbms",
-"table-name": "users",
-"column-name": "full_name"
-},
-"rule-action": "remove-column"
+{
+  "rule-type": "selection",
+  "rule-id": "1",
+  "rule-name": "IncludeAllTables",
+  "object-locator": {
+     "schema-name": "virginia_dev_saayam_rdbms",
+     "table-name": "%"
+   },
+   "rule-action": "include"
+}, 
+{
+  "rule-type": "transformation",
+  "rule-id": "10",
+  "rule-name": "Users_Remove_full_name",
+  "rule-target": "column",
+  "object-locator": {
+    "schema-name": "virginia_dev_saayam_rdbms",
+    "table-name": "users",
+    "column-name": "full_name"
+  },
+  "rule-action": "remove-column"
 },
 {
   "rule-type": "transformation",
@@ -525,7 +519,6 @@ rule-type": "transformation",
   },
   "rule-action": "remove-column"
 },
-
 {
   "rule-type": "transformation",
   "rule-id": "12",
@@ -537,141 +530,15 @@ rule-type": "transformation",
     "column-name": "last_name"
   },
   "rule-action": "remove-column"
-},
-
-{
-  "rule-type": "transformation",
-  "rule-id": "13",
-  "rule-name": "Users_Remove_primary_phone_number",
-  "rule-target": "column",
-  "object-locator": {
-    "schema-name": "virginia_dev_saayam_rdbms",
-    "table-name": "users",
-    "column-name": "primary_phone_number"
-  },
-  "rule-action": "remove-column"
-},
-
-{
-  "rule-type": "transformation",
-  "rule-id": "14",
-  "rule-name": "Users_Remove_addr_ln1",
-  "rule-target": "column",
-  "object-locator": {
-    "schema-name": "virginia_dev_saayam_rdbms",
-    "table-name": "users",
-    "column-name": "addr_ln1"
-  },
-  "rule-action": "remove-column"
-},
-
-{
-  "rule-type": "transformation",
-  "rule-id": "15",
-  "rule-name": "Users_Remove_addr_ln2",
-  "rule-target": "column",
-  "object-locator": {
-    "schema-name": "virginia_dev_saayam_rdbms",
-    "table-name": "users",
-    "column-name": "addr_ln2"
-  },
-  "rule-action": "remove-column"
-},
-
-{
-  "rule-type": "transformation",
-  "rule-id": "16",
-  "rule-name": "Users_Remove_addr_ln3",
-  "rule-target": "column",
-  "object-locator": {
-    "schema-name": "virginia_dev_saayam_rdbms",
-    "table-name": "users",
-    "column-name": "addr_ln3"
-  },
-  "rule-action": "remove-column"
-},
-
-{
-  "rule-type": "transformation",
-  "rule-id": "17",
-  "rule-name": "Users_Remove_city_name",
-  "rule-target": "column",
-  "object-locator": {
-    "schema-name": "virginia_dev_saayam_rdbms",
-    "table-name": "users",
-    "column-name": "city_name"
-  },
-  "rule-action": "remove-column"
-},
-
-{
-  "rule-type": "transformation",
-  "rule-id": "18",
-  "rule-name": "Users_Remove_zip_code",
-  "rule-target": "column",
-  "object-locator": {
-    "schema-name": "virginia_dev_saayam_rdbms",
-    "table-name": "users",
-    "column-name": "zip_code"
-  },
-  "rule-action": "remove-column"
-},
-
-{
-  "rule-type": "transformation",
-  "rule-id": "19",
-  "rule-name": "Users_Remove_last_location",
-  "rule-target": "column",
-  "object-locator": {
-    "schema-name": "virginia_dev_saayam_rdbms",
-    "table-name": "users",
-    "column-name": "last_location"
-  },
-  "rule-action": "remove-column"
-},
-
-{
-  "rule-type": "transformation",
-  "rule-id": "20",
-  "rule-name": "Users_Remove_profile_picture_path",
-  "rule-target": "column",
-  "object-locator": {
-    "schema-name": "virginia_dev_saayam_rdbms",
-    "table-name": "users",
-    "column-name": "profile_picture_path"
-  },
-  "rule-action": "remove-column"
-},
-
-{
-  "rule-type": "transformation",
-  "rule-id": "21",
-  "rule-name": "Users_Remove_gender",
-  "rule-target": "column",
-  "object-locator": {
-    "schema-name": "virginia_dev_saayam_rdbms",
-    "table-name": "users",
-    "column-name": "gender"
-  },
-  "rule-action": "remove-column"
-},
-
-{
-  "rule-type": "transformation",
-  "rule-id": "22",
-  "rule-name": "Users_Remove_privacy_json",
-  "rule-target": "column",
-  "object-locator": {
-    "schema-name": "virginia_dev_saayam_rdbms",
-    "table-name": "users",
-    "column-name": "privacy_json"
-  },
-  "rule-action": "remove-column"
 }
+.
+.
+.
+```
 
 **IMPORTANT:** This JSON is our **compliance boundary**. The columns NOT listed here (like `user_id`, `primary_email_address`, `password_hash`, `oauth_provider`, `oauth_provider_id`) will be replicated. Everything explicitly removed will never reach Ireland.
 
-Step 3.5: Create Replication Task
+_Step 3.5: Create Replication Task<br>_
 ```bash
 aws dms create-replication-task \
   --replication-task-identifier virginia-ireland-task \
