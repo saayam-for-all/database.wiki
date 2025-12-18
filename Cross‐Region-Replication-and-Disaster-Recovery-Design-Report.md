@@ -325,9 +325,9 @@ Every time we add a column to users in, we must always:<br>
 - Update the Ireland merge trigger<br>
 Every time we add a new table to the database, we must always:<br>
 - Alter the publication
-- create an identical table in Ireland
+- Create an identical table in Ireland
 
-### 3.4 Option B: AWS DMS with CDC and Transformation Rules
+### Option B: AWS DMS with CDC and Transformation Rules
 ### What it is
 AWS Database Migration Service (DMS) is a fully managed replication service that:<br>
 - Sits between Virginia and Ireland RDS as a middle layer<br>
