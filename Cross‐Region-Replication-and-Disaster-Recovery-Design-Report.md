@@ -1,6 +1,6 @@
 ## Saayam PostgreSQL platform: Virginia (US) ↔ Ireland (EU) 
 **Scope:** Users data structure → replication method selection → disaster recovery (with authentication continuity)<br>
-**Primary constraints:** GDPR residency (EU user data must not leave EU), Users table is referenced by many tables (FK integrity), mixed authentication (email/password + Google/Yahoo), region-unique IDs (`SID-…` vs `EU-…`).
+**Primary constraints:** GDPR residency (EU user data must not leave EU), Users table is referenced by many tables (FK integrity), mixed authentication, region-unique IDs (`SID-…` vs `EU-…`).
 
 ## 1. Introduction
 
