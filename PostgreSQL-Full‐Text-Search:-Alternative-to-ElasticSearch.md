@@ -1,0 +1,1 @@
+This page provides the intakes on the functionality to simplify the system design.
