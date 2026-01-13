@@ -42,7 +42,7 @@ Arjun: Implement automation for the organization table.
 Project Managers: Finalize schema decisions for help categories and metadata.
 Volunteers: Explore Pulumi scripts for environment setup and future deployment tasks.
 
-
+---------------------------------------------------------------------------------------------------------------------------------------------------------
 
 Date: 1/12/2025
 Attendees:
@@ -52,35 +52,24 @@ Others Mentioned: Prachi, Rashmi, Anusha, Gautami, Prathmish, Justmita
 Topics discussed:
 Onboarding & Access:
 Swayansiddha still lacks GitHub access. Pallavi will coordinate access and assign onboarding tasks. DB team focus recommended.
-
 Database & Schema Work:
 DEV instances ready. Team will proceed with schema improvements, table pluralization, and user table refactor (user_additional_details). Changes to be coordinated and applied together.
-
 Audit Automation:
 Audit scripts to be automated for permissions, usage, and operational performance.
-
 Vikashini: Main audit issues and user table changes
-
 Joshitha: Operational performance audits and sample scripts
 Target: complete before QA instance creation.
-
 Regional Sync (VA & IE):
 Tanvi and Prathmish to ensure schema parity, including last_updated columns. Changes planned for Thursday.
-
 Meeting Storage Design:
 Approved normalized schema (meetings + meeting_attendees) instead of JSON for analytics and integrity.
 
 Action items:
 Pallavi: Request GitHub org membership for Swayansiddha; assign onboarding tasks; review PRs and documentation.
-
 Swayansiddha: Provide GitHub repo name/ID and engage once access is granted.
-
 Vikashini: Post comments/PR for issue 179 and audit sub-issues; review Anusha’s documentation and implement audit scripts as needed; complete before Wednesday night if possible.
-
 Tanvi: Prepare ALTER scripts for column changes (last_updated additions, emergency numbers), add function/trigger comments, coordinate with Prathmish; schedule Thursday morning for changes.
-
 Joshitha: Implement sample operational performance scripts (issue 16); later prepare capacity calculation document; coordinate with CI/CD team for integration.
-
 Team: Coordinate Thursday morning session to apply schema changes across Virginia and then sync Ireland; test operational audits and update documentation.
 
 
