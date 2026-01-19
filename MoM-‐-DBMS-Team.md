@@ -100,6 +100,7 @@ Complete the new table scripts and submit them to the test branch by today or to
 
 ●  Joshitha Uppalapati: 
 Check the relationships of the "organization" table with the "users" table. Receive credentials for the database from the speaker.
+
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
 Date: 1/12/2025
 Attendees:
