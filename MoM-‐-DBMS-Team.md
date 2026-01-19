@@ -98,7 +98,79 @@ Check the relationships of the "organization" table with the "users" table.
 Receive credentials for the database from the speaker.
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
+ 
+Date: 15/12/2025
+ Attendees: Pallavi Chitrada, Arup Chauhan, Jashmita Sri Akurathi, Joshitha Uppalapati, Tanvi Mahajan, Prathamesh Raut, Vikashini Sabarinathan, Siddhant Survase 
 
+ Topics discussed: 
+ ●  MVP and Infrastructure   The group discussed the 1.0 MVP being based on the 
+ development stage, which necessitates getting the Virginia and Ireland regions ready. 
+ They will need to go over to the infrastructure and create a QA environment after the 1.0 
+ MVP. 
+ ●  Pulumi Scripts   Arup Chauhan gave an update on receiving  credentials for the AWS VPC 
+ and testing, and mentioned that he needs to study the Pulumi script part. He plans to 
+ finish the Pulumi script part by Friday. Pallavi Chitrada inquired about whether database 
+ definition language (DDL) and data manipulation language (DML) scripts need to be in a 
+ Pulumi script format. Arup Chauhan confirmed that Pulumi can orchestrate and manage 
+ databases, such as creating or updating an RDS instance. 
+ ●  QA Instance   Pallavi Chitrada clarified to Arup Chauhan  that the next subtask is creating 
+ a QA instance, which is the same as the development instance but needs to be created 
+ for both regions. In the development stage, they are using a public setup, but QA, staging, 
+ and production environments will be private. 
+ ●  Emergency Contact Data   Jashmita Sri Akurathi shared  the latest Excel file and 
+ discussed a sorting error in the country names. Pallavi Chitrada explained that the 
+ numbering in the current list should match the order in the countries table, using country 
+ ID as a foreign key and state ID as a foreign key for the US. 
+ ●  Volunteer Application Trigger   Joshitha Uppalapati  discussed an update to a trigger for 
+ volunteer applications. Pallavi Chitrada corrected the logic, stating that insertion into the 
+ volunteer details and user skills tables should only happen when the application status is 
+ "approved" or "accepted," and the row should be deleted from the volunteer application 
+ table after insertion. They also discussed adding a second link for a government ID path 
+ in the volunteer_details table. 
+ ●  Database Updates and Naming Convention   Tanvi Mahajan  mentioned working on the 
+ ER diagram and addressing an inconsistency in date column naming (update date vs. 
+ updated date) across tables. The team decided to use last_updated_at with a timestamp 
+ without a time zone for consistency. 
+ ●  ER Diagram Task   Tanvi Mahajan has completed about  10 tables for the ER diagram. 
+ Pallavi Chitrada asked Vikashini Sabarinathan to take over the remaining 15 tables for the 
+ ER diagram. 
+ ●  Database Connection Demonstration   Pallavi Chitrada  demonstrated how to connect to 
+ the database using PGAdmin, including setting up the connection with the host, database 
+name, port, username, password, and setting the SSL mode to "required". 
+●  Project Timeline  The plan is to complete all changes in the Virginia region by 
+Wednesday, have a final lookup on Thursday, change the Ireland region on Friday, and 
+wait for API calls on Saturday and Sunday. 
+
+Action items: 
+●  Arup Chauhan will finish the Pulumi script part by Friday. 
+●  Arup Chauhan needs to see the code and read up on the integration aspects regarding 
+the database scripts and what is expected for deploying instances. 
+●  Jashmita Sri Akurathi needs to adjust the order of countries and states in her data to 
+match the numbering in the countries table, and ensure the country ID and state ID are 
+correctly synced. She should use "text" for the ID column before insertion and ensure the 
+list of countries is complete. 
+●  Jashmita Sri Akurathi needs to follow up on missing country data. 
+●  Joshitha Uppalapati needs to remove the deletion from user_skills in the middle of the 
+trigger function. 
+●  Joshitha Uppalapati needs to remove government_id_type and add another ID column 
+(e.g., government_id_path_2) to volunteer_details. 
+●  Joshitha Uppalapati needs to create the pull request (PR) with only the three tables: 
+volunteer_details, volunteer_applications, and user_skills, including testings and a clear, 
+brief explanation of the trigger and tables involved. 
+●  Tanvi Mahajan and Prathamesh Raut need to make a list of tables that need to be 
+changed for the consistent date column naming convention (last_updated_at with a 
+timestamp) by Wednesday. 
+●  Tanvi Mahajan will share the current ER diagram with the team. 
+●  Tanvi Mahajan should post the ER diagram link in the comment section of the issue (issue 
+45). 
+●  Tanvi Mahajan and Pallavi Chitrada plan to update the Ireland region on Friday. 
+●  Vikashini Sabarinathan needs to complete 15 tables for the ER diagram using the 
+database or GitHub. 
+●  Vikashini Sabarinathan should request the ER diagram from Tanvi Mahajan. 
+●  Vikashini Sabarinathan needs to disconnect from the database after completing her work. 
+●  Pallavi Chitrada will create a couple of other tables, including a new user table.
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------
  Date: 05/01/2026 
  
  Attendees: Pallavi Chitrada, Joshitha Uppalapati, Vikashini Sabarinathan, Tanvi Mahajan, Anusha Gurugubelli, Arup Chauhan, Siddhant Survase 
