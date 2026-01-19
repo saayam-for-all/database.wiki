@@ -52,15 +52,10 @@ Volunteers: Explore Pulumi scripts for environment setup and future deployment t
  ●  Jasmitha Sri Akurathi. 
  ●  Joshitha Uppalapati. 
  ●  Siddhant Survase. 
+
  Topics discussed: 
- ●  Tanvi Mahajan's Progress (Issue 95):   Tanvi has completed the script preparation for the 
- Ireland region and uploaded the document to the development branch. She is currently 
- working on the next task, which is ensuring uniformity in datetime attributes. She was 
- instructed to raise another Pull Request (PR) to the main branch but not accept it. Tanvi 
- was also advised to compare the script with the actual database, specifically checking for 
- trigger functions that might not be in the main branch. She was told to prioritize the 
- integration issue and try to resolve it by Wednesday because production is scheduled for 
- the 19th. 
+ ●  Tanvi Mahajan's Progress (Issue 95):   Tanvi has completed the script preparation for the Ireland region and uploaded the document to the development branch. She is currently working on the next task, which is ensuring uniformity in datetime attributes. She was instructed to raise another Pull Request (PR) to the main branch but not accept it. Tanvi was also advised to compare the script with the actual database, specifically checking for trigger functions that might not be in the main branch. She was told to prioritize the integration issue and try to resolve it by Wednesday because production is scheduled for the 19th. 
+
  ●  Arup Chauhan's Progress (Pulumi Script):   Arup is working  on the Infrastructure as 
  Code (IaC) Pulumi script and has created a local script for testing. He needs credentials 
  for AWS VPC and a subgroup to proceed with complete testing. He was advised to join 
