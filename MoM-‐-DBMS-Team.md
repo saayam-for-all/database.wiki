@@ -43,15 +43,10 @@ Project Managers: Finalize schema decisions for help categories and metadata.
 Volunteers: Explore Pulumi scripts for environment setup and future deployment tasks.
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
- Attendees: 
- ●  Pallavi Chitrada. 
- ●  Tanvi Mahajan. 
- ●  Anusha Gurugubelli. 
- ●  Arup Chauhan. 
- ●  Gowthami Abbaraju. 
- ●  Jasmitha Sri Akurathi. 
- ●  Joshitha Uppalapati. 
- ●  Siddhant Survase. 
+
+Date: 08/12/25
+ 
+Attendees: Pallavi Chitrada, Tanvi Mahajan, Anusha Gurugubelli, Arup Chauhan, Gowthami Abbaraju, Jasmitha Sri Akurathi, Joshitha Uppalapati, Siddhant Survase. 
 
  Topics discussed: 
  ●  Tanvi Mahajan's Progress (Issue 95):   Tanvi has completed the script preparation for the Ireland region and uploaded the document to the development branch. She is currently working on the next task, which is ensuring uniformity in datetime attributes. She was instructed to raise another Pull Request (PR) to the main branch but not accept it. Tanvi was also advised to compare the script with the actual database, specifically checking for trigger functions that might not be in the main branch. She was told to prioritize the integration issue and try to resolve it by Wednesday because production is scheduled for the 19th. 
@@ -101,6 +96,74 @@ Complete the new table scripts and submit them to the test branch by today or to
 ●  Joshitha Uppalapati: 
 Check the relationships of the "organization" table with the "users" table. 
 Receive credentials for the database from the speaker.
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+
+ Date: 05/01/2026 
+ 
+ Attendees: Pallavi Chitrada, Joshitha Uppalapati, Vikashini Sabarinathan, Tanvi Mahajan, Anusha Gurugubelli, Arup Chauhan, Siddhant Survase 
+
+ Topics Discussed: 
+ ●  Existing Issues and Improvements:   Pallavi Chitrada inquired about existing feature 
+ issues and necessary improvements. 
+ ●  Audit Scripts:   The status of who took up the audit  scripts issue was addressed. 
+ ●  Task Assignments: 
+ ○  Joshitha Uppalapati: Asked to help Tanvi with Ireland integration. Later assigned to 
+ research automation and capacity calculations and create a wiki page for 
+ documentation on testing and capacity calculation. 
+ ○  Vikashini Sabarinathan (Vikashini): Assigned to address preferences and split the 
+ user table, and to list out additional user table attributes by tomorrow before the 
+ scrum call. 
+ ○  Tanvi Mahajan (Tanvi) and Pratamesh: Discussed synchronizing column names 
+ (like updated_at) across tables to ensure consistent data types. Tanvi was asked to 
+ compare Ireland and Virginia scripts for table merges by Wednesday. 
+ ●  Schema and Database Care:   Pallavi Chitrada emphasized  the need to handle schema 
+ changes carefully, as they are reflected across QA, stage, and broad instances. Changes 
+ should be made in this release. 
+ ●  Scrum Call Time:   The scrum call time for the next  day was tentatively set for 10:00 a.m. 
+ PST. 
+ ●  Anusha's Work:   Anusha had completed the audit script  for microservice user and was 
+ working on issues 161 (connectivity and session audit) and 160 (traffic audit). She was 
+ asked to share her files in a Google Doc and attach the link in the comment section. 
+ ●  Arup's Work:   Arup updated a wiki page for the Pulumi  script. He was waiting for details 
+ on creating RDS instances for the EU region. Pallavi mentioned she asked Moan to 
+ review the wiki page and would follow up with him. Arup was asked to focus on the testing 
+ part for the QA instance of the Pulumi script rather than direct creation. 
+ ●  Database Credentials and Permissions:   Pallavi announced  plans to change database 
+ usernames and passwords and exchange all permissions for database users (Ireland and 
+ Virginia) by the weekend and requested all integration tasks and table changes be 
+ completed before Thursday. 
+ ●  MVP 1.0 Tasks:   Everyone was asked to list out their  assigned 1.0 MVP tasks and links in 
+ the group and comment on each issue asking if database support is needed. 
+ ●  Time Sheet and Assignment Issues:   Siddhant was informed about Gauri Parmar and 
+ Lokesh Jeswani assigning themselves tasks (like 163) and possibly filling out time sheets 
+and was instructed to report them to HR. 
+Action Items: 
+●  Joshitha Uppalapati:  Help Tanvi with Ireland integration. Research and create a wiki 
+page for automation and capacity calculations, including documentation on testing and 
+capacity planning. List assigned 1.0 MVP tasks and links in the group. Comment on all 
+assigned 1.0 MVP issues asking if database support is needed. 
+●  Vikashini Sabarinathan:  Address preferences and split  the user table. List out additional 
+attributes of the user table in the RDBMS WhatsApp group by tomorrow before the scrum 
+call. 
+●  Tanvi Mahajan:  Look into merging tables in the Ireland  region by comparing Ireland and 
+Virginia scripts by the end of Wednesday. 
+●  Anusha Gurugubelli:  Put documentation and script files  (including micro service user 
+script and connectivity/session audit script) in a Google Doc and attach the link in the 
+comment section of the issue. 
+●  Arup Chauhan:  Go through the Pulumi script documentation  again and provide feedback 
+on necessary permissions/access. Perform testing on the QA instance creation part of the 
+Pulumi script and produce screenshots of the output. 
+●  Pallavi Chitrada:  Discuss the preferences and user  table splitting with Vikashini in the 
+scrum call. Talk to DevSecOps team about their handling of infrastructure and Arup's 
+Pulumi script access. Follow up with Moan for the review of Arup's Pulumi wiki page. 
+●  All Attendees:  Complete all integration things, table  creations, and updations before 
+Thursday due to planned database credential changes. List assigned 1.0 MVP tasks and 
+links in the group. Comment on all assigned 1.0 MVP issues asking if database support is 
+needed. 
+●  Siddhant Survase:  Request a status update from everyone  not present at the meeting. 
+Report Gaurav Parmar and Lokesh Jeswani to HR regarding self-assignment and time 
+sheets. Ensure meeting links are updated.
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
 Date: 1/12/2025
