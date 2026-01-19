@@ -43,59 +43,85 @@ Project Managers: Finalize schema decisions for help categories and metadata.
 Volunteers: Explore Pulumi scripts for environment setup and future deployment tasks.
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
-Date & time: 08/12/2025
-Attendees: 
-Pallavi Chitrada. 
-Tanvi Mahajan. 
-Anusha Gurugubelli. 
-Arup Chauhan. 
-Gowthami Abbaraju. 
-Jasmitha Sri Akurathi. 
-Joshitha Uppalapati. 
-Siddhant Survase. 
-
+ Attendees: 
+ ●  Pallavi Chitrada. 
+ ●  Tanvi Mahajan. 
+ ●  Anusha Gurugubelli. 
+ ●  Arup Chauhan. 
+ ●  Gowthami Abbaraju. 
+ ●  Jasmitha Sri Akurathi. 
+ ●  Joshitha Uppalapati. 
+ ●  Siddhant Survase. 
  Topics discussed: 
- ●  Tanvi Mahajan's Progress (Issue 95):   Tanvi has completed the script preparation for the Ireland region and uploaded the document to the development branch. She is currently working on the next task, which is ensuring uniformity in datetime attributes. She was instructed to raise another Pull Request (PR) to the main branch but not accept it. Tanvi was also advised to compare the script with the actual database, specifically checking for trigger functions that might not be in the main branch. She was told to prioritize the integration issue and try to resolve it by Wednesday because production is scheduled for the 19th. 
- ●  Arup Chauhan's Progress (Pulumi Script):   Arup is working  on the Infrastructure as Code (IaC) Pulumi script and has created a local script for testing. He needs credentials for AWS VPC and a subgroup to proceed with complete testing. He was advised to join the DevOps team group and drop a text message about needing permissions. 
- ●  Anusha Gurugubelli's Progress (Audit Scripts):   Anusha  and Gowthami have both written scripts. Anusha's alternative script only runs in PGAdmin using PostgreSQL syntax. The speaker plans to cut some work with them and will create three subcategories for audit issues: security and access audit, operational/resource handling audit, and data integrity and validation audit. Anusha asked for an update on the schema diagram documentation, which the speaker will pick up. 
- ●  Gowthami Abbaraju's Progress (Audit Scripts and Health Categories):   Gowthami is ready to work on the subcategories for audit scripts once they are created. She was told that the health categories have changed and that the same issue will be reopened with the necessary changes. 
+ ●  Tanvi Mahajan's Progress (Issue 95):   Tanvi has completed the script preparation for the 
+ Ireland region and uploaded the document to the development branch. She is currently 
+ working on the next task, which is ensuring uniformity in datetime attributes. She was 
+ instructed to raise another Pull Request (PR) to the main branch but not accept it. Tanvi 
+ was also advised to compare the script with the actual database, specifically checking for 
+ trigger functions that might not be in the main branch. She was told to prioritize the 
+ integration issue and try to resolve it by Wednesday because production is scheduled for 
+ the 19th. 
+ ●  Arup Chauhan's Progress (Pulumi Script):   Arup is working  on the Infrastructure as 
+ Code (IaC) Pulumi script and has created a local script for testing. He needs credentials 
+ for AWS VPC and a subgroup to proceed with complete testing. He was advised to join 
+ the DevOps team group and drop a text message about needing permissions. 
+ ●  Anusha Gurugubelli's Progress (Audit Scripts):   Anusha  and Gowthami have both 
+ written scripts. Anusha's alternative script only runs in PGAdmin using PostgreSQL 
+ syntax. The speaker plans to cut some work with them and will create three subcategories 
+ for audit issues: security and access audit, operational/resource handling audit, and data 
+ integrity and validation audit. Anusha asked for an update on the schema diagram 
+ documentation, which the speaker will pick up. 
+ ●  Gowthami Abbaraju's Progress (Audit Scripts and Health Categories):   Gowthami is 
+ ready to work on the subcategories for audit scripts once they are created. She was told 
+ that the health categories have changed and that the same issue will be reopened with 
+ the necessary changes. 
  ●  Jasmitha Sri Akurathi's Progress (Wiki Pages):   Jasmitha  is working on wiki pages for 
  enum tables and was asked to post the link in the issue comments. 
- ●  New Tasks for Jasmitha Sri Akurathi:   She was assigned  two new tasks: updating the existing "comments" table using ALTER commands to link it with the "request" table, and creating a new "about us" table. 
- ●  Missing Attendees:   Pratamesh, Ankita, and Snail were  not at the meeting, and Siddhant Survase will follow up with them. The speaker also asked about Chitendra Gudu and Gopichand, who had not been heard from. 
- ●  Joshitha Uppalapati's Task (Save and Continue):   Joshitha  is currently handling the "save and continue" issue. The speaker said they would handle this issue and complete it by tomorrow, and advised her to start a new request from Wednesday. Her new task is to check the relationships of the "organization" table with the "users" table, as a CSV file was deleted and a new mapping table is needed. 
-
+ ●  New Tasks for Jasmitha Sri Akurathi:   She was assigned  two new tasks: updating the 
+ existing "comments" table using ALTER commands to link it with the "request" table, and 
+ creating a new "about us" table. 
+ ●  Missing Attendees:   Pratamesh, Ankita, and Snail were  not at the meeting, and Siddhant 
+ Survase will follow up with them. The speaker also asked about Chitendra Gudu and 
+ Gopichand, who had not been heard from. 
+ ●  Joshitha Uppalapati's Task (Save and Continue):   Joshitha  is currently handling the 
+ "save and continue" issue. The speaker said they would handle this issue and complete it 
+ by tomorrow, and advised her to start a new request from Wednesday. Her new task is to 
+check the relationships of the "organization" table with the "users" table, as a CSV file was 
+deleted and a new mapping table is needed. 
 Action items: 
 ●  Tanvi Mahajan: 
-Raise another PR to the main branch for Issue 95 but do not accept it. 
-Recheck the script with the actual database, especially for any missing sequence functions. 
-Write a message to the group listing any functions present in the database but missing from the main branch. 
-Compare the script with the database and push any changes to the development branch. 
-Prioritize the integration issue and aim to resolve it by Wednesday. 
-Create a new Draw.io diagram for all 43 tables, make it public, and give access to the 11 people working on DB. 
+○  Raise another PR to the main branch for Issue 95 but do not accept it. 
+○  Recheck the script with the actual database, especially for any missing sequence 
+functions. 
+○  Write a message to the group listing any functions present in the database but 
+missing from the main branch. 
+○  Compare the script with the database and push any changes to the development 
+branch. 
+○  Prioritize the integration issue and aim to resolve it by Wednesday. 
+○  Create a new Draw.io diagram for all 43 tables, make it public, and give access to 
+the 11 people working on DB. 
 ●  Arup Chauhan: 
-Create a new branch for the IaC Pulumi script. 
-Join the DevOps team group. 
-Post a message in the DevOps group requesting permissions for the VPC and 
+○  Create a new branch for the IaC Pulumi script. 
+○  Join the DevOps team group. 
+○  Post a message in the DevOps group requesting permissions for the VPC and 
 security group ID needed for testing. 
-Block a time slot in the calendar for the weekly meeting link. 
+○  Block a time slot in the calendar for the weekly meeting link. 
 ●  Anusha Gurugubelli: 
-Continue working on the audit script. 
-Post the current documentation for the schema diagram in the comment section. 
+○  Continue working on the audit script. 
+○  Post the current documentation for the schema diagram in the comment section. 
 ●  Gowthami Abbaraju: 
-Stay after the call to connect with the speaker regarding the health categories 
+○  Stay after the call to connect with the speaker regarding the health categories 
 issue. 
 ●  Jasmitha Sri Akurathi: 
-Post the link to the wiki pages for enum tables in the issue comments. 
-Work on the ALTER commands to update the "comments" table to link it with the 
+○  Post the link to the wiki pages for enum tables in the issue comments. 
+○  Work on the ALTER commands to update the "comments" table to link it with the 
 "request" table. 
-Create the "about us" table. 
-Complete the new table scripts and submit them to the test branch by today or 
+○  Create the "about us" table. 
+○  Complete the new table scripts and submit them to the test branch by today or 
 tomorrow, before the scrum. 
 ●  Joshitha Uppalapati: 
-Check the relationships of the "organization" table with the "users" table. 
-Receive credentials for the database from the speaker.
-
+○  Check the relationships of the "organization" table with the "users" table. 
+○  Receive credentials for the database from the speaker.
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
 Date: 1/12/2025
 Attendees:
