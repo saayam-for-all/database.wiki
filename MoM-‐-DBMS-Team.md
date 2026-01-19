@@ -72,38 +72,35 @@ Volunteers: Explore Pulumi scripts for environment setup and future deployment t
 
 Action items: 
 ●  Tanvi Mahajan: 
-○  Raise another PR to the main branch for Issue 95 but do not accept it. 
-○  Recheck the script with the actual database, especially for any missing sequence 
-functions. 
-○  Write a message to the group listing any functions present in the database but 
-missing from the main branch. 
-○  Compare the script with the database and push any changes to the development 
-branch. 
-○  Prioritize the integration issue and aim to resolve it by Wednesday. 
-○  Create a new Draw.io diagram for all 43 tables, make it public, and give access to 
-the 11 people working on DB. 
+Raise another PR to the main branch for Issue 95 but do not accept it. 
+Recheck the script with the actual database, especially for any missing sequence functions. 
+Write a message to the group listing any functions present in the database but missing from the main branch. 
+Compare the script with the database and push any changes to the development branch. 
+Prioritize the integration issue and aim to resolve it by Wednesday. 
+Create a new Draw.io diagram for all 43 tables, make it public, and give access to the 11 people working on DB. 
+
 ●  Arup Chauhan: 
-○  Create a new branch for the IaC Pulumi script. 
-○  Join the DevOps team group. 
-○  Post a message in the DevOps group requesting permissions for the VPC and 
-security group ID needed for testing. 
-○  Block a time slot in the calendar for the weekly meeting link. 
+Create a new branch for the IaC Pulumi script. 
+Join the DevOps team group. 
+Post a message in the DevOps group requesting permissions for the VPC and security group ID needed for testing. 
+Block a time slot in the calendar for the weekly meeting link. 
+
 ●  Anusha Gurugubelli: 
-○  Continue working on the audit script. 
-○  Post the current documentation for the schema diagram in the comment section. 
+Continue working on the audit script. 
+Post the current documentation for the schema diagram in the comment section. 
+
 ●  Gowthami Abbaraju: 
-○  Stay after the call to connect with the speaker regarding the health categories 
-issue. 
+Stay after the call to connect with the speaker regarding the health categories issue. 
+
 ●  Jasmitha Sri Akurathi: 
-○  Post the link to the wiki pages for enum tables in the issue comments. 
-○  Work on the ALTER commands to update the "comments" table to link it with the 
-"request" table. 
-○  Create the "about us" table. 
-○  Complete the new table scripts and submit them to the test branch by today or 
-tomorrow, before the scrum. 
+Post the link to the wiki pages for enum tables in the issue comments. 
+Work on the ALTER commands to update the "comments" table to link it with the "request" table. 
+Create the "about us" table. 
+Complete the new table scripts and submit them to the test branch by today or tomorrow, before the scrum. 
+
 ●  Joshitha Uppalapati: 
-○  Check the relationships of the "organization" table with the "users" table. 
-○  Receive credentials for the database from the speaker.
+Check the relationships of the "organization" table with the "users" table. 
+Receive credentials for the database from the speaker.
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
 Date: 1/12/2025
 Attendees:
