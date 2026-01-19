@@ -138,6 +138,7 @@ Receive credentials for the database from the speaker.
  ●  Time Sheet and Assignment Issues:   Siddhant was informed about Gauri Parmar and 
  Lokesh Jeswani assigning themselves tasks (like 163) and possibly filling out time sheets 
 and was instructed to report them to HR. 
+
 Action Items: 
 ●  Joshitha Uppalapati:  Help Tanvi with Ireland integration. Research and create a wiki 
 page for automation and capacity calculations, including documentation on testing and 
