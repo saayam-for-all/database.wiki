@@ -1,0 +1,1 @@
+### This page lists the ongoing and completed changes for the other microservice teams. The issues resolved in GitHub might take time to be implemented in the database, as the pipeline isn't set yet, and we are manually updating.
