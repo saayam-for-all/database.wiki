@@ -10,14 +10,70 @@ The minutes of each meeting will be documented and uploaded to the respective re
 
 **Guidelines for Documentation:**
 
-Date & Time: Monday (Weekly) - 04:00 PM PST - Pacific Time (USA)
+Date & Time: Wednesday (Weekly) - 09:00 AM PST - Pacific Time (USA)
+<details>
 
+Date: 4/1/2026
+Attendees: Pallavi, Srishti, Vikashini, Mohith, Vishakha, Vanshika, Tanvi, Joshitha
+
+1. Srishti
+•	Recording and creating MOM for this meeting as PM.
+•	Shared update on search functionality - Issue #90 (combined with GenAI team).
+•	Pallavi asked to check if Arup reviewed the document she sent and confirm the plan ahead.
+•	Arup to review ER data; Srishti to update in Slack and the relevant issue for continuity.
+
+2. Vikashini
+Issue #179
+•	Had trouble creating a PR, had pulled from test branch instead of main, with manual changes to supporting language column names.
+•	Pallavi: Never pull from test branch - always pull from main. Test branch has unnecessary commits.
+•	Current PR to be cancelled. Vikashini to fix the branch, create a new one from main, and raise a fresh PR targeting test.
+Audit 2 (with Vishakha)
+•	Posted test case scenarios in the shared document; audit query is finalized and optimized.
+•	Pallavi: Do not post actual database numbers in public GitHub issues.
+•	Pallavi: Do not commit the transaction during audit script testing - only capture outputs, then close without committing.
+•	To complete test cases within 2 days.
+
+3. Mohith
+Audit 3
+•	Excluded Step 3 (snapshot table check) as discussed; wrote test cases for remaining steps 1, 2, 4, total 10 snippets.
+•	Needs to cross-check views; may require a PG statement extension - permission previously managed by Mohan.
+•	Pallavi to review test cases; will explore snapshot table vs view alternatives and update in the issue.
+Issue #206 - CI/CD Pipeline
+•	Added to the database repository CI/CD pipeline proposal for review.
+•	To go through the final proposal and add any additional suggestions in the comments.
+•	Saturday meeting scheduled (makeup for last week) to sync on further issues.
+
+4. Vishakha
+•	Working on Audit 2 alongside Vikashini.
+•	Pallavi: Provide actual scripts, not just subheadings in the documentation - a full script is needed.
+•	Pallavi: Remove herself from the onboarding task issue as that work is complete.
+
+5. Vanshika
+DOB PR Issue
+•	Raised PR to main instead of test branch; only included the update command.
+•	Pallavi closing this PR. Vanshika to raise a new PR with 3 files: DDL command, users table changes, and a test case all targeting the test branch.
+Issue #45 - ERD
+•	Assigned to complete ERD work (issue #45) with Tanvi's permissions.
+•	Pallavi to share database credentials so Vanshika can verify the ERD against the actual database and reflect it in the draw.io diagram.
+
+6. Tanvi
+•	ERD (Issue #45) partially complete; remaining parts to be done by end of this week.
+•	Pallavi: Post the draw.io file link (not PNG) in the issue so Vanshika can make edits.
+•	To grant Vanshika edit permissions on the draw.io file.
+
+7. Joshitha
+•	Needs Pallavi's help for Stockholm work - to connect personally today.
+•	BA team: Clarified 2 MVP issues raised by the BA team; database-side work is done.
+•	Health category: Joshitha was only asked about user categories, not health. Pallavi to confirm with Gowthami whether health category inquiry is a separate item.
+•	Pallavi has raised issues and committed; may assign Joshitha and Tanvi to the issue for review & feedback.
+•	Plan: Connect today evening for Stockholm instance creation → Ireland and Virginia region changes with Tanvi → Saturday call for QA instance creation.
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------
 Attendees: Pallavi Chitrada, Ashutosh Khobarkede, Sharanya Gowda
 
 Topics Discussed: Reviewed the project tracker, updated outstanding issues, and accurately categorized them for improved tracking and resolution.
 
 Action Items: [List of action items with assigned owners and deadlines, if applicable]
-<details>
 
 Date: 08/18/2025
 Attendees: 
