@@ -13,6 +13,146 @@ The minutes of each meeting will be documented and uploaded to the respective re
 Date & Time: Wednesday (Weekly) - 09:00 AM PST - Pacific Time (USA)
 <details>
 
+Date: 04/15/2026
+Attendees: Srishti, Mohith, Vishakha, Vikashini, Tanvi
+
+1.	Mohith
+•	Status: 
+o	Issue #206 (CI/CD) → Recommendations shared, awaiting review 
+o	Issue #209 → In progress (PR raised, new branch created)
+•	Blocker: Issue #161 → Requires pg_stat_statements extension for testing 
+•	Next Steps: 
+o	Complete scripts + test files for #209 (ETA: Friday)
+o	Continue Git updates
+•	Dependencies: Pallavi (extension + review) 
+•	Extensions: pg_stat_statements (Issue #161) 
+
+2.	Vishakha
+•	Status: Issue #160 - creating snippets for audit 2 → Completed 
+•	Next Steps: Need a new task
+•	Dependencies: Pallavi (review + task allocation)
+
+3.	Vikashini
+•	Status: 
+o	PR issue #211 persists despite creating branch from main 
+o	Test cases created and shared (review pending) 
+•	Blocker: 
+o	Unable to proceed further due to unresolved PR issue
+o	Confusion on branch creation (repo vs fork)
+•	Next Steps: 
+o	Resolve PR issue 
+o	Reach out to Pallavi directly for resolution 
+•	Dependencies: Support required for PR issue resolution + guidance)
+
+4.	Tanvi
+•	Status: Working on Virginia & Ireland integration scripts 
+•	Blocker: Pending sync with Pallavi for execution 
+•	Next Steps: 
+o	Finalize scripts
+o	Connect next week for execution
+•	Dependencies: Pallavi (execution alignment)
+
+
+Actions Required from Pallavi (Lead)
+
+•	Enable pg_stat_statements extension, audit 3 (Issue #161 - Mohith) 
+•	Review: 
+o	CI/CD recommendations (#206 - Mohith) 
+o	Issue #160 - creating snippets for audit 2
+•	Assist in resolving: 
+o	PR issue #211(Vikashini) 
+•	Connect with: 
+o	Tanvi (integration execution alignment) 
+•	Assign tasks to: 
+o	Vishakha
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Date: 4/8/2026
+Attendees: Srishti, Joshitha, Gowthami, Tanvi, Mohith, Sahil, Vikashini, Suhas
+
+1.	Joshitha
+•	Status: Working on Stockholm instance setup 
+•	Blocker: Dependency on Krishna & Pallavi
+•	Next Steps: Continue follow-ups; update Git issue with status 
+•	Dependencies: External coordination (Krishna) 
+
+2.	Gowthami
+•	Status: 
+o	Issue #211 (Mapper Tables) → In progress (ETA: 2 days) 
+o	Audit Test Cases #163 → Completed (pending upload) 
+o	Help categories #90, review pending
+•	Blockers: None 
+•	Next Steps: 
+o	Complete Issue #211 and raise PR to test branch 
+o	Upload audit test cases for review 
+o	Provide progress updates in Git 
+•	Dependencies: Pallavi review needed for 2 issues & help needed in #211 issue
+
+3.	Tanvi
+•	Status: Working on Virginia & Ireland integration scripts 
+•	Blocker: Pending sync with Pallavi for execution 
+•	Next Steps: 
+o	Schedule discussion with Pallavi 
+o	Proceed with script execution post alignment 
+o	Follow up on ERD updates (draw.io edits) 
+•	Dependencies: Pallavi (execution alignment), Vanshika (ERD updates) 
+
+4.	Mohith
+•	Status: 
+o	#159, #161 → Completed 
+o	#206 (CI/CD) → Recommendations shared, awaiting review 
+o	#209 → In progress 
+•	Blocker: 
+o	Issue #161 → Requires pg_stat_statements extension for testing 
+•	Next Steps: 
+o	Continue work on #209 
+o	Update based on CI/CD feedback 
+o	Proceed with alternative approach if extension is delayed 
+•	Dependencies: Pallavi (extension + review) 
+•	Extensions: pg_stat_statements (Issue #161) 
+
+5.	Sahil
+•	Status: Code coverage script + automation completed; shared in GitHub 
+•	Blockers: 
+o	Pending Pallavi review 
+o	Possible permission constraints for workflow changes 
+•	Next Steps: Proceed after review and confirmation on permissions 
+•	Dependencies: Pallavi (review + permission clarity)
+
+6.	Vikashini
+•	Status: 
+o	PR issue persists despite creating branch from main 
+o	Test cases created and shared (review pending) 
+•	Blocker: Unable to proceed further due to unresolved PR issue 
+•	Next Steps: 
+o	Resolve PR issue 
+o	Complete review and proceed with next steps (test case validation) 
+•	Dependencies: Support required for PR issue resolution 
+
+7.	Suhas 
+•	Status: No issues assigned; onboarding in progress 
+•	Next Steps: Await issue assignment
+•	Dependencies: Pallavi (task allocation), GitHub access requested
+ 
+Actions Required from Pallavi(Lead)
+
+•	Enable pg_stat_statements extension, audit 3 (Issue #161 - Mohith) 
+•	Review: 
+o	CI/CD recommendations (#206 - Mohith) 
+o	Code coverage script (#185 - Sahil) 
+o	Audit Test Cases once uploaded (#163 - Gowthami)
+o	Help categories (#90 - Gowthami)
+•	Assist in resolving: 
+o	PR issue #211(Vikashini) 
+•	Connect with: 
+o	Tanvi (integration execution alignment) 
+o	Stockholm dependency (Joshitha / Krishna) 
+•	Assign tasks to: 
+o	Suhas 
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+
 Date: 4/1/2026
 Attendees: Pallavi, Srishti, Vikashini, Mohith, Vishakha, Vanshika, Tanvi, Joshitha
 
