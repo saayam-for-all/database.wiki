@@ -744,22 +744,52 @@ SELECT * FROM search_requests_hybrid(
 - pgvector GitHub issues
 - OpenAI API documentation (for embeddings)
 
+
+
+### **Security & DevSecOps Action Plan**
+
+**1. Implement Row-Level Security (RLS)**
+* **Action:** Enable RLS on core tables (`request`, `users`).
+* **Goal:** Create a policy that forces the DB to check a `user_id` context on every query. If the backend tries to pull a row it shouldn't, the DB returns zero results.
+
+**2. Standardize "User Context" Passing**
+* **Action:** Define a secure method for the backend to pass identity (e.g., `SET LOCAL app.user_id = '...'`).
+* **Goal:** Ensure this context is read-only for the session so it can’t be tampered with by the caller.
+
+**3. Shift to IAM Database Authentication**
+* **Action:** Move away from static DB passwords in the search service.
+* **Goal:** Use **AWS IAM Auth** so the backend uses short-lived tokens. This ensures only our specific AWS resources can hit the RDS search functions.
+
+**4. Enable pgAudit & Monitoring**
+* **Action:** Turn on the `pgAudit` extension in the RDS Parameter Group.
+* **Goal:** Log search queries and set up a **CloudWatch Alarm** to alert us if the DB "gatekeeper" blocks an unauthorized attempt (this acts as an early warning for IDOR bugs).
+
+**5. Enforce Encryption in Transit**
+* **Action:** Set `rds.force_ssl = 1`.
+* **Goal:** Protect the identity tokens and search parameters from being intercepted between the backend and the database.
+
 ---
+
+### **Summary of Responsibility**
+While the Dev team focuses on **how** to search (FTS, vectors, performance), we focus on **who** is allowed to see the results. We essentially provide the **infrastructure-level locks** that make their "gatekeeper" logic a reality.
+---
+
+
 
 ## Implementation Summary
 
-**Phase 1 (FTS + pg_trgm):**
+Phase 1 (FTS + pg_trgm):
 
 - Stage 1: Setup & Foundation
 - Stage 2: Request Search
 - Stage 3: User & Volunteer Search
 - Stage 4: Categories & Advanced Features
 - Stage 5: Testing & Optimization
-- **Total: 5 Stages, Production-ready**
+- Total: 5 Stages, Production-ready
 
 **Phase 2 (+ pgvector):**
 
 - Stage 1: pgvector Setup
 - Stage 2: Hybrid Search Implementation
 - Stage 3: Testing & Integration
-- **Total: 3 Stages, Enhanced capabilities**
+- Total: 3 Stages, Enhanced capabilities
