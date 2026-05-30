@@ -43,3 +43,47 @@ Since the Ireland and Stockholm instances are already on 16.10, upgrading to a n
 
 _Use Blue/Green Deployments:_ This is the safest way to perform the upgrade because it creates a "Green" environment (staging) on the chosen version. It allows one to verify that the application works correctly against the new version. It performs a near-zero-downtime "Switchover" when we are ready.
 
+### Part 1: Verification (Checking Versions & Health)<br>
+Check Engine Versions:<br>
+1. Open the [RDS Console](https://www.google.com/search?q=https://console.aws.amazon.com/rds/home%23databases:).
+2. Go to Databases and select instance (e.g., stockholm-saayam-database).
+3. On the Configuration tab, locate the Engine version.
+4. Compare this version against the list provided in the AWS notification. If it matches, the instance needs an update.
+
+Check Health Events:<br>
+1. Navigate to Health: Go to the [AWS Health Dashboard](https://health.aws.amazon.com/health/home).
+2. Check Scheduled Changes: Look at the Scheduled Changes tab. One should see a notification titled similar to "RDS PostgreSQL minor version upgrade."
+3. View Affected Resources: Click on the event to open the details pane. Select the Affected resources tab. This will list the specific database instances (DB Instance IDs) that require the upgrade.
+
+### Part 2: Preparation & Strategy<br>
+Select Target Version:<br>
+Staying within the same major version is the safest path as it avoids complex code changes.
+
+Create a Backup:<br>
+1. In your console, on the left-hand sidebar, click [Snapshots](https://eu-north-1.console.aws.amazon.com/rds/home?region=eu-north-1#snapshots-list:).
+2. Click the Take snapshot button.
+3. Select instance
+4. Give it a name like pre-upgrade-snapshot-may30 and click Take snapshot.
+5. Wait for this to complete (the status will change from "Creating" to "Available").
+
+### Step 3: Execute the Blue/Green Deployment<br>
+This is the "zero-downtime" method that avoids direct modification of the current production database.<br>
+1. Navigate back to database: [Databases](https://eu-north-1.console.aws.amazon.com/rds/home?region=eu-north-1#databases:) > stockholm-saayam-database.
+2. Click the [Actions](https://eu-north-1.console.aws.amazon.com/console/home?region=eu-north-1) dropdown button at the top right.
+3. Select Create blue/green deployment.
+4. Configure the Green Environment:<br>
+Deployment name: Use something descriptive like upgrade-16-14-green.<br>
+Engine version: Select the highest version available in the 16.x series (e.g., 16.14 or the latest one in the list).<br>
+Keep the instance class (db.t4g.micro) the same as your current database.<br>
+5. Click Create.
+
+Note: AWS will now spin up a "Green" clone of the database running the new version. This process takes a few minutes. One can monitor the progress on the main RDS Dashboard.
+
+### Step 4: Validate and Switchover<br>
+1. Once the "Green" environment is Available:
+Test: One will see a new database instance created. Connect your application to this new "Green" endpoint (you can find this in the Connectivity & security tab of the new instance) to ensure your app functions correctly.<br>
+2. Once satisfied, go back to the original (Blue) database instance page.
+Click the Actions menu again.<br>
+Select Switchover.<br>
+
+This will automatically promote the "Green" database to become the new primary production instance, and the old "Blue" database will be kept for a short time before being decommissioned.
