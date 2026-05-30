@@ -102,3 +102,5 @@ A fluctuating lag value between numbers like 4 and 79 is actually excellent news
 Why Lag Is Not 0 (The "Heartbeat" Effect)AWS RDS calculates replication lag by comparing the position of the last change written on the Blue database to the position of the last change processed on the Green database. Because your database is completely quiet, no new write actions are being generated to update that position tracking marker. The lag value you see is simply a minor historical buffer of internal background system noise (like PostgreSQL internal housekeeping or AWS health checks) that hasn't officially closed out yet.
 
 <img width="1365" height="708" alt="image" src="https://github.com/user-attachments/assets/061f688e-5131-44bf-addc-e5f5a7ca8edd" />
+<img width="1565" height="378" alt="image" src="https://github.com/user-attachments/assets/6962f18e-9d2b-46fd-a76e-dc91de8658a4" />
+
