@@ -87,3 +87,13 @@ Click the Actions menu again.<br>
 Select Switchover.<br>
 
 This will automatically promote the "Green" database to become the new primary production instance, and the old "Blue" database will be kept for a short time before being decommissioned.
+
+
+
+<img width="1538" height="770" alt="image" src="https://github.com/user-attachments/assets/d295979e-7b13-41c6-827c-ccd4aa933a96" />
+
+
+1:29 AM IST - 4 Seconds
+1:33 AM IST - 184 Seconds
+1:40 AM IST - 109 Seconds
+1:56 AM IST - 79 Seconds
