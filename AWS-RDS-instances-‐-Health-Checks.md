@@ -32,10 +32,14 @@ _**(05/30/2026)**_
 **Start time**
 **Sun, 31 May 2026 08:00:00 GMT**
 
-Instance Engine Checks -
+Instance Engine Checks -<br>
+saayam-dev-rds: us-east-1: 16.8<br>
+ireland-saayam-database: eu-west-1: 16.10<br>
+stockholm-saayam-database: eu-north-1a: 16.10<br>
 
-saayam-dev-rds: us-east-1: 16.8
+Target Version: You should aim to upgrade all instances to the latest stable minor version, which, according to the notification, is 14.20, 15.15, 16.11, 17.7 (or higher).<br>
+Note: It is highly recommended to stick to the same major version (16.x) and upgrade to the latest minor version (which is at least 16.11 or higher, such as 16.14) rather than jumping to 17.7. Moving from 16.10 to 16.14 is a "minor" upgrade. These are designed to be low-risk, backward-compatible, and do not change the internal data format of your database. They contain only security patches and bug fixes. Moving from 16.x to 17.x is a "major" upgrade. This changes the internal storage format and system tables. It is significantly more complex, carries a higher risk of breaking application queries, and requires more rigorous testing (like dump/reload or pg_upgrade). <br>
+Since Ireland and Stockholm instances are already on 16.10, upgrading to a newer 16.x version will be the safest and fastest way to comply with the AWS requirement without needing a major overhaul of application code.
 
-ireland-saayam-database: eu-west-1: 16.10
+Use Blue/Green Deployments: As we discussed, use the Blue/Green Deployment feature in the RDS console. This is the safest way to perform the upgrade because it creates a "Green" environment (staging) on the chosen version. It allows you to verify your application works correctly against the new version. It performs a near-zero-downtime "Switchover" when you are ready.
 
-stockholm-saayam-database: eu-north-1a: 16.10
