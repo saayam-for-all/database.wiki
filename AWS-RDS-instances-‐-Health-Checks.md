@@ -72,15 +72,16 @@ This is the "zero-downtime" method that avoids direct modification of the curren
 2. Click the [Actions](https://eu-north-1.console.aws.amazon.com/console/home?region=eu-north-1) dropdown button at the top right.
 3. Select Create blue/green deployment.
 4. Configure the Green Environment:<br>
-Deployment name: Use something descriptive like upgrade-16-14-green.<br>
+Deployment name: Use something descriptive like versionupgrade-16-14.<br>
 Engine version: Select the highest version available in the 16.x series (e.g., 16.14 or the latest one in the list).<br>
-Keep the instance class (db.t4g.micro) the same as your current database.<br>
+Keep the instance class (db.t4g.micro) the same as the current database.<br>
 5. Click Create.
 
 Note: AWS will now spin up a "Green" clone of the database running the new version. This process takes a few minutes. One can monitor the progress on the main RDS Dashboard.
 
 ### Step 4: Validate and Switchover<br>
 1. Once the "Green" environment is Available:
+Replication: Wait for the green instance to be replicated properly without any lag, i.e., 0. <br>
 Test: One will see a new database instance created. Connect your application to this new "Green" endpoint (you can find this in the Connectivity & security tab of the new instance) to ensure your app functions correctly.<br>
 2. Once satisfied, go back to the original (Blue) database instance page.
 Click the Actions menu again.<br>
@@ -88,19 +89,22 @@ Select Switchover.<br>
 
 This will automatically promote the "Green" database to become the new primary production instance, and the old "Blue" database will be kept for a short time before being decommissioned.
 
+### Process Screenshots
 
+<img width="1365" height="708" alt="image" src="https://github.com/user-attachments/assets/061f688e-5131-44bf-addc-e5f5a7ca8edd" />
+
+<img width="1565" height="378" alt="image" src="https://github.com/user-attachments/assets/6962f18e-9d2b-46fd-a76e-dc91de8658a4" />
+
+1:29 AM IST - 4 Seconds<br>
+1:56 AM IST - 79 Seconds<br>
+
+A fluctuating lag value is between numbers like 4 and 79. It confirms that our logical replication stream is healthy, active, and functioning exactly as designed. Why the Number Is Bouncing Around? Even though our application has no active API traffic or cron jobs, PostgreSQL is never truly idle. <br>
+Internal Heartbeats: AWS RDS continuously runs internal background queries to check database health and gather metrics.<br>
+The Fluctuations: When an internal health check writes a tiny system log, the lag jumps slightly (e.g., to 79). Milliseconds later, the Green instance processes it, and the lag plummets back down to near zero (e.g., 4).<br>
+The Verdict: The real-time replication is working in milliseconds. This tiny variance is completely harmless.<br>
+The lag value you see is simply a minor historical buffer of internal background system noise (like PostgreSQL internal housekeeping or AWS health checks) that hasn't officially closed out yet.<br>
 
 <img width="1538" height="770" alt="image" src="https://github.com/user-attachments/assets/d295979e-7b13-41c6-827c-ccd4aa933a96" />
 
-
-1:29 AM IST - 4 Seconds
-1:33 AM IST - 184 Seconds
-1:40 AM IST - 109 Seconds
-1:56 AM IST - 79 Seconds
-
-A fluctuating lag value between numbers like 4 and 79 is actually excellent news. It confirms that your logical replication stream is healthy, active, and functioning exactly as designed. Why the Number Is Bouncing Around. Even though your application has no active API traffic or cron jobs, PostgreSQL is never truly idle. Internal Heartbeats: AWS RDS continuously runs internal background queries to check database health and gather metrics.The Fluctuations: When an internal health check writes a tiny system log, the lag jumps slightly (e.g., to 79). Milliseconds later, the Green instance processes it, and the lag plummets back down to near zero (e.g., 4).The Verdict: You are seeing real-time replication working in milliseconds. This tiny variance is completely harmless.
-Why Lag Is Not 0 (The "Heartbeat" Effect)AWS RDS calculates replication lag by comparing the position of the last change written on the Blue database to the position of the last change processed on the Green database. Because your database is completely quiet, no new write actions are being generated to update that position tracking marker. The lag value you see is simply a minor historical buffer of internal background system noise (like PostgreSQL internal housekeeping or AWS health checks) that hasn't officially closed out yet.
-
-<img width="1365" height="708" alt="image" src="https://github.com/user-attachments/assets/061f688e-5131-44bf-addc-e5f5a7ca8edd" />
-<img width="1565" height="378" alt="image" src="https://github.com/user-attachments/assets/6962f18e-9d2b-46fd-a76e-dc91de8658a4" />
+<img width="1018" height="304" alt="image" src="https://github.com/user-attachments/assets/bd2ca752-4ca9-4ac9-a426-63282dfda8cc" />
 
