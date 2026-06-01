@@ -124,7 +124,7 @@ The is_eu check is really only meaningful during user creation routing, and that
 
 ### Table Classification
 Based on the full DDL list, every table was classified into three categories:<br>
-_Static Reference tables (no user link needed):_country, state, city, help_categories, request_status, request_priority, sla, notification_types, identity_type, and others — these are global lookup tables with no user identity.<br>
+_Static Reference tables (no user link needed):_ country, state, city, help_categories, request_status, request_priority, sla, notification_types, identity_type, and others — these are global lookup tables with no user identity.<br>
 _PII related (stay regional, contain PII or sensitive operational data):_ user_locations, volunteer_locations, user_availability, volunteer_applications, volunteer_details, user_additional_details, user_signoff, volunteer_rating, user_notification_preferences, user_notification_status, notifications<br>
 _Operational tables (global operational tables, cross-region safe):_ request, action, volunteers_assigned, user_skills, org_skills, help_categories_map, user_category, fraud_requests, req_add_info, req_comments, request_for, request_isleadvol, user_org_map, organizations, volunteer_organizations
 
@@ -172,7 +172,7 @@ This uses the existing 1,000,000 divisor. As identified, LPAD truncates the larg
 Output: SID-00-004-010-003<br>
 Why: The trillions part (2,000,000) is stripped away by the modulo/division math used to fit the number into the 3-digit segments.
 
-Still figuring out the generator approach: **_Is having the trillion-digit placeholder good for the platform?_** <br>
+**_Still figuring out the generator approach: Is having the trillion-digit placeholder good for the platform?_** <br>
 STD-00-000-XXX-XXX-XXX-XXX (Virginia created)<br>
 STD-00-002-XXX-XXX-XXX-XXX (Ireland created)<br>
 The Difference in Structure<br>
