@@ -88,7 +88,7 @@ That's why we are considering adding **_only the user_id of the Ireland region i
 **NOTE:** The same concept can be applied to Ireland Disaster Recovery process. When the Ireland region is down, all the newly created users' records should be stored in the Stocklohm first. Instead of having a dual sequence generator, we can have an Ireland region sequence generator with the Sequence Range Partitioning concept.
 
 ### Conclusion:
-We are not going to remove the **_user_id_**as the primary key. Keep the user_id as our key point with an **_is_eu_**flag for support. 
+We are not going to remove the **_user_id_** as the primary key. Keep the user_id as our key point with an **_is_eu_** flag for support. 
 
 In the Virginia region, the user_id will have a sequence generator that creates the non-EU users. And all the Ireland region users' user_ids will be stored in the Virginia Users' table for the operational table to work. When the Virginia region is down, the new Virginia users are created in the Ireland region, which has a dual sequence generator and a different starting count of user_ids. When the region is up again, the details are copied back to the Virginia region. Any newly created Ireland users' user_ids will also be synced. When the Ireland region is down, the Stocklohm region created the EU users with a different starting count of EU IDs. When the region is up, all the EU user records created would be copied to the Ireland region, and their IDs are stored in the Users table of the Virginia region.
 
