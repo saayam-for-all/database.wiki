@@ -113,7 +113,7 @@ The is_eu check is really only meaningful during user creation routing, and that
 6. Insert the user_id created in Ireland into the Virginia users table using API/ another transaction, maintaining the CAP theorem.
 7. During the asynchronous replication, this record is stored in the Stocklohm region.
 
-**Virginia goes offline: non-EU 'C' user **
+**Virginia goes offline: non-EU 'C' user**
 1. The volunteer team gets the user data with the region confirmation.
 2. Service checks is_eu = FALSE → goes for DB connection - Ireland as Virginia is unreachable 
 3. Opens a database transaction (BEGIN)
