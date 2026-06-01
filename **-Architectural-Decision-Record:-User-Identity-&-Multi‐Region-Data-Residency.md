@@ -155,7 +155,7 @@ To prevent the "Sequence Generator Clash" (Issue 3 & 4), the sequence logic insi
 **_Ireland Sequence Range:_** $2,000,000,000,000$ and above.<br>
 **_Impact:_** If Virginia goes down, Ireland takes over registration of non-EU users using the $2$ Trillion+ range. This prevents ID collisions when the regions eventually sync back up.
 
-**_The sequence generator code is in progress._**
+**_The sequence generator code is in progress._**<br>
 **Version 1: Hardcoded Prefix (SID-00-002-...)**<br>
 This approach simply sets the prefix string manually. It is the most robust because it doesn't care what the underlying seq_id value is.<br>
 Output: SID-00-002-004-010-003<br>
@@ -163,12 +163,12 @@ Why: You essentially tell the trigger: "Any non-EU user created here is an Irela
 
 **Version 2: Keep the Trillion**<br>
 This version uses a divisor of 1,000,000,000 (1 billion) to ensure the first 002 is captured.<br>
-Math:$2,000,004,010,003 / 1,000,000,000 = 2,000$ (This results in 2000, which is 4 digits).<br>
+Math:2,000,004,010,003 / 1,000,000,000 = 2,000 (This results in 2000, which is 4 digits).<br>
 Fix: To keep it to 3 digits, must accept that the "2" in 2 trillion is the marker. If we want 3 digits, calculate (seq_id / 1,000,000,000) % 1000.Output: SID-00-002-004-010-003<br>
-Risk: Extremely fragile. If the sequence ever crosses into the 3-trillion range, you have to rewrite the math.
+Risk: Extremely fragile. If the sequence ever crosses into the 3-trillion range, we need to rewrite the math.
 
 **Version 3: Reduced (Math-Based)**<br>
-This uses the existing $1,000,000$ divisor. As identified, LPAD truncates the larger magnitude.<br>
+This uses the existing 1,000,000 divisor. As identified, LPAD truncates the larger magnitude.<br>
 Output: SID-00-004-010-003<br>
 Why: The trillions part (2,000,000) is stripped away by the modulo/division math used to fit the number into the 3-digit segments.
 
@@ -183,9 +183,9 @@ If we want to use the format with 4 segments, you would need to:<br>
 Modify the Trigger: Add a fourth || '-' || LPAD(...) block to the ID generation function.<br>
 Update the Divisor Logic: To fill 4 segments (12 digits total), adjust the math so that the seq_id is divided and modulo-ed across four buckets instead of three.<br>
 
-**_Hardcode prefix way_**
+**_Hardcode prefix way_**<br>
 `CREATE SEQUENCE ireland_dev_saayam_rdbms.seq_ireland_user_id START WITH 2000000000000 INCREMENT BY 1;`<br>
-``<br>
+<br>
 `CREATE OR REPLACE FUNCTION generate_sid_4seg()`<br>
 `RETURNS TRIGGER AS $$`<br>
 `DECLARE`<br>
@@ -214,26 +214,25 @@ Update the Divisor Logic: To fill 4 segments (12 digits total), adjust the math 
 `$$ LANGUAGE plpgsql;`<br>
 
 
-Update CREATE SEQUENCE:<br>
+1. Update CREATE SEQUENCE:<br>
 Ensure every region has a sequence that starts at a unique "Trillion" block to guarantee no collisions:<br>
 Virginia: START WITH 1000000000000 (1 Trillion)<br>
 Ireland: START WITH 2000000000000 (2 Trillion)<br>
 
-Synchronize All Regions:<br>
+2. Synchronize All Regions:<br>
 Deploy the generate_sid_4seg() function to every database instance. Each region's version of the function must have its own region_prefix hardcoded (e.g., 001 for Virginia, 002 for Ireland).
 
-Update Foreign Keys:<br>
+3. Update Foreign Keys:<br>
 Format of the user_id is changed, ensure that all FOREIGN KEY constraints (like in request or volunteers_assigned) are configured with ON UPDATE CASCADE. This ensures that if we ever need to perform a cleanup or batch update, the references remain intact.
 
-Database Migration:<br>
+4. Database Migration:<br>
 user_id is a PRIMARY KEY; one cannot simply ALTER the existing data without dropping dependent foreign keys first. 
-1. Create the new function.
-2. Adding the new logic to a new column (e.g., new_user_id).
-3. Updating dependent tables.
-4. Swapping the primary key.
+* Create the new function.
+* Adding the new logic to a new column (e.g., new_user_id).
+* Updating dependent tables.
+* Swapping the primary key.
 
-_Pros:_ It is decoupled from the sequence math. One can change the sequence to start at 2,050,000,000,000 if we need to, and the ID would still cleanly say STD-00-002-.... It prevents "math drift," where a sequence change accidentally changes the ID prefix.
-
+_Pros:_ It is decoupled from the sequence math. One can change the sequence to start at 2,050,000,000,000 if we need to, and the ID would still cleanly say STD-00-002-.... It prevents "math drift," where a sequence change accidentally changes the ID prefix.<br>
 _Cons:_ Have to manually edit the function if ever add another region
 
 **_Mathematical Extraction (No Hardcoding)_**<br>
