@@ -131,7 +131,7 @@ _PII related (stay regional, contain PII or sensitive operational data):_ user_l
 _Operational tables (global operational tables, cross-region safe):_ request, action, volunteers_assigned, user_skills, org_skills, help_categories_map, user_category, fraud_requests, req_add_info, req_comments, request_for, request_isleadvol, user_org_map, organizations, volunteer_organizations
 
 ## Things to be noted
-### The users Table (Regional PII Management)
+## The users Table (Regional PII Management)
 This is the most critical change.<br>
 **_Virginia:_** This table will now serve as a "Global Registry" of sorts. While it only stores PII for non-EU users, it will now also store the user_id records for EU users (without their PII) to satisfy foreign key constraints for operational tables.<br>
 **_Ireland:_** This table remains the primary store for EU user PII.<br>
@@ -146,12 +146,12 @@ This is the most critical change.<br>
 `ALTER TABLE stocklohm_dev_saayam_rdbms.users ` <br>
 `ADD COLUMN is_eu BOOLEAN DEFAULT TRUE;`
 
-### Operational Tables (Foreign Key Integrity)
+## Operational Tables (Foreign Key Integrity)
 Tables such as request, action, volunteers_assigned, and req_comments are classified as Global Operational Tables.<br>
 **_Change:_** Because we are keeping user_id as the primary key and foreign key, these tables do not require a massive DDL refactor.<br>
 **_Workflow:_** To maintain referential integrity, when an EU user is created in Ireland, the user_id must be asynchronously (or via API) inserted into the Virginia users table. This ensures that when a global admin in Virginia looks at an action or request record, the database doesn't throw a foreign key violation error, even though the actual PII for that user resides securely in Ireland.
 
-### Disaster Recovery (DR) and Sequence Ranges:
+## Disaster Recovery (DR) and Sequence Ranges:
 To prevent the "Sequence Generator Clash" (Issue 3 & 4), the sequence logic inside ddl_users.sql must be updated to support Sequence Range Partitioning<br>
 The platform runs across three regions. Each region has a non-overlapping sequence range to prevent ID collisions, <br>
 especially during Disaster Recovery of Virginia:<br>
@@ -166,7 +166,7 @@ especially during Disaster Recovery of Virginia:<br>
 
 **_The sequence generator code is in progress._**<br>
 
-**Version 1: Hardcoded Prefix (SID-00-002-...)**<br>
+### Version 1: Hardcoded Prefix (SID-00-002-...)
 The user_id format is: STD-00-[seg1]-[seg2]-[seg3]-[seg4]-[seg5] (5 segments, 3 digits each) <br>
 The region identity is explicitly written into the function. The sequence value is stripped of its trillion base using % 1,000,000,000,000 before being split into the remaining 4 segments.<br>
 
@@ -206,7 +206,7 @@ Output: STD-00-002-000-004-010-003
 Why: You essentially tell the trigger: "Any non-EU user created here is an Ireland-DR user, so prefix with 002."
 
 
-**Version 2: Keep the Trillion**<br>
+### Version 2: Keep the Trillion
 The region identity is derived from the sequence value itself. Since the sequence starts at an exact trillion multiple, dividing by 1T naturally produces the region segment. No prefix string is written anywhere in the function. <br>
 
 > CREATE OR REPLACE FUNCTION generate_sid()<br>
@@ -250,7 +250,7 @@ Output: STD-00-002-000-004-010-003
 |Adding a new region | Edit one line per function | Just set correct sequence start|
 |Risk level | Low | Medium — hidden contract on sequence start|
 
-**What actually happens?**
+### What actually happens?
 This is the original generate_sid() logic that was already in place, unchanged. It uses 1,000,000 as the base divisor and produces 3 segments.<br>
 If the same logic is used, the trillions part (2,000,000) is stripped away by the modulo/division math used to fit the number into the 3-digit segments.
 
