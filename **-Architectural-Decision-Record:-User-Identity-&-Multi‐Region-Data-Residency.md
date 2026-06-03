@@ -271,6 +271,9 @@ Virginia comes back up, sync begins:
 
 The two sequences were designed to be non-overlapping, but the math throws away the information. The trillion-range partitioning becomes completely useless. This only works if the logic is for a Virginia-only operation.
 
+### Why Trillion?
+Even at 100 million users — which would make Saayam one of the largest volunteer platforms in the world — we're well within the billion range.<br>
+The trillion base for user_id stays as is, not because we need that many users, but because the gap between regions needs to be large enough that it can never accidentally be crossed. Billions would actually work too, but a trillion is a clean, readable boundary that makes the partitioning obvious at a glance.
 
 ## Sequence Generators in Request and Organization tables
 
