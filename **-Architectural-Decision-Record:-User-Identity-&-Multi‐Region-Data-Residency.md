@@ -330,6 +330,11 @@ So changing to BIGINT gives you up to 9.9 billion requests per region with the e
 
 
 
+**CHANGE TRILLION TO MAX OF 10 BILLION**
+**BUT NEED TO CHECK THE REQUEST LIMITS**
+
+
+
 
 
 
