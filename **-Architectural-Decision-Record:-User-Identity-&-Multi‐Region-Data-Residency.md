@@ -272,6 +272,64 @@ Virginia comes back up, sync begins:
 The two sequences were designed to be non-overlapping, but the math throws away the information. The trillion-range partitioning becomes completely useless. This only works if the logic is for a Virginia-only operation.
 
 
+## Sequence Generators in Request and Organization tables
+
+For user_id, we have the trillion range partitioning specifically because of DR copy-back collision risk. For requests, there's no replication issue — all requests live in all regions. So the question is purely:<br>
+**How many requests can this platform realistically generate?<br>**
+
+For this, we can go with the _**prefix approach**_. Simple counter per region, no trillion base needed. Each region's sequence starts at `1`. No collision risk because the region prefix already differentiates them.
+
+### What is actually happening
+> 'REQ-' || <br>
+> LPAD(FLOOR(seq_id / 100000000)::TEXT, 2, '0') || '-' ||        -- 2 digits<br>
+> LPAD(FLOOR((seq_id % 100000000) / 100000)::TEXT, 3, '0') || '-' ||  -- 3 digits<br>
+> LPAD(FLOOR((seq_id % 100000) / 1000)::TEXT, 3, '0') || '-' ||  -- 3 digits<br>
+> LPAD((seq_id % 1000)::TEXT, 4, '0')                             -- 4 digits<br>
+
+So the original format is:<br>
+**REQ-XX-XXX-XXX-XXXX**
+
+### For REQ-01-XXXXX Prefix
+The 01 is the Virginia region prefix (hardcoded). So the question is — how many X's do we need after it?<br>
+REQ-01-XXXXXXXXX - 9 count - 999,999,999 ~1 billion <br>
+REQ-01-XXXXXXXXXXXX - 12 count - 999,999,999,999 ~1 trillion, future proof<br>
+Given the platform scale, 9 digits is realistic, and 12 digits is future-proof.
+
+So the format would be:<br>
+REQ-01-000-000-001   ← split into 3x3 for readability in Virginia region
+
+> CREATE OR REPLACE FUNCTION virginia_dev_saayam_rdbms.generate_request_id()<br>
+> RETURNS TRIGGER AS $$<br>
+> DECLARE<br>
+>     seq_id **BIGINT**;<br>
+>     new_id TEXT;<br>
+>     region_prefix TEXT;<br>
+> BEGIN<br>
+>     region_prefix := '01'; -- 01 = Virginia | 02 = Ireland | 03 = Stockholm <br>
+
+>     seq_id := nextval('virginia_dev_saayam_rdbms.request_id_seq'); 
+
+>     new_id := 'REQ-' || region_prefix || '-' ||<br>
+>               LPAD(FLOOR(seq_id / 1000000)::TEXT, 3, '0') || '-' ||<br>
+>               LPAD(FLOOR((seq_id % 1000000) / 1000)::TEXT, 3, '0') || '-' ||<br>
+>               LPAD((seq_id % 1000)::TEXT, 3, '0');<br>
+
+>     NEW.req_id := new_id;<br>
+>     RETURN NEW;<br>
+> END;<br>
+> $$ LANGUAGE plpgsql;<br>
+
+**NOTE:** INT in PostgreSQL caps at 2,147,483,647 — so if the sequence ever crosses 2.1 billion, nextval would overflow the seq_id variable and throw an error, even though the column itself is VARCHAR and could hold any string.
+
+If we change to BIGINT, the sequence variable can do<br>
+FLOOR(seq_id / 100000000)        -- seg1, 2 digits, max 99<br>
+FLOOR((seq_id % 100000000) / 100000)  -- seg2, 3 digits, max 999<br>
+FLOOR((seq_id % 100000) / 1000)  -- seg3, 3 digits, max 99  (only 2 digits, 100000/1000 = 100, not 999)<br>
+(seq_id % 1000)                  -- seg4, 4 digits, max 999 (LPAD 4 but value only goes to 999)<br>
+So changing to BIGINT gives you up to 9.9 billion requests per region with the existing format. (Caps: 99 * 100,000,000 = 9,900,000,000  →  ~9.9 billion)
+
+
+
 
 
 
