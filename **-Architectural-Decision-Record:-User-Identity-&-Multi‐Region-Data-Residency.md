@@ -3,9 +3,9 @@ The platform **Saayam For All** operates across three geographic regions:<br>
 **Ireland, EU** - the EU-specific region<br>
 **Stocklohm, EU** - the second EU-specific region<br>
 
-The platform manages beneficiaries and volunteers, and helps with requests globally. The core schema challenge was: how to build a unified global system while keeping EU user data compliant with GDPR and data residency laws.
-
-### What is Already There?
+The platform manages beneficiaries and volunteers, and helps with requests globally. The core schema challenge was how to build a unified global system while ensuring EU user data complied with GDPR and data residency laws.
+ 
+## What is Already There?
 **Existing Setup:**
 1. A user's table in Virginia with PII (name, email, phone, address, etc.)
 2. A sequence generator generate_sid() that creates IDs in the format SID-00-XXX-XXX-XXX
@@ -15,8 +15,8 @@ The platform manages beneficiaries and volunteers, and helps with requests globa
 **The Problem:<br>**
 The existing user_id is both a database primary key and a regional identity marker. There was no concept of a "global" identifier that could safely travel across regions without carrying PII or violating compliance rules.
 
-**The Core Issues Identified<br>**
-**Issue 1** — Data Residency & GDPR of EU user PII (name, email, address) cannot legally rest in a US-based database. If you store an EU user's record in Virginia, you're violating data residency rules. But if Virginia can't see EU user data, how does it process help requests for those users?<br>
+## The Core Issues Identified
+**Issue 1** — Data Residency & GDPR: EU user PII (name, email, address) cannot legally reside in a US-based database. If you store an EU user's record in Virginia, you're violating data residency rules. But if Virginia can't see EU user data, how does it process help requests for those users?<br>
 **Issue 2** — Foreign Key Constraints: All operational tables (requests, actions, comments) use user_id as a foreign key. If an EU user's user_id lives only in Ireland, Virginia can't link a help request to that user without breaking referential integrity.<br>
 **Issue 3** — The Sequence Generator Clash Virginia's sequence generates SID-00-... and Ireland's generates SID-EU-.... You cannot insert one region's ID format into the other region's tables without breaking the sequence format validation.<br>
 **Issue 4** — Disaster Recovery (DR) If Virginia goes down, Ireland must temporarily register all users (including Non-EU ones). But Ireland's sequence generator doesn't know where Virginia stopped. When Virginia comes back, how do you sync without creating duplicate IDs?
@@ -87,14 +87,14 @@ That's why we are considering adding **_only the user_id of the Ireland region i
 
 **NOTE:** The same concept can be applied to Ireland Disaster Recovery process. When the Ireland region is down, all the newly created users' records should be stored in the Stocklohm first. Instead of having a dual sequence generator, we can have an Ireland region sequence generator with the Sequence Range Partitioning concept.
 
-### Conclusion:
+## Conclusion:
 We are not going to remove the **_user_id_** as the primary key. Keep the user_id as our key point with an **_is_eu_** flag for support. 
 
 In the Virginia region, the user_id will have a sequence generator that creates the non-EU users. And all the Ireland region users' user_ids will be stored in the Virginia Users' table for the operational table to work. When the Virginia region is down, the new Virginia users are created in the Ireland region, which has a dual sequence generator and a different starting count of user_ids. When the region is up again, the details are copied back to the Virginia region. Any newly created Ireland users' user_ids will also be synced. When the Ireland region is down, the Stocklohm region created the EU users with a different starting count of EU IDs. When the region is up, all the EU user records created would be copied to the Ireland region, and their IDs are stored in the Users table of the Virginia region.
 
 The is_eu check is really only meaningful during user creation routing, and that routing decision is made by the Volunteer Microservice — not the database.
 
-### Complete User creation workflow
+## Complete User creation workflow
 
 **Normal operation: non-EU 'A' user**
 1. The volunteer team gets the user data with the region confirmation.
@@ -122,18 +122,20 @@ The is_eu check is really only meaningful during user creation routing, and that
 6. During the asynchronous replication, this record is stored in the Stocklohm region.
 7. When the Virginia region is up, sync back the record to the Virginia region. 
 
-### Table Classification
+## Table Classification
 Based on the full DDL list, every table was classified into three categories:<br>
 _Static Reference tables (no user link needed):_ country, state, city, help_categories, request_status, request_priority, sla, notification_types, identity_type, and others — these are global lookup tables with no user identity.<br>
+
 _PII related (stay regional, contain PII or sensitive operational data):_ user_locations, volunteer_locations, user_availability, volunteer_applications, volunteer_details, user_additional_details, user_signoff, volunteer_rating, user_notification_preferences, user_notification_status, notifications<br>
+
 _Operational tables (global operational tables, cross-region safe):_ request, action, volunteers_assigned, user_skills, org_skills, help_categories_map, user_category, fraud_requests, req_add_info, req_comments, request_for, request_isleadvol, user_org_map, organizations, volunteer_organizations
 
-### Things to be noted
-**The users Table (Regional PII Management)**<br>
+## Things to be noted
+### The users Table (Regional PII Management)
 This is the most critical change.<br>
 **_Virginia:_** This table will now serve as a "Global Registry" of sorts. While it only stores PII for non-EU users, it will now also store the user_id records for EU users (without their PII) to satisfy foreign key constraints for operational tables.<br>
 **_Ireland:_** This table remains the primary store for EU user PII.<br>
-**_Schema Change:_**Implementing an is_eu boolean flag in all the regions of the Users table. This flag is essential for the application layer to determine whether to route a record to Virginia or Ireland during user creation.
+**_Schema Change:_** Implementing an is_eu boolean flag in all the regions of the Users table. This flag is essential for the application layer to determine whether to route a record to Virginia or Ireland during user creation.
 
 `ALTER TABLE virginia_dev_saayam_rdbms.users `<br>
 `ADD COLUMN is_eu BOOLEAN DEFAULT FALSE;`
@@ -144,12 +146,12 @@ This is the most critical change.<br>
 `ALTER TABLE stocklohm_dev_saayam_rdbms.users ` <br>
 `ADD COLUMN is_eu BOOLEAN DEFAULT TRUE;`
 
-**Operational Tables (Foreign Key Integrity)**<br>
+### Operational Tables (Foreign Key Integrity)
 Tables such as request, action, volunteers_assigned, and req_comments are classified as Global Operational Tables.<br>
 **_Change:_** Because we are keeping user_id as the primary key and foreign key, these tables do not require a massive DDL refactor.<br>
 **_Workflow:_** To maintain referential integrity, when an EU user is created in Ireland, the user_id must be asynchronously (or via API) inserted into the Virginia users table. This ensures that when a global admin in Virginia looks at an action or request record, the database doesn't throw a foreign key violation error, even though the actual PII for that user resides securely in Ireland.
 
-**Disaster Recovery (DR) and Sequence Ranges:**<br>
+### Disaster Recovery (DR) and Sequence Ranges:
 To prevent the "Sequence Generator Clash" (Issue 3 & 4), the sequence logic inside ddl_users.sql must be updated to support Sequence Range Partitioning<br>
 The platform runs across three regions. Each region has a non-overlapping sequence range to prevent ID collisions, <br>
 especially during Disaster Recovery of Virginia:<br>
