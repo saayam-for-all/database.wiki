@@ -167,7 +167,7 @@ especially during Disaster Recovery of Virginia:<br>
 **_The sequence generator code is in progress._**<br>
 
 ### Version 1: Hardcoded Prefix (SID-00-002-...)
-The user_id format is: STD-00-[seg1]-[seg2]-[seg3]-[seg4]-[seg5] (5 segments, 3 digits each) <br>
+The user_id format is: **STD-00-[seg1]-[seg2]-[seg3]-[seg4]-[seg5]** (5 segments, 3 digits each) <br>
 The region identity is explicitly written into the function. The sequence value is stripped of its trillion base using % 1,000,000,000,000 before being split into the remaining 4 segments.<br>
 
 > CREATE OR REPLACE FUNCTION generate_sid()<br>
