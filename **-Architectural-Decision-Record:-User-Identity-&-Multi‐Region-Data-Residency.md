@@ -306,14 +306,11 @@ REQ-01-000-000-001   ← split into 3x3 for readability in Virginia region
 >     region_prefix TEXT;<br>
 > BEGIN<br>
 >     region_prefix := '01'; -- 01 = Virginia | 02 = Ireland | 03 = Stockholm <br>
-
->     seq_id := nextval('virginia_dev_saayam_rdbms.request_id_seq'); 
-
+>     seq_id := nextval('virginia_dev_saayam_rdbms.request_id_seq'); <br>
 >     new_id := 'REQ-' || region_prefix || '-' ||<br>
 >               LPAD(FLOOR(seq_id / 1000000)::TEXT, 3, '0') || '-' ||<br>
 >               LPAD(FLOOR((seq_id % 1000000) / 1000)::TEXT, 3, '0') || '-' ||<br>
 >               LPAD((seq_id % 1000)::TEXT, 3, '0');<br>
-
 >     NEW.req_id := new_id;<br>
 >     RETURN NEW;<br>
 > END;<br>
