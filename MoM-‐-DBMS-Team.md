@@ -16,6 +16,61 @@ Date & Time: Wednesday (Weekly) - 09:00 AM PST - Pacific Time (USA)
 Minutes of Meeting
 Saayam for All - Database Team
 
+Minutes of Meeting
+Saayam for All - Database Team
+
+Date: 06/10/2026
+Attendees: Tanvi (Lead), Srishti (PM), Vikashini, Uday, Pavan, Mohith, Vishakha, Vanshika, Arup 
+
+1. Vikashini
+• Issue #179 – Development completed; unable to create PR due to "26 commits left" issue. Waiting for repository access/permissions. Follow-up with Pallavi pending.
+• Issue #214 – Database cleanup script mostly completed. Dynamic data cleanup script remains pending from Suhas. Documentation shared with Suhas but no update received.
+• Action Item: Follow up with Suhas via GitHub issue/comments for transparency. If no response, task may be reassigned or taken up directly by Vikashini & Uday.
+
+2. Uday
+• Issue #214 – Working on database cleanup activity alongside Vikashini.
+• Clarification required regarding identification of dynamic vs static data.
+• Action Item: Coordinate with Vikashini to complete pending dynamic data cleanup requirements.
+• Available to pick up additional tasks after completion.
+
+3. Pavan
+• GitHub and database access still pending.
+• Action Item: Raise access request in the team communication channel and follow up with the responsible team.
+
+4. Mohith
+• Issue #209 – Requested PR modifications completed. Updated code submitted and review pending from Pallavi.
+• Issue #218 – Working jointly with Vishakha. Internal applications and volunteer application work completed.
+• Action Item: Discuss remaining requirements with Vishakha and submit updated PR/code changes by Friday.
+
+5. Vishakha
+• Issue #218 – HR table-related scripts uploaded. Awaiting review and feedback. Working with Mohith to finalize remaining requirements.
+• Issue #210 – Updated country CSV file uploaded. Review pending.
+• Action Item: Resolve pending comments and obtain approval from Pallavi.
+
+6. Vanshika
+• Issue #215 – AWS architecture diagram and Wiki content completed and submitted. Approval pending.
+• Issue #180 – Script validation and testing in progress. Encountering dependency-related errors and additional script issues during execution.
+• Action Item: Capture errors/screenshots, discuss with Tanvi/Pallavi, update ETA in GitHub issue.
+• Priority: Validate script functionality and resolve testing blockers.
+
+7. Arup
+• Issue #207 - Search functionality implementation largely completed from database side.
+• Reviewing GenAI team documentation related to search implementation and providing feedback on technical concerns.
+• Fuzzy search implementation completed from database perspective.
+• Issue #36 / #42 – Follow-up required on AWS User Group creation and Pulumi script integration with RDS instances.
+• Action Item: Check status with Pallavi/DevOps team and continue Pulumi implementation once infrastructure prerequisites are available.
+
+Discussion & Action Items
+• Srishti to follow up with Suhas regarding pending dynamic cleanup script work.
+• Uday and Vikashini to collaborate on Issue #214.
+• Pavan to expedite access requests through the team communication channel.
+• Mohith and Vishakha to connect and finalize Issue #218 updates by Friday.
+• Vanshika to document testing errors and update ETA for Issue #180.
+• Arup to verify AWS User Group creation status and coordinate Pulumi deployment activities.
+• Srishti to prepare and upload pending MoMs and follow up on contributor activity and timesheet validation.
+
+----------------------------------------------------------------------------------------------------------------------------------------------------
+
 Date: 05/27/2026
 Attendees: Pallavi(Lead), Srishti(PM), Mohith, Dhanush, Vishakha, Vikashini, Joshitha, Uday, Pavan, Tanvi, Vanshika
 1. Mohith
