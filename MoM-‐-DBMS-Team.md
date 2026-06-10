@@ -13,6 +13,65 @@ The minutes of each meeting will be documented and uploaded to the respective re
 Date & Time: Wednesday (Weekly) - 09:00 AM PST - Pacific Time (USA)
 <details>
 
+Minutes of Meeting
+Saayam for All - Database Team
+
+Date: 05/27/2026
+Attendees: Pallavi(Lead), Srishti(PM), Mohith, Dhanush, Vishakha, Vikashini, Joshitha, Uday, Pavan, Tanvi, Vanshika
+1. Mohith
+• Issue #218 – HR tables & organization schema updates in progress
+• S3 keys in volunteer table is necessary, need to go for TEXT datatype for this 
+• Need to create new PR for the code
+• Need to update organization PR like attribute names, modify same SQL file, raise PR to test branch & not from main, and remove unnecessary transaction commands, ETA: Thursday 
+• After Organizations PR changes done, need to start working on HR tables PR, can pause for 2 days
+• Dependency: Global ID/User ID schema decisions pending
+
+2. Srishti
+• Speak with Niriksha regarding issue #218 
+• Take update from Vishaka on EOD Thursday on HR table
+• Handling MoMs and contributor follow-ups of all other issues
+• Ireland region issue check on documentation after draft completed
+
+3. Dhanush
+• Issue #222 – Audit DB Tables for Temporary LLM Chat Storage in progress
+• Schema shared in issue comments
+• Composite key vs primary key discussion pending
+
+4. Vishaka
+• Issue #210 – (Resolve the Countries CSV file issues) Countries table Excel updates completed, review pending by Pallavi
+• Working on HR/application tracking script with Mohith #218
+• Need to include page tracking, step tracking, search count, open count, and time spent tracking by EOD Thursday PST
+
+5. Vikashini
+• Dynamic cleanup script in progress
+• Issue #179 – PR to test branch showing unrelated table changes
+• Coordinating with Suhas regarding repo access
+• ETA: Before weekend
+
+6. Joshitha
+• Stockholm region setup scripts completed
+• Local testing outputs/screenshots pending before validation
+• Need to run the script locally against stockholm_dev_saayam_rdbms with test passwords to verify 4 test cases & check
+
+7. Tanvi
+• Reviewing disaster recovery documentation
+• Discussion pending on Virginia/Ireland sequence generators
+• Pallavi will create draft & then discuss on ireland region issue
+
+8. Uday
+• GitHub access provided 
+• Asked to review all database issues & say what interests him & then work on that
+
+9. Pavan
+• GitHub/database access still pending
+• Assigned onboarding/wiki review until access approval
+
+10. Vanshika (text update)
+• Working on one implementation issue
+• Test scripts pending
+
+------------------------------------------------------------------------------------------------------------------------------------------------------
+
 Date: 04/22/2026
 Attendees: Pallavi(Lead), Srishti(PM), Mohith, Vikashini, Sahil, Shrivatsav, Ritika, Tanvi, Joshitha, Vishakha
 
@@ -314,6 +373,138 @@ GenAI - https://github.com/saayam-for-all/ai/issues/90
 Database - https://github.com/saayam-for-all/database/issues/184
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Date: February 25, 2026
+Lead: Pallavi
+Total Attendees: 10
+
+ 1. Mohith
+
+ New joinee, completed onboarding.
+ Self-assigned a starter issue in Git.
+ Pallavi will assign him a task(issue).
+ Instructed to use database credentials from Parameter Store when required, steps she will share to retrieve credentials.
+
+ 2. Srishti 
+
+ Asked for Stockholm project progress (as asked in Monday PM meeting by Sharanya) to Pallavi.
+ Updated database meeting time on Git contact page to wednesday from monday.
+ Pending confirmation from Arup; update/comment to be added in Git after alignment today.
+
+ 3. Gowthami
+
+ Continuing work on Code Coverage – Pillar 2.
+ If category changes are made, unit tests must validate health category tables.
+ Required to demonstrate code coverage unit tests to Rao.
+ Working on Audit 1 and Audit 5 (February).
+
+   Focus: Data integrity and validation.
+   All February changes must reflect in Audit 5.
+   Reference audits (2025) shared by Pallavi.
+   Expected progress by this weekend.
+ Pallavi to share additional references in assigned Git issue.
+
+ 4. Vikashini
+
+ Working on Audit 2 and Audit 3.
+ Uploaded queries/scripts to Git.
+ Audit 2:
+
+   Integrated scripts.
+   Required corrections:
+
+     Refer to `pg_stat`.
+     Add filtering for all database users (request, volunteer, special team, etc.).
+     Avoid limiting only to admin user.
+     Use credentials from Parameter Store.
+   Recheck all subsections.
+ Audit 3:
+
+   Step 2 and Step 4 completed.
+ Additional Task:
+
+   Review users and user_additional tables.
+   Identify language1, language2, language3 attributes.
+   Write DML scripts linking them via foreign key references.
+ Pallavi to share full database user list.
+ LLM can be used for logic support if needed.
+
+ 5. Jasmitha
+
+ Working on Sentiment table (DDL script).
+ Emergency contact related tasks:
+
+   Requirement changed to S3 storage.
+   Database changes on hold.
+ Issue 16 (Local emergency phone numbers) – On hold (S3 based).
+ Issue 182:
+
+   Validate EU-affiliated countries list (27 countries).
+   Correct incorrect flags (e.g., London incorrectly marked True).
+   Optimize EU flag validation query in database.
+   Deadline: 2 days.
+   Coordinate with Tanvi for Ireland region validation.
+
+ 6. Joshitha
+
+ Shared documentation (PDF) on instance creation.
+ Next focus: Replication setup.
+
+   Replicate only users and user_additional tables.
+   Ireland → Stockholm.
+   Filter unnecessary tables.
+ Instance creation targeted by weekend.
+ Pallavi to coordinate DMS activation with DevSecOps.
+ Working on Audit 4:
+
+   Write script to validate data type issues before finalizing audit.
+ Priority: Stockholm replication over Audit tasks.
+ Srishti to update Sharanya regarding documentation completion and replication progress.
+
+ 7. Tanvi
+
+ Issue 123 (Timezone handling):
+
+   Confirmed microservices save default UTC.
+   Decision: Add default GMT at attribute declaration level (not triggers).
+   Parts 2, 3, 5 completed.
+   Part 4 pending; to complete today.
+ Issue 183 – External IDP tracking:
+
+   Create 20-character Provider ID attribute.
+   Add external login provider column in users table.
+   Store provider details (e.g., Gmail, LinkedIn, Facebook, Instagram).
+ Ireland region replication:
+
+   Sync Virginia → Ireland → Stockholm.
+   Clean integration issues.
+   Write DML scripts for Virginia region.
+   Sync discussion with Pallavi on Friday.
+
+
+ 8. Sahil
+
+ Working on Issue 183 – Court coverage / Zoom functionality validation.
+ Created script under Pillar 1 to validate table.
+ Required to create generalized validation script:
+
+   Primary keys
+   Foreign keys
+   Indexes
+   Constraints
+   Checks
+ To begin Pillar 4 – Integrity & Security coverage.
+ Code coverage to combine all 4 pillars.
+ Update Wiki page with use cases.
+
+
+ 9. Vanshika
+
+ Completed onboarding.
+ To support Tanvi on Virginia region tasks.
+ Pallavi to assign structured issue.
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------
 
 Attendees: Pallavi Chitrada, Ashutosh Khobarkede, Sharanya Gowda
 
