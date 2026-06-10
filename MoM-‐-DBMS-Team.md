@@ -13,6 +13,80 @@ The minutes of each meeting will be documented and uploaded to the respective re
 Date & Time: Wednesday (Weekly) - 09:00 AM PST - Pacific Time (USA)
 <details>
 
+Date: 04/22/2026
+Attendees: Pallavi(Lead), Srishti(PM), Mohith, Vikashini, Sahil, Shrivatsav, Ritika, Tanvi, Joshitha, Vishakha
+
+1. Overall Tasks in Progress (Pallavi Update)
+•	Stockholm region is set up; need to create PIR data (user & personal data tables)
+•	Credentials shared for Laya, but permission issues need to be checked by someone from team
+•	HR tables to be created on the platform for timesheets, absentee tracking, user groups, and volunteer details, including data flow from main tables to S3
+•	Tanvi to handle Virginia & Ireland updates and finalize scripts
+•	Search functionality issue with GenAI assigned to Arup; queries already addressed on Slack
+•	Pallavi to get extension permissions from Krishna and provide access to Mohith
+•	Need a resource to write wiki page for database schema documentation
+•	CI/CD pipeline in progress; Mohith’s suggestions reviewed, team sync planned, and code coverage to be integrated
+•	6 PRs pending review
+
+2. Srishti
+•	Issue #21 – database side PRD review done by Pallavi, Ownership unclear for other teams (FE/BE/QA)
+•	Contact with Rashmi, Ramya team leads Pallavi suggested
+•	Next: Follow up via leads, recheck requirements of BA issue #21 so that nothing missing from database side, share MoM, track timesheets
+
+3. Mohith
+•	Organization table & schema setup completed
+•	Issue #209 in progress
+•	Issue #206 (CI/CD) → Recommendations shared, meeting scheduled 4/23/2026 9am PST 
+•	Pending: Test cases
+•	Needs support for pg_stat_statements extension
+•	Next: Recheck and raise queries if needed
+
+4. Vikashini
+•	Audit 2 test cases in progress
+•	Blocker: Incorrect branching (fork instead of main)
+•	Pending: Audit 3
+•	Next: Fix branching, coordinate with Mohith, add comments
+
+5. Sahil
+•	YML script for DB code coverage completed (awaiting review)
+•	Based on primary key logic
+•	Pending: PR rejection logic
+•	Next: Extend logic, integrate into CI/CD
+
+6. Shrivatsav
+•	Working on documentation and diagrams #206
+•	Next: Add main branch → DB flow, discuss in meeting scheduled 04/23/2026
+
+7. Ritika
+•	Next: Participate in CI/CD discussion, join meeting scheduled 04/23/2026
+
+8. Tanvi
+•	Highlighted Saumya needs a next task
+•	Next: Support PR reviews and issue handling
+
+9. Joshitha
+•	Assigned Stockholm region setup
+•	Next: Validate setup, create DB/schema, integrate PIR data, review regions
+•	Dependency: Await credentials
+
+10. Vishakha
+•	Audit 2 support completed
+•	Pallavi will assign next issue start working from tomorrow
+•	Next: Work on test cases
+
+Actions Required from Pallavi (Lead)
+
+•	Share credentials (Ireland & Stockholm) with Joshitha & Tanvi
+•	Assign a few issues to Joshitha & Tanvi and remove yourself from those; they will handle PR reviews
+•	Review Sahil’s YML script along with other 5 PRs pending review, total 6
+•	Provide pg_stat_statements extension to Mohith after checking with Krishna
+•	Update the Stockholm region issue with clear details/instructions for Joshitha
+•	Assign tasks to Vishakha, Saumya, and Suhas by EOD (04/22/2026, PST)
+•	Start member removal process with Srishti (PM)
+•	Review tracker (priorities, ETA) once prepared by Srishti
+•	Attend CI/CD pipeline discussion meeting (Issue #206) tomorrow 4/23/2026 9am PST
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+
 Date: 04/15/2026
 Attendees: Srishti, Mohith, Vishakha, Vikashini, Tanvi
 
@@ -209,6 +283,38 @@ Issue #45 - ERD
 •	Plan: Connect today evening for Stockholm instance creation → Ireland and Virginia region changes with Tanvi → Saturday call for QA instance creation.
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
+MOM: Database & GenAI Search Sync
+
+Date: March 13, 2026
+Participants: Arup, Srishti (DB); Varshini, Aakash, Kavana (GenAI)
+ 
+Meeting Goal: Syncing on universal search progress to ensure both teams are aligned and to avoid any duplication of work.
+ 
+Current Progress & Technical Split:
+ 
+1.	Database Team (Arup): Stage 1 (Setup & Foundation) is complete. Currently in Stage 2 (Schema replication & testing). Arup has implemented Fuzzy Search (using pg_trgm) so searching "Arun" correctly finds "Arup."
+2.	GenAI Team: Working on "Universal Search" and "Confident Search" (Exact matches like IDs should redirect users to the specific page).
+3.	The Plan: DB team handles Dashboard-level/Fuzzy search (Names/Skills); GenAI team handles Global/Confident search (IDs/Transactions).
+ 
+Key Takeaways:
+ 
+•	Varshini (GenAI Lead) offered to let one of her team members assist Arup to accelerate the fuzzy search implementation.
+•	The teams discussed creating a Parent Issue to link DB Issue #184 and AI Issue #90 for easier tracking.
+•	Arup raised a UX question: Should an exact ID match automatically redirect the user or just display the result?
+ 
+Next Steps & Decisions Needed from Pallavi:
+ 
+•	Entity Mapping: We need to finalize the list of entities (Users, Orgs, Skills, etc.) and decide exactly which ones use Fuzzy vs. Confident search so we can divide the work.
+•	Resource & Workflow: Do you approve of Arup collaborating with a GenAI team member to speed things up? Also, should we move to a Parent Issue format to keep both teams synced?
+•	Collaboration Logistics: We need to define which specific days and what method (e.g., creating a forked search branch) both teams will use to work together.
+ 
+Git links:
+
+GenAI - https://github.com/saayam-for-all/ai/issues/90
+Database - https://github.com/saayam-for-all/database/issues/184
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+
 Attendees: Pallavi Chitrada, Ashutosh Khobarkede, Sharanya Gowda
 
 Topics Discussed: Reviewed the project tracker, updated outstanding issues, and accurately categorized them for improved tracking and resolution.
