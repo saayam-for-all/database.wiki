@@ -10,8 +10,6 @@ The minutes of each meeting will be documented and uploaded to the respective re
 
 **Guidelines for Documentation:**
 
-Minutes of Meeting,
-Saayam for All - Database Team,
 Date & Time: Wednesday (Weekly) - 09:00 AM PST - Pacific Time (USA)
 <details>
 
