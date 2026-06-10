@@ -10,14 +10,10 @@ The minutes of each meeting will be documented and uploaded to the respective re
 
 **Guidelines for Documentation:**
 
+Minutes of Meeting,
+Saayam for All - Database Team,
 Date & Time: Wednesday (Weekly) - 09:00 AM PST - Pacific Time (USA)
 <details>
-
-Minutes of Meeting
-Saayam for All - Database Team
-
-Minutes of Meeting
-Saayam for All - Database Team
 
 Date: 06/10/2026
 Attendees: Tanvi (Lead), Srishti (PM), Vikashini, Uday, Pavan, Mohith, Vishakha, Vanshika, Arup 
