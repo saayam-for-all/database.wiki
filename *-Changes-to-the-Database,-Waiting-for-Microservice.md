@@ -1369,15 +1369,279 @@ FOR EACH ROW
 EXECUTE FUNCTION ireland_dev_saayam_rdbms.set_updated_at();
 ```
 
-###
+### [user_availability](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_user_availability.sql)
+```sql
+-- Table: user_availability
+CREATE TABLE IF NOT EXISTS virginia_dev_saayam_rdbms.user_availability (
+    user_availability_id SERIAL PRIMARY KEY,
+    user_id VARCHAR(255) NOT NULL,
+    day_of_week VARCHAR(10) CHECK (day_of_week IN ('Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday')),
+    start_time TIMESTAMP NOT NULL,
+    end_time TIMESTAMP NOT NULL,
+    last_update_date TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES virginia_dev_saayam_rdbms.users (user_id) 
+);
+
+-- Indexes for user_availability
+CREATE INDEX IF NOT EXISTS idx_user_availability_user_id ON virginia_dev_saayam_rdbms.user_availability (user_id);
+```
+
 **Needed Changes:**
+1. last_updated_date -> last_updated_at 
+2. add set_updated_at() trigger - already declared in DB
+3. start_time & end_time timeshaps should be WITHOUT TIMEZONE
+
 **Table after changes:**
-###
+```sql
+CREATE TABLE IF NOT EXISTS ireland_dev_saayam_rdbms.user_availability (
+    user_availability_id SERIAL PRIMARY KEY,
+    user_id VARCHAR(255) NOT NULL,
+    day_of_week VARCHAR(10) CHECK (day_of_week IN ('Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday')),
+    start_time TIMESTAMP WITHOUT TIME ZONE NOT NULL,
+    end_time TIMESTAMP WITHOUT TIME ZONE NOT NULL,
+    last_updated_at TIMESTAMP WITHOUT TIME ZONE DEFAULT (now() AT TIME ZONE 'UTC'),
+    FOREIGN KEY (user_id) REFERENCES ireland_dev_saayam_rdbms.users (user_id)
+);
+CREATE INDEX IF NOT EXISTS idx_user_availability_user_id ON ireland_dev_saayam_rdbms.user_availability (user_id);
+
+-- DROP TRIGGER IF EXISTS trg_user_availability_updated_at ON ireland_dev_saayam_rdbms.user_availability;
+CREATE TRIGGER trg_user_availability_updated_at
+BEFORE UPDATE ON ireland_dev_saayam_rdbms.user_availability
+FOR EACH ROW
+EXECUTE FUNCTION ireland_dev_saayam_rdbms.set_updated_at();
+```
+
+### emergency_numbers
+```sql
+--DROP TABLE IF EXISTS virginia_dev_saayam_rdbms.emergency_numbers;
+
+CREATE TABLE virginia_dev_saayam_rdbms.emergency_numbers (
+
+  en_id                      SERIAL PRIMARY KEY,       
+  country_id                         INT NULL,              
+  state_id                             VARCHAR(50) NULL,             
+
+  en_name                                 VARCHAR(100) NOT NULL UNIQUE,
+  is_country                          BOOLEAN NOT NULL,
+
+  police                                 VARCHAR(75) NULL,
+  ambulance                         VARCHAR(75) NULL,
+  fire                                      VARCHAR(75) NULL,
+  non_emergency_police      VARCHAR(75) NULL,
+  cyber_police                       VARCHAR(75) NULL,
+
+  medicare_support              VARCHAR(75) NULL,
+  gas_leak                             VARCHAR(75) NULL,
+  electricity_outage               VARCHAR(75) NULL,
+  water_department              VARCHAR(75) NULL,
+  
+  disaster_recovery                VARCHAR(75) NULL,             
+  flood_help                           VARCHAR(75) NULL,
+  earthquake_info                  VARCHAR(75) NULL,
+  hurricane_info                     VARCHAR(75) NULL,
+  emergency_mgmt               VARCHAR(75) NULL,
+  environmental_hazards       VARCHAR(75) NULL,
+
+  transportation_assistance    VARCHAR(75) NULL,
+  roadside_assistance             VARCHAR(75) NULL,
+  highway_patrol                    VARCHAR(75) NULL,
+
+  suicide                                 VARCHAR(75) NULL,                      
+  help_women                        VARCHAR(75) NULL,
+  child_abuse                          VARCHAR(75) NULL,
+  domestic_abuse                   VARCHAR(75) NULL,
+  mental_health                      VARCHAR(75) NULL,
+  elderly_abuse                       VARCHAR(75) NULL,           
+  poison_control                     VARCHAR(75) NULL,      
+  animal_control                     VARCHAR(75) NULL,
+  wildlife_rescue                     VARCHAR(75) NULL,
+  homeless_services               VARCHAR(75) NULL,
+  food_assistance                   VARCHAR(75) NULL,
+  FOREIGN KEY (country_id) REFERENCES virginia_dev_saayam_rdbms.country (country_id),
+  FOREIGN KEY (state_id) REFERENCES virginia_dev_saayam_rdbms.state (state_id)
+ );
+```
+
 **Needed Changes:**
+1. last_updated_date -> last_updated_at 
+2. add set_updated_at() trigger - already declared in DB
+
 **Table after changes:**
-###
+```sql 
+CREATE TABLE IF NOT EXISTS ireland_dev_saayam_rdbms.emergency_numbers(    
+    en_id SERIAL PRIMARY KEY,       
+    country_id INT NULL,              
+    state_id VARCHAR(50) NULL,             
+    en_name VARCHAR(100) NOT NULL UNIQUE,
+    is_country BOOLEAN NOT NULL,
+    police VARCHAR(75) NULL,
+    ambulance VARCHAR(75) NULL,
+    fire VARCHAR(75) NULL,
+    non_emergency_police VARCHAR(75) NULL,
+    cyber_police VARCHAR(75) NULL,
+    medicare_support VARCHAR(75) NULL,
+    gas_leak VARCHAR(75) NULL,
+    electricity_outage VARCHAR(75) NULL,
+    water_department VARCHAR(75) NULL,
+    disaster_recovery VARCHAR(75) NULL,             
+    flood_help VARCHAR(75) NULL,
+    earthquake_info VARCHAR(75) NULL,
+    hurricane_info VARCHAR(75) NULL,
+    emergency_mgmt VARCHAR(75) NULL,
+    environmental_hazards VARCHAR(75) NULL,
+    transportation_assistance VARCHAR(75) NULL,
+    roadside_assistance VARCHAR(75) NULL,
+    highway_patrol VARCHAR(75) NULL,
+    suicide VARCHAR(75) NULL,                      
+    help_women VARCHAR(75) NULL,
+    child_abuse VARCHAR(75) NULL,
+    domestic_abuse VARCHAR(75) NULL,
+    mental_health VARCHAR(75) NULL,
+    elderly_abuse VARCHAR(75) NULL,           
+    poison_control VARCHAR(75) NULL,      
+    animal_control VARCHAR(75) NULL,
+    wildlife_rescue VARCHAR(75) NULL,
+    homeless_services VARCHAR(75) NULL,
+    food_assistance VARCHAR(75) NULL,
+	last_updated_at TIMESTAMP WITHOUT TIME ZONE DEFAULT (now() AT TIME ZONE 'UTC'),
+    FOREIGN KEY (country_id) REFERENCES ireland_dev_saayam_rdbms.country (country_id),
+    FOREIGN KEY (state_id) REFERENCES ireland_dev_saayam_rdbms.state (state_id)
+     );
+
+-- DROP TRIGGER IF EXISTS trg_emergency_numbers_updated_at ON ireland_dev_saayam_rdbms.emergency_numbers;
+CREATE TRIGGER trg_emergency_numbers_updated_at
+BEFORE UPDATE ON ireland_dev_saayam_rdbms.emergency_numbers
+FOR EACH ROW
+EXECUTE FUNCTION ireland_dev_saayam_rdbms.set_updated_at();
+```
+
+### [organization](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_organizations.sql)
+```sql
+-- Create ENUM types
+CREATE TYPE org_type_enum AS ENUM ('non_profit', 'for_profit');
+CREATE TYPE org_size_enum AS ENUM ('small', 'medium', 'large');
+
+DROP TABLE IF EXISTS virginia_dev_saayam_rdbms.organizations CASCADE;
+
+CREATE TABLE IF NOT EXISTS virginia_dev_saayam_rdbms.organizations (
+  org_id VARCHAR(255) PRIMARY KEY,
+  org_name VARCHAR(125) NOT NULL,
+  street VARCHAR(255),
+  city_name VARCHAR(100),
+  state_id VARCHAR(50),
+  zip_code VARCHAR(10),
+  mission TEXT,
+  web_url VARCHAR(255) CHECK (web_url IS NULL OR web_url LIKE 'http%'),
+  phone VARCHAR(20),
+  email VARCHAR(255) CHECK (email IS NULL OR email LIKE '%@%'),
+  org_type org_type_enum,
+  org_size org_size_enum,
+  org_rating INTEGER CHECK (org_rating >= 1 AND org_rating <= 5),
+  is_collaborator BOOLEAN,
+  created_at TIMESTAMP WITHOUT TIME ZONE DEFAULT (now() AT TIME ZONE 'UTC'),
+  last_updated_at TIMESTAMP WITHOUT TIME ZONE DEFAULT (now() AT TIME ZONE 'UTC'),  
+  FOREIGN KEY (state_id) REFERENCES states(state_id) ON DELETE SET NULL
+);
+
+-- Indexes
+CREATE INDEX idx_org_name ON virginia_dev_saayam_rdbms.organizations(org_name);
+CREATE INDEX idx_org_state_id ON virginia_dev_saayam_rdbms.organizations(state_id);
+CREATE INDEX idx_org_city_state ON virginia_dev_saayam_rdbms.organizations(city_name, state_id);
+
+CREATE OR REPLACE FUNCTION virginia_dev_saayam_rdbms.generate_org_id()
+    RETURNS trigger
+    LANGUAGE 'plpgsql'
+    COST 100
+    VOLATILE NOT LEAKPROOF
+AS $BODY$
+DECLARE
+    seq_id INT;
+    new_id VARCHAR(20);
+BEGIN
+    seq_id := nextval('virginia_dev_saayam_rdbms.org_id_seq');
+    new_id := 'ORG-00-' || LPAD(FLOOR(seq_id / 1000000)::TEXT, 3, '0') || '-' || 
+              LPAD(FLOOR((seq_id % 1000000) / 1000)::TEXT, 3, '0') || '-' || 
+              LPAD((seq_id % 1000)::TEXT, 3, '0');
+    NEW.org_id := new_id;
+    RETURN NEW;
+END;
+$BODY$;
+
+CREATE OR REPLACE TRIGGER before_insert_organizations
+    BEFORE INSERT
+    ON virginia_dev_saayam_rdbms.organizations
+    FOR EACH ROW
+    EXECUTE FUNCTION virginia_dev_saayam_rdbms.generate_org_id();
+```
+
 **Needed Changes:**
+1. SEQ GENERATOR
+2. add is_contributor BOOLEAN
+3. last_updated_date -> last_updated_at 
+4. add set_updated_at() trigger - already declared in DB
+
 **Table after changes:**
+```sql
+CREATE TYPE ireland_dev_saayam_rdbms.org_type_enum AS ENUM ('non_profit', 'for_profit');
+CREATE TYPE ireland_dev_saayam_rdbms.org_size_enum AS ENUM ('small', 'medium', 'large');
+-- DROP TABLE IF EXISTS ireland_dev_saayam_rdbms.organizations CASCADE;
+CREATE TABLE IF NOT EXISTS ireland_dev_saayam_rdbms.organizations (
+  org_id VARCHAR(255) PRIMARY KEY,
+  org_name VARCHAR(125) NOT NULL,
+  street VARCHAR(255),
+  city_name VARCHAR(100),
+  state_id VARCHAR(50),
+  zip_code VARCHAR(10),
+  mission TEXT,
+  web_url VARCHAR(255) CHECK (web_url IS NULL OR web_url LIKE 'http%'),
+  phone VARCHAR(20),
+  email VARCHAR(255) CHECK (email IS NULL OR email LIKE '%@%'),
+  org_type ireland_dev_saayam_rdbms.org_type_enum,
+  org_size ireland_dev_saayam_rdbms.org_size_enum,
+  org_rating INTEGER CHECK (org_rating >= 1 AND org_rating <= 5),
+  is_collaborator BOOLEAN,
+  is_contributor BOOLEAN,
+  created_at TIMESTAMP WITHOUT TIME ZONE DEFAULT (now() AT TIME ZONE 'UTC'),
+  last_updated_at TIMESTAMP WITHOUT TIME ZONE DEFAULT (now() AT TIME ZONE 'UTC'),  
+  FOREIGN KEY (state_id) REFERENCES ireland_dev_saayam_rdbms.state(state_id) ON DELETE SET NULL
+);
+
+-- DROP TRIGGER IF EXISTS trg_organizations_updated_at ON ireland_dev_saayam_rdbms.organizations;
+CREATE TRIGGER trg_organizations_updated_at
+BEFORE UPDATE ON ireland_dev_saayam_rdbms.organizations
+FOR EACH ROW
+EXECUTE FUNCTION ireland_dev_saayam_rdbms.set_updated_at();
+
+-- Indexes
+CREATE INDEX idx_org_name ON ireland_dev_saayam_rdbms.organizations(org_name);
+CREATE INDEX idx_org_state_id ON ireland_dev_saayam_rdbms.organizations(state_id);
+CREATE INDEX idx_org_city_state ON ireland_dev_saayam_rdbms.organizations(city_name, state_id);
+
+CREATE OR REPLACE FUNCTION ireland_dev_saayam_rdbms.generate_org_id()
+    RETURNS trigger
+    LANGUAGE 'plpgsql'
+    COST 100
+    VOLATILE NOT LEAKPROOF
+AS $BODY$
+DECLARE
+    seq_id INT;
+    new_id VARCHAR(20);
+BEGIN
+    seq_id := nextval('org_id_seq');
+    new_id := 'ORG-00-' || LPAD(FLOOR(seq_id / 1000000)::TEXT, 3, '0') || '-' || 
+              LPAD(FLOOR((seq_id % 1000000) / 1000)::TEXT, 3, '0') || '-' || 
+              LPAD((seq_id % 1000)::TEXT, 3, '0');
+    NEW.org_id := new_id;
+    RETURN NEW;
+END;
+$BODY$;
+
+CREATE OR REPLACE TRIGGER before_insert_organizations
+    BEFORE INSERT
+    ON ireland_dev_saayam_rdbms.organizations
+    FOR EACH ROW
+    EXECUTE FUNCTION ireland_dev_saayam_rdbms.generate_org_id();
+```
 ###
 **Needed Changes:**
 **Table after changes:**
