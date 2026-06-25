@@ -13,6 +13,118 @@ The minutes of each meeting will be documented and uploaded to the respective re
 Date & Time: Wednesday (Weekly) - 09:00 AM PST - Pacific Time (USA)
 <details>
 
+Date: 06/24/2026
+Attendees: Pallavi (Lead), Srishti (PM), Mohith, Pavan, Uday, Dhanush, Suhas, Tanvi 
+
+1. Mohith
+
+• Issue #218 – HR Tables; PR 232 submitted. Most implementation completed.
+• Working on volunteer application and internal application table updates.
+• Pallavi advised maintaining internal applications as a separate table/feature and updating the same PR.
+• Discussed trigger implementation and table structure changes.
+• Coordinating with Ashirvad regarding CI/CD updates; Revanth currently handling related activities.
+• To connect with Vanshika regarding HR table implementation details.
+• Priority: P1 | ETA: June 30, 2026.
+
+2. Pavan
+
+• GitHub access still pending; Pallavi to follow up with HR.
+• Pallavi will create an issue to review database architecture and update ER diagrams.
+• To review Wiki documentation, update table relationships, and identify missing relationships.
+
+3. Uday
+
+• Issue #239 – Sequence Generator Refactoring assigned.
+• To redesign request sequence generators and define separate regional ID ranges to prevent collisions across regions.
+• Review ADR and Wiki documentation before implementation.
+• Priority: High | ETA: 24 hours.
+
+4. Dhanush
+
+• Working on Issue #224 – Request Table Schema Changes and Issue #222 – LLM Chat Storage (req_more_info).
+• Pallavi reviewed the updated requirement for Issue #224 and confirmed changes need to be made directly in the Request Table.
+• Test cases have been completed; scripts are pending for validation and implementation.
+• Pallavi acknowledged receipt of the LLM-related updates and will review the submitted changes.
+• Requested to prepare scripts and test cases to validate schema changes, Request Table updates, triggers, and overall functionality.
+• Priority: Request Table updates to be completed first.
+• ETA: June 27, 2026 (Friday)
+Action Item: Complete scripts and validation test cases for Issues #224 and #222 and share updates before the weekend.
+
+5. Suhas
+
+• Assigned User ID Sequence Generator enhancement for Virginia, Ireland, and Stockholm regions issue
+• To evaluate both prefix-based and mathematical/range-based approaches and submit recommendations/scripts.
+• Regional allocations discussed (working ranges):
+•	Virginia Region (STD Users): 1B – 10B 
+•	Ireland Region (EU Users): 1B – 10B 
+•	Ireland Region (STD/US Users – DR Support): 20B – 30B 
+•	Stockholm Region (EU Users): 20B – 30B 
+•	Stockholm Region (STD/US Users): 40B – 50B
+• Maintain a 10B gap between regional ID ranges to avoid collisions and support future expansion.
+• Ireland region should support creation/storage of Virginia users during disaster recovery scenarios.
+• Ensure no overlap between regional user ID ranges and maintain unique ID generation across regions.
+• Coordinate with Uday to align sequence generator logic and regional allocation strategy.
+• Srishti added for tracking and follow-up.
+• Priority: High | ETA: 24 hours.
+
+6. Tanvi
+
+• Working on Country CSV validation task.
+• To validate JSON vs CSV country data, ISO codes, country IDs, EU member flag, region mapping, and Has State field.
+• Phone code validation not required.
+• Will support Suhas if needed on sequence generator implementation.
+• Requested to review database documentation updates in the Wiki - https://github.com/saayam-for-all/database/wiki/*-Changes-to-the-Database,-Waiting-for-Microservice
+• Priority: High
+
+Discussion & Action Items
+• CI/CD documentation expected to be completed before the next meeting.
+• Multiple high-priority items require completion within 24 hours.
+• Pallavi continuing database documentation updates and API-related database changes.
+
+--------------------------------------------------------------------------------------------------------------------------------------------
+
+Date: June 19, 2026
+Team: Database Sector
+Prepared By: Priya Shah, Project Manager
+Executive Summary
+The team reviewed progress on active issues, ongoing development work, cleanup scripts, and documentation efforts. Key focus areas included Issue 210, Issues 222 and 224, cleanup script development, AWS Wiki documentation, and attribute testing activities. Several items remain pending review or follow-up actions.
+Mohith
+• Working on Error 227 with Vishaka.
+• Responsible for HR Table updates and maintenance.
+Vishaka
+• Completed Issue 210 file updates; awaiting Pallavi's review.
+• File remains in Excel format and uses the same ID structure as the JSUM file.
+• Rajmi will attach the finalized file.
+• Working on designer-related issues.
+• Submitted AWS Wiki content; pending validation.
+• Awaiting productivity credentials from Pallavi.
+Dhanush
+• Issue 224: Development complete; script submitted to Pallavi. Test cases pending.
+• Issue 222: Documentation submitted; additional changes required.
+• Reviewing trigger updates, implementing trigger logic, and incorporating encryption requirements.
+Uday
+• Continuing cleanup script development.
+• Virginia 3 cleanup script completed.
+• Submitted required script for referenced link.
+• Two questions posted on ticket and awaiting responses.
+Suhas
+• Updating and testing attributes.
+• Weekend update expected.
+• Dynami is also supporting this effort.
+• Team advised to coordinate through the group channel.
+Vikashni
+• Working on cleanup-related tasks.
+• Managing user table activities and additional PM assignments.
+Action Items
+1. Pallavi to review Issue 210 file.
+2. Rajmi to attach Issue 210 file.
+3. Pallavi to provide productivity credentials.
+4. Dhanush to write test cases for Issue 224.
+5. Team to respond to Uday's ticket questions.
+6. Suhas to complete attribute testing.
+
+------------------------------------------------------------------------------------------------------------------------------------------------
+
 Date: 06/10/2026
 Attendees: Tanvi (Lead), Srishti (PM), Vikashini, Uday, Pavan, Mohith, Vishakha, Vanshika, Arup 
 
