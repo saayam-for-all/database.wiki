@@ -413,6 +413,7 @@ EXECUTE FUNCTION virginia_dev_saayam_rdbms.generate_sid();
 5. Comment out user_category_id with its foreign key linkup, as we have another mapping table (user_category_map) that does it - newly added
 6. Change the language attributes (3) type from VARCHAR to BIGINT and have a foreign key link to the supporting_languages table
 7. CHANGES TO THE SEQ GENERATOR
+8. add attribute dob with type date
 
 **Table after changes:**
 ```sql
