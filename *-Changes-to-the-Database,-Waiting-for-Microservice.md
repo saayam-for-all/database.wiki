@@ -911,6 +911,8 @@ EXECUTE FUNCTION virginia_dev_saayam_rdbms.generate_request_id();
 **Needed Changes:**
 1. last_updated_date -> last_updated_at 
 2. add set_updated_at() trigger - already declared in DB
+3. https://github.com/saayam-for-all/database/issues/224 
+4. Sequence generator
 
 **Table after changes:**
 ```sql
