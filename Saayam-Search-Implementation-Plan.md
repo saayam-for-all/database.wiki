@@ -1,3 +1,5 @@
+# Saayam Search Implementation Plan
+
 ## Overview
 
 This document outlines our finalized two-phase approach to implementing comprehensive search capabilities for the Saayam platform using PostgreSQL native features.
@@ -12,8 +14,8 @@ This document outlines our finalized two-phase approach to implementing comprehe
   - [Phase 1: Implementation Checklist](#phase-1-implementation-checklist)
     - [Stage 1: Setup & Foundation](#stage-1-setup--foundation)
     - [Stage 2: Request Search Implementation](#stage-2-request-search-implementation)
-    - [Stage 3: User & Volunteer Search](#stage-3-user--volunteer-search)
-    - [Stage 4: Categories & Advanced Features](#stage-4-categories--advanced-features)
+    - [Stage 3: User Search Implementation](#stage-3-user-search-implementation)
+    - [Stage 4: Organization and Category-Backed Search](#stage-4-organization-and-category-backed-search)
     - [Stage 5: Testing & Optimization](#stage-5-testing--optimization)
   - [Phase 1: Expected Outcomes](#phase-1-expected-outcomes)
 - [Phase 2: Semantic Search with pgvector](#phase-2-semantic-search-with-pgvector)
@@ -28,35 +30,49 @@ This document outlines our finalized two-phase approach to implementing comprehe
 - [Success Metrics & Monitoring](#success-metrics--monitoring)
 - [Quick Start Guide](#quick-start-guide)
 - [Resources & Documentation](#resources--documentation)
+- [Security & DevSecOps Action Plan](#security--devsecops-action-plan)
 - [Implementation Summary](#implementation-summary)
 
 ---
 
 ## Phase 1: Full-Text Search (FTS) + pg_trgm
 
-**Status:** Finalized for Implementation  
+**Status:** DB implementation complete and locally validated  
 **Implementation:** 5 Stages  
-**Cost:** $0 (uses existing RDS infrastructure)
+**Cost:** $0 additional search infrastructure cost  
+**Next Step:** QA/RDS deployment and validation
 
 ### What We're Implementing
 
-PostgreSQL native Full-Text Search combined with the pg_trgm extension to provide:
+PostgreSQL native Full-Text Search combined with the `pg_trgm` extension provides:
 
-- **Keyword Search:** Find help requests, users, and volunteers by exact terms
-- **Fuzzy Matching:** Handle typos and partial matches automatically
-- **Ranked Results:** Return most relevant results first
-- **Multi-language Support:** Search in English, Hindi, Spanish, and more
-- **Autocomplete:** Provide typeahead suggestions as users type
-- **Real-time Indexing:** Updates automatically with data changes
+- **Keyword Search:** Find help requests, users, and organizations by searchable text.
+- **Fuzzy Matching:** Handle typos and similar terms automatically.
+- **Ranked Results:** Return the most relevant results first.
+- **Multi-Field Search:** Search across the important fields of each supported entity.
+- **Authorization-Aware Filtering:** Restrict results using caller context provided by the backend.
+- **Real-Time Indexing:** Generated search columns remain synchronized when source data changes.
+- **Schema-Agnostic Execution:** Use the same production SQL for Virginia and Ireland through `search_path`.
+
+The current DB search scope covers:
+
+- Help requests
+- Users
+- Organizations
+- Help category names through request-category search
+
+Autocomplete is currently handled as part of the API-side search flow. Volunteer-specific skill matching, multilingual search, advanced analytics, and semantic search are not included in the current DB implementation.
 
 ### Why This Approach
 
-- **Zero Infrastructure Cost:** Runs inside existing RDS instance
-- **No Data Sync Issues:** Search data is always consistent with database
-- **ACID Compliance:** Maintains transactional integrity
-- **Battle-Tested:** PostgreSQL FTS has 15+ years in production use
-- **Scalable:** Handles 1M-10M records efficiently
-- **Easy Maintenance:** One-time setup, auto-updating via triggers
+- **Zero Additional Search Infrastructure Cost:** Runs inside the existing PostgreSQL RDS instance.
+- **No Data Sync Issues:** Search works directly against database records.
+- **ACID Compliance:** Search data remains consistent with transactional database updates.
+- **Battle-Tested:** PostgreSQL Full-Text Search and `pg_trgm` are established PostgreSQL features.
+- **Real-Time Updates:** Generated search columns update automatically when searchable fields change.
+- **Reusable Across Regions:** Shared production scripts run against Virginia and Ireland schemas.
+- **Defense in Depth:** Database functions apply authorization-aware filtering before returning rows.
+- **Easy Maintenance:** Production SQL and test assets are separated into clear folders.
 
 ---
 
@@ -64,278 +80,288 @@ PostgreSQL native Full-Text Search combined with the pg_trgm extension to provid
 
 ### Stage 1: Setup & Foundation
 
-**Objective:** Enable extensions and prepare infrastructure
+**Objective:** Enable fuzzy-search support and prepare the migration structure.
 
-- [ ] **Enable pg_trgm extension** on RDS PostgreSQL
-  - Connect to QA database
-  - Run: `CREATE EXTENSION IF NOT EXISTS pg_trgm;`
-  - Verify installation
-  - Test on QA environment
-- [ ] **Backup production database** before changes
-- [ ] **Document rollback procedure**
-- [ ] **Create migration scripts directory** (`database/ddl/Search/`)
+- [x] Enable the PostgreSQL `pg_trgm` extension.
+- [x] Make extension setup idempotent using `IF NOT EXISTS`.
+- [x] Create the production migration directory under `ddl/Search/`.
+- [x] Separate production SQL from local test assets.
+- [x] Add Virginia and Ireland migration runners.
+- [x] Make production SQL schema-agnostic through `search_path`.
+- [x] Verify extension-dependent behavior locally.
+- [ ] Run extension setup and verification against QA/RDS.
+- [ ] Confirm the production backup and rollback procedure before production rollout.
 
 **Deliverables:**
 
-- `01_enable_extensions.sql` - Extension setup script
-- Rollback documentation
-- QA environment tested and verified
+- `ddl/Search/01_enable_fuzzy_search.sql`
+- `tests/Search/runners/run_virginia_search_migrations.sql`
+- `tests/Search/runners/run_ireland_search_migrations.sql`
+- `tests/Search/QA_VALIDATION.md`
 
 ---
 
 ### Stage 2: Request Search Implementation
 
-**Objective:** Enable search on help requests (highest priority)
+**Objective:** Enable ranked full-text and fuzzy search for help requests.
 
-**Target Table:** `request`  
-**Searchable Fields:** `req_subj`, `req_desc`, `req_loc`
+**Target Tables:** `request`, `help_categories`  
+**Searchable Fields:** `req_subj`, `req_desc`, `req_loc`, and `cat_name` through the request-category join
 
 **Tasks:**
 
-- [ ] **Add search_vector column** to request table
+- [x] Add a generated and weighted `search_vector` to `request`.
+- [x] Add a GIN full-text index on `request.search_vector`.
+- [x] Add trigram indexes for request subject, description, and location text.
+- [x] Add full-text and trigram indexes for category names.
+- [x] Add category-backed request search.
+- [x] Combine Full-Text Search and fuzzy scores into ranked results.
+- [x] Add empty-query handling and configurable result limits.
+- [x] Add authorization-aware filtering.
+- [x] Validate keyword, location, category, and typo-tolerant search locally.
 
-  ```sql
-  ALTER TABLE request ADD COLUMN search_vector tsvector
-    GENERATED ALWAYS AS (
-      to_tsvector('english',
-        coalesce(req_subj, '') || ' ' ||
-        coalesce(req_desc, '') || ' ' ||
-        coalesce(req_loc, '')
-      )
-    ) STORED;
-  ```
+The request ranking combines:
 
-- [ ] **Create GIN indexes** for fast searching
+- 70% Full-Text Search score
+- 30% fuzzy similarity score
 
-  ```sql
-  -- Full-text search index
-  CREATE INDEX idx_request_search_vector
-    ON request USING GIN(search_vector);
+Authorization-aware request search supports:
 
-  -- Fuzzy/typo tolerance indexes
-  CREATE INDEX idx_request_subj_trgm
-    ON request USING GIN(req_subj gin_trgm_ops);
+- admin-level access
+- requester self-scope
+- allowed request-owner IDs
+- zero results when a non-admin caller has no valid scope
 
-  CREATE INDEX idx_request_desc_trgm
-    ON request USING GIN(req_desc gin_trgm_ops);
-  ```
+**Indexes:**
 
-- [ ] **Create search function**
+- `idx_request_search_vector`
+- `idx_request_subj_trgm`
+- `idx_request_desc_trgm`
+- `idx_request_loc_trgm`
+- `idx_help_categories_name_fts`
+- `idx_help_categories_name_trgm`
 
-  ```sql
-  CREATE FUNCTION search_requests(
-    query_text TEXT,
-    limit_results INT DEFAULT 20
-  ) RETURNS TABLE (...) AS $$ ... $$;
-  ```
+**Search Function:**
 
-- [ ] **Test queries**
-  - Keyword search: "emergency medical help"
-  - Fuzzy search: "emergancy" → finds "emergency"
-  - Location search: "San Jose"
-  - Phrase search: "urgent medical assistance"
+```sql
+search_requests(
+  query_text,
+  limit_results,
+  requester_user_id,
+  requester_access_level,
+  allowed_request_owner_ids
+)
+```
 
 **Deliverables:**
 
-- `02_request_search.sql` - Complete implementation
-- Search function for API integration
-- Test query results documented
+- `ddl/Search/02_add_request_search.sql`
+- `search_requests(...)`
+- Request full-text and trigram indexes
+- Request behavior and function tests
+- Authorization-aware request filtering
 
 **PRD Alignment:**
 
-- ✓ Users can search help requests by keywords
-- ✓ Search handles typos automatically
-- ✓ Results ranked by relevance
-- ✓ Search performance <100ms
+- ✓ Users can search help requests by keywords.
+- ✓ Search handles common typing errors.
+- ✓ Results are ranked by relevance.
+- ✓ Subject, description, location text, and category are searchable.
+- ✓ Results can be restricted using caller context.
+- ✓ Local p95 latency baseline meets the Phase 1 target.
+- QA/RDS performance confirmation remains pending.
 
 ---
 
-### Stage 3: User & Volunteer Search
+### Stage 3: User Search Implementation
 
-**Objective:** Enable searching for users and volunteers
+**Objective:** Enable user search by name and email.
 
-**Target Tables:** `users`, `volunteer_details`  
-**Searchable Fields:**
-
-- Users: `full_name`, `first_name`, `last_name`, `primary_email_address`
-- Volunteers: `skills` (JSONB), location, availability
+**Target Table:** `users`  
+**Searchable Fields:** `full_name`, `first_name`, `last_name`, `primary_email_address`
 
 **Tasks:**
 
-- [ ] **Add search columns to users table**
+- [x] Add a generated `search_vector` to `users`.
+- [x] Add a GIN full-text index for user search.
+- [x] Add trigram indexes for full name and email.
+- [x] Add a btree index for exact email matching.
+- [x] Add full-text name search and fuzzy name/email matching.
+- [x] Give exact email matches a strong ranking signal.
+- [x] Add authorization-aware user filtering.
+- [x] Add empty-query handling.
+- [x] Validate user search locally.
 
-  ```sql
-  ALTER TABLE users ADD COLUMN search_vector tsvector
-    GENERATED ALWAYS AS (
-      to_tsvector('english',
-        coalesce(full_name, '') || ' ' ||
-        coalesce(primary_email_address, '') || ' ' ||
-        coalesce(city_name, '')
-      )
-    ) STORED;
-  ```
+Authorization-aware user search supports:
 
-- [ ] **Create indexes**
+- admin-level access
+- user self-scope
+- allowed user IDs
+- zero results when a non-admin caller has no valid scope
 
-  ```sql
-  CREATE INDEX idx_users_search_vector
-    ON users USING GIN(search_vector);
+**Indexes:**
 
-  CREATE INDEX idx_users_name_trgm
-    ON users USING GIN(full_name gin_trgm_ops);
-  ```
+- `idx_users_search_vector`
+- `idx_users_full_name_trgm`
+- `idx_users_email_trgm`
+- `idx_users_email_exact`
 
-- [ ] **Handle JSONB skill search** in volunteer_details
+**Search Function:**
 
-  ```sql
-  CREATE INDEX idx_volunteer_skills_gin
-    ON volunteer_details USING GIN(skills jsonb_path_ops);
-  ```
-
-- [ ] **Create volunteer search view**
-  - Combine user info + volunteer details + skills
-  - Include availability and location
-
-- [ ] **Create search functions**
-  - `search_users(query_text)` - Find users by name/email
-  - `search_volunteers(query_text, skills)` - Find volunteers by skills
+```sql
+search_users(
+  query_text,
+  limit_results,
+  requester_user_id,
+  requester_access_level,
+  allowed_user_ids
+)
+```
 
 **Deliverables:**
 
-- `03_user_volunteer_search.sql` - Implementation
-- Volunteer matching function
-- Admin search API queries
+- `ddl/Search/03_add_user_and_volunteer_search.sql`
+- `search_users(...)`
+- User full-text, trigram, and exact-email indexes
+- User behavior and function tests
+- Authorization-aware user filtering
 
 **PRD Alignment:**
 
-- ✓ Admin can search users by name/email
-- ✓ System can match volunteers by skills
-- ✓ Search handles name variations (Jon → John)
-- ✓ Volunteer discovery by location and skills
+- ✓ Admin-level callers can search users by name or email.
+- ✓ Search handles name variations and typing errors.
+- ✓ Exact email matching is supported.
+- ✓ Results can be restricted using caller context.
+
+Volunteer-specific skill, availability, and location matching are not part of the current DB implementation. They can be added separately if included in a future approved scope.
 
 ---
 
-### Stage 4: Categories & Advanced Features
+### Stage 4: Organization and Category-Backed Search
 
-**Objective:** Complete search implementation with categories and enhancements
+**Objective:** Complete the current DB search scope with organization search and category-backed request matching.
 
-**Target Tables:** `help_categories`, `organizations`
+**Target Tables:** `organizations`, `help_categories`  
+**Searchable Organization Fields:** `org_name`, `city_name`
 
 **Tasks:**
 
-- [ ] **Add FTS to help_categories**
+- [x] Add trigram search on organization names.
+- [x] Add trigram search on organization city names.
+- [x] Add ranked organization results.
+- [x] Weight organization-name matches above city matches.
+- [x] Add authorization-aware organization filtering.
+- [x] Add category-name search through the request-category join.
+- [x] Add full-text and fuzzy category-name indexes.
+- [x] Validate organization and category-backed request matching locally.
 
-  ```sql
-  ALTER TABLE help_categories ADD COLUMN search_vector tsvector
-    GENERATED ALWAYS AS (
-      to_tsvector('english',
-        coalesce(cat_name, '') || ' ' ||
-        coalesce(cat_desc, '')
-      )
-    ) STORED;
-  ```
+The organization ranking combines:
 
-- [ ] **Implement category autocomplete**
-  - Typeahead suggestions as users type
-  - Use pg_trgm for partial matching
+- 70% organization-name similarity
+- 30% city-name similarity
 
-- [ ] **Add multi-language support**
-  - Configure text search for Hindi, Spanish
-  - Create language-specific dictionaries
+**Indexes:**
 
-  ```sql
-  CREATE TEXT SEARCH CONFIGURATION hindi (COPY = simple);
-  CREATE TEXT SEARCH CONFIGURATION spanish (COPY = spanish);
-  ```
+- `idx_organizations_name_trgm`
+- `idx_organizations_city_trgm`
+- `idx_help_categories_name_fts`
+- `idx_help_categories_name_trgm`
 
-- [ ] **Implement search filters**
-  - Date range (submission_date, serviced_date)
-  - Location (city, state)
-  - Status (req_status_id)
-  - Priority (req_priority_id)
-  - Category (req_cat_id)
+**Search Function:**
 
-- [ ] **Add search highlighting**
-  - Show matched terms in results
-  - Use `ts_headline` function
-
-- [ ] **Create search analytics table**
-  ```sql
-  CREATE TABLE search_logs (
-    log_id SERIAL PRIMARY KEY,
-    query_text TEXT,
-    user_id VARCHAR(255),
-    results_count INT,
-    execution_time_ms INT,
-    searched_at TIMESTAMP DEFAULT NOW()
-  );
-  ```
+```sql
+search_organizations(
+  query_text,
+  limit_results,
+  requester_access_level,
+  allowed_org_ids
+)
+```
 
 **Deliverables:**
 
-- `04_categories_advanced_search.sql` - Implementation
-- Autocomplete API endpoint
-- Multi-language search configuration
-- Search analytics dashboard queries
+- `ddl/Search/04_add_category_and_advanced_search.sql`
+- `search_organizations(...)`
+- Organization trigram indexes
+- Category-backed request matching
+- Authorization-aware organization filtering
 
 **PRD Alignment:**
 
-- ✓ Users can browse/search help categories
-- ✓ Autocomplete suggests relevant categories
-- ✓ Multi-language search support
-- ✓ Search analytics for improving UX
-- ✓ Filter results by multiple criteria
+- ✓ Organizations can be searched by name and city text.
+- ✓ Request search includes category-name matching.
+- ✓ Results are ranked by relevance.
+- ✓ Organization results can be restricted using caller context.
+
+Standalone category search, database-managed autocomplete, multilingual configurations, highlighting, analytics, and advanced filter parameters are not included in the current DB implementation. Autocomplete is currently part of the API-side search flow.
 
 ---
 
 ### Stage 5: Testing & Optimization
 
-**Objective:** Ensure production readiness and optimal performance
+**Objective:** Validate search behavior, schema compatibility, indexes, authorization filtering, and the local performance baseline.
 
-**Tasks:**
+**Completed:**
 
-- [ ] **Performance testing**
-  - Test with 10K, 100K, 1M records
-  - Measure query latency (target: <100ms p95)
-  - Test concurrent searches (target: 100+ simultaneous)
+- [x] Create a separate search test workspace under `tests/Search/`.
+- [x] Add Virginia and Ireland local schema clones.
+- [x] Add schema-specific migration and validation runners.
+- [x] Add smoke, index, function, and clone-shape checks.
+- [x] Validate authorization-aware filtering.
+- [x] Validate the same production SQL against both schemas.
+- [x] Complete the local p95 latency baseline.
+- [x] Confirm the local p95 baseline meets the Phase 1 target.
+- [x] Document the QA/RDS validation flow.
 
-- [ ] **Optimize indexes**
-  - Analyze index usage: `pg_stat_user_indexes`
-  - Remove unused indexes
-  - Adjust GIN index parameters if needed
+**Test Structure:**
 
-- [ ] **Add query result caching**
-  - Cache frequent searches (Redis or pg_prewarm)
-  - Set appropriate TTL (5-15 minutes)
+```text
+tests/Search/
+├── README.md
+├── QA_VALIDATION.md
+├── runners/
+├── test_clones/
+├── virginia_validation/
+└── ireland_validation/
+```
 
-- [ ] **Setup monitoring**
-  - CloudWatch metrics for query performance
-  - Alerts for slow queries (>500ms)
-  - Track search usage patterns
+**Local Validation Results:**
 
-- [ ] **Load testing**
-  - Simulate 1000 concurrent searches
-  - Test under peak load conditions
-  - Verify no performance degradation
+Virginia-style schema:
 
-- [ ] **Documentation**
-  - API documentation for search endpoints
-  - Query examples and best practices
-  - Troubleshooting guide
+- ✓ Migration execution passed.
+- ✓ Smoke test passed.
+- ✓ Index check passed.
+- ✓ Function check passed.
+- ✓ Instance clone check passed.
+
+Ireland-style schema:
+
+- ✓ Migration execution passed.
+- ✓ Smoke test passed.
+- ✓ Index check passed.
+- ✓ Function check passed.
+- ✓ Migrated clone check passed.
+
+**Pending in QA:**
+
+- Run production search migrations against QA/RDS.
+- Confirm extension and object-creation permissions.
+- Capture `EXPLAIN` and `EXPLAIN ANALYZE`.
+- Confirm index usage with representative data.
+- Confirm the local p95 baseline on RDS.
+- Test concurrent search traffic and production-scale data volumes.
+- Configure CloudWatch monitoring and slow-query alerts.
+- Validate final backend-to-DB authorization context mapping.
 
 **Deliverables:**
 
-- Performance benchmark report
-- CloudWatch dashboard
-- Load testing results
-- Complete search API documentation
-
-**PRD Alignment:**
-
-- ✓ Search performs under load (<100ms)
-- ✓ System monitoring in place
-- ✓ Production-ready implementation
-- ✓ Documentation for developers
+- Virginia and Ireland migration runners
+- Virginia and Ireland validation runners
+- Local schema clones
+- Smoke, index, function, and authorization-filter validation
+- Local p95 latency baseline
+- QA validation runbook
 
 ---
 
@@ -343,45 +369,48 @@ PostgreSQL native Full-Text Search combined with the pg_trgm extension to provid
 
 ### Performance Metrics
 
-| Metric                | Target | How We Measure              |
-| --------------------- | ------ | --------------------------- |
-| Query Latency (p95)   | <100ms | CloudWatch metrics          |
-| Index Update Time     | <10ms  | PostgreSQL logs             |
-| Autocomplete Response | <50ms  | API monitoring              |
-| Concurrent Users      | 100+   | Load testing                |
-| Search Relevance      | >95%   | User feedback / A/B testing |
+| Metric | Target | Current Status |
+| --- | ---: | --- |
+| Query Latency (p95) | <100ms | Met in local baseline; QA confirmation pending |
+| Fuzzy typo matching | Common 1-2 character errors | Locally validated |
+| Ranked results | Relevant results first | Locally validated |
+| Virginia compatibility | Required | Locally validated |
+| Ireland compatibility | Required | Locally validated |
+| Authorization filtering | Required | Locally validated |
+| Concurrent users | 100+ | QA/load testing pending |
+| Production-scale volume | Up to 1M+ records | QA/performance testing pending |
 
 ### PRD Requirements Met
 
 **Search Functionality:**
 
-- ✓ Full-text keyword search across requests
-- ✓ Fuzzy matching for typos (1-2 character errors)
-- ✓ Ranked results by relevance
-- ✓ Multi-field search (title, description, location)
-- ✓ Autocomplete/typeahead suggestions
-- ✓ Filter by date, status, priority, category, location
+- ✓ Full-text keyword search across requests.
+- ✓ Fuzzy matching for common typing errors.
+- ✓ Ranked results by relevance.
+- ✓ Multi-field request search.
+- ✓ User search by name and email.
+- ✓ Organization search by name and city.
+- ✓ Request-category and location-text matching.
+- ✓ Authorization-aware DB filtering.
+- ✓ Shared production SQL across Virginia and Ireland schemas.
 
 **User Experience:**
 
-- ✓ Fast response times (<100ms)
-- ✓ Handles misspellings gracefully
-- ✓ Shows relevant results first
-- ✓ Multi-language support (English, Hindi, Spanish)
-
-**Admin Features:**
-
-- ✓ Search users by name/email
-- ✓ Find volunteers by skills/location
-- ✓ Search analytics dashboard
-- ✓ Filter and export search results
+- ✓ Handles misspellings gracefully.
+- ✓ Shows relevant results first.
+- ✓ Supports keyword and fuzzy matching through the DB functions.
+- ✓ Returns no results for empty queries.
+- ✓ Local p95 latency baseline meets the Phase 1 target.
 
 **Technical Requirements:**
 
-- ✓ Zero additional infrastructure cost
-- ✓ ACID compliant (consistent results)
-- ✓ Auto-updating indexes
-- ✓ Scalable to 1M+ records
+- ✓ Uses existing PostgreSQL infrastructure.
+- ✓ Uses native PostgreSQL Full-Text Search and `pg_trgm`.
+- ✓ Uses GIN indexes for Full-Text Search and trigram matching.
+- ✓ Maintains transactional consistency.
+- ✓ Uses generated columns for automatic search-vector updates.
+- ✓ Uses schema-agnostic production SQL.
+- ✓ Passes Virginia and Ireland local validation.
 
 ---
 
@@ -406,19 +435,15 @@ Semantic search understands the **meaning** of queries, not just exact keywords:
 1. **Conceptual Understanding**
    - FTS: Matches words literally
    - pgvector: Understands synonyms and related concepts
-
 2. **Cross-Language Search**
    - Search in English → find Hindi/Spanish results
    - Unified search across languages
-
 3. **Duplicate Detection**
    - Find similar requests automatically
    - Prevent duplicate help requests
-
 4. **Smarter Volunteer Matching**
    - Match volunteers based on skill semantics
    - "Python developer" matches "software engineer", "programmer"
-
 5. **Better User Experience**
    - Users don't need exact keywords
    - More forgiving search
@@ -426,7 +451,7 @@ Semantic search understands the **meaning** of queries, not just exact keywords:
 
 ### How pgvector Works
 
-```
+```text
 1. User searches: "need help with groceries"
    ↓
 2. Convert query to embedding (vector): [0.23, -0.45, 0.67, ...]
@@ -457,14 +482,9 @@ Semantic search understands the **meaning** of queries, not just exact keywords:
 - [ ] **Add embedding columns**
 
   ```sql
-  ALTER TABLE request
-    ADD COLUMN search_embedding vector(1536);
-
-  ALTER TABLE users
-    ADD COLUMN profile_embedding vector(1536);
-
-  ALTER TABLE volunteer_details
-    ADD COLUMN skills_embedding vector(1536);
+  ALTER TABLE request ADD COLUMN search_embedding vector(1536);
+  ALTER TABLE users ADD COLUMN profile_embedding vector(1536);
+  ALTER TABLE volunteer_details ADD COLUMN skills_embedding vector(1536);
   ```
 
 - [ ] **Create vector indexes**
@@ -479,18 +499,15 @@ Semantic search understands the **meaning** of queries, not just exact keywords:
   - Option A: OpenAI API integration
   - Option B: Self-hosted model (sentence-transformers)
   - Create Lambda/script for batch generation
-
 - [ ] **Generate embeddings for existing data**
   - Batch process: 1000 records at a time
   - Estimate: ~10K requests × $0.0001 = $1 one-time
 
 **Deliverables:**
 
-- `05_pgvector_setup.sql` - Schema changes
+- `05_pgvector_setup.sql`
 - Embedding generation script
 - Cost analysis and monitoring
-
----
 
 ### Stage 2: Hybrid Search Implementation
 
@@ -509,7 +526,6 @@ Semantic search understands the **meaning** of queries, not just exact keywords:
     semantic_weight FLOAT DEFAULT 0.4
   ) RETURNS TABLE (...) AS $$
     -- Combine all three search methods
-    -- Weight and rank results
   $$ LANGUAGE plpgsql;
   ```
 
@@ -517,23 +533,19 @@ Semantic search understands the **meaning** of queries, not just exact keywords:
   - Find similar requests automatically
   - Alert users about existing requests
   - Reduce duplicate help requests
-
 - [ ] **Enhanced volunteer matching**
   - Match by skill embeddings
   - Consider semantic similarity
   - Rank volunteers by relevance
-
 - [ ] **Cross-language search**
   - Generate embeddings in multiple languages
   - Unified search experience
 
 **Deliverables:**
 
-- `06_hybrid_search.sql` - Complete implementation
+- `06_hybrid_search.sql`
 - Duplicate detection service
 - Enhanced volunteer matching algorithm
-
----
 
 ### Stage 3: Testing & Integration
 
@@ -545,17 +557,14 @@ Semantic search understands the **meaning** of queries, not just exact keywords:
   - Test semantic search accuracy
   - Compare with FTS-only results
   - A/B test with real users
-
 - [ ] **Performance tuning**
   - Optimize vector index parameters
   - Test query latency (target: <150ms)
   - Cache embeddings for frequent queries
-
 - [ ] **API integration**
   - Update search endpoints
   - Add hybrid search option
-  - Backward compatible with Phase 1
-
+  - Remain backward compatible with Phase 1
 - [ ] **Cost monitoring**
   - Track embedding API usage
   - Optimize batch generation
@@ -573,15 +582,15 @@ Semantic search understands the **meaning** of queries, not just exact keywords:
 
 ### Enhanced Capabilities
 
-| Feature             | Phase 1 (FTS + pg_trgm) | Phase 2 (+ pgvector) | Improvement |
-| ------------------- | ----------------------- | -------------------- | ----------- |
-| Keyword match       | Excellent               | Excellent            | Same        |
-| Typo tolerance      | Excellent               | Excellent            | Same        |
-| Synonym matching    | None                    | Excellent            | ✓ New       |
-| Conceptual search   | None                    | Excellent            | ✓ New       |
-| Cross-language      | Limited                 | Excellent            | ✓ Major     |
-| Duplicate detection | Manual                  | Automatic            | ✓ New       |
-| Relevance score     | Good (85%)              | Excellent (95%+)     | ✓ +10%      |
+| Feature | Phase 1 (FTS + pg_trgm) | Phase 2 (+ pgvector) | Improvement |
+| --- | --- | --- | --- |
+| Keyword match | Excellent | Excellent | Same |
+| Typo tolerance | Excellent | Excellent | Same |
+| Synonym matching | None | Excellent | ✓ New |
+| Conceptual search | None | Excellent | ✓ New |
+| Cross-language | Limited | Excellent | ✓ Major |
+| Duplicate detection | Manual | Automatic | ✓ New |
+| Relevance score | Good (85%) | Excellent (95%+) | ✓ +10% |
 
 ### PRD Requirements Met (Additional)
 
@@ -606,19 +615,15 @@ Semantic search understands the **meaning** of queries, not just exact keywords:
 
 ### Cost Analysis
 
-**Monthly Operational Cost:**
+| Component | Cost | Notes |
+| --- | --- | --- |
+| Infrastructure | $0 | Uses existing RDS |
+| Embedding generation (new requests) | $5-10 | ~50-100 requests/day |
+| Embedding generation (users) | $1-2 | ~10-20 new users/day |
+| API calls (search) | $10-20 | Cached embeddings, minimal calls |
+| **Total Monthly** | **$20-50** | Scales with usage |
 
-| Component                           | Cost       | Notes                            |
-| ----------------------------------- | ---------- | -------------------------------- |
-| Infrastructure                      | $0         | Uses existing RDS                |
-| Embedding generation (new requests) | $5-10      | ~50-100 requests/day             |
-| Embedding generation (users)        | $1-2       | ~10-20 new users/day             |
-| API calls (search)                  | $10-20     | Cached embeddings, minimal calls |
-| **Total Monthly**                   | **$20-50** | Scales with usage                |
-
-**One-time Setup Cost:**
-
-- Existing data embeddings: ~$1-5 (10K-50K records)
+One-time existing-data embedding cost: approximately $1-5 for 10K-50K records.
 
 ---
 
@@ -626,34 +631,18 @@ Semantic search understands the **meaning** of queries, not just exact keywords:
 
 ### Phase 1 Metrics
 
-```sql
--- Query performance
-SELECT
-  AVG(execution_time_ms) as avg_latency,
-  PERCENTILE_CONT(0.95) WITHIN GROUP (ORDER BY execution_time_ms) as p95_latency,
-  COUNT(*) as total_searches
-FROM search_logs
-WHERE searched_at > NOW() - INTERVAL '24 hours';
-
--- Search volume
-SELECT
-  DATE(searched_at) as date,
-  COUNT(*) as searches,
-  COUNT(DISTINCT user_id) as unique_users
-FROM search_logs
-GROUP BY DATE(searched_at)
-ORDER BY date DESC;
-
--- Popular queries
-SELECT
-  query_text,
-  COUNT(*) as frequency,
-  AVG(results_count) as avg_results
-FROM search_logs
-GROUP BY query_text
-ORDER BY frequency DESC
-LIMIT 20;
-```
+| Metric | Target | Current Status |
+| --- | ---: | --- |
+| Query latency (p95) | <100 ms | Met in local baseline; QA confirmation pending |
+| Fuzzy typo matching | Common 1-2 character errors | Locally validated |
+| Ranked results | Relevant results first | Locally validated |
+| Virginia schema compatibility | Required | Locally validated |
+| Ireland schema compatibility | Required | Locally validated |
+| Authorization filtering | Required | Locally validated |
+| Index availability | Required | Locally validated |
+| Concurrent users | 100+ | QA/load testing pending |
+| Production-scale volume | Up to 1M+ records | QA/performance testing pending |
+| CloudWatch monitoring | Required for production | Pending QA/RDS integration |
 
 ### Phase 2 Metrics
 
@@ -661,7 +650,7 @@ LIMIT 20;
 -- Semantic search quality
 SELECT
   query_text,
-  search_type, -- 'keyword' vs 'semantic'
+  search_type,
   AVG(click_through_rate) as ctr,
   AVG(time_to_first_click) as engagement
 FROM search_analytics
@@ -681,28 +670,41 @@ WHERE detected_at > NOW() - INTERVAL '30 days';
 
 ### Running Phase 1 Implementation
 
+The migration runners set the target schema through `search_path` and execute all four production SQL files in order.
+
+**Virginia-Style Schema:**
+
 ```bash
-# 1. Connect to your database
-psql -h your-rds-endpoint.rds.amazonaws.com \
-     -U postgres \
-     -d virginia_dev_saayam_rdbms
+psql -d <database_name> \
+  -v ON_ERROR_STOP=1 \
+  -f tests/Search/runners/run_virginia_search_migrations.sql
 
-# 2. Run migration scripts in order
-\i database/ddl/Search/01_enable_extensions.sql
-\i database/ddl/Search/02_request_search.sql
-\i database/ddl/Search/03_user_volunteer_search.sql
-\i database/ddl/Search/04_categories_advanced_search.sql
-
-# 3. Test search functionality
-SELECT * FROM search_requests('emergency medical');
-SELECT * FROM search_users('john');
-SELECT * FROM search_volunteers('python programming');
-
-# 4. Verify indexes
-SELECT schemaname, tablename, indexname, idx_scan
-FROM pg_stat_user_indexes
-WHERE tablename IN ('request', 'users', 'volunteer_details');
+psql -d <database_name> \
+  -v ON_ERROR_STOP=1 \
+  -f tests/Search/runners/run_virginia_search_validation.sql
 ```
+
+**Ireland-Style Schema:**
+
+```bash
+psql -d <database_name> \
+  -v ON_ERROR_STOP=1 \
+  -f tests/Search/runners/run_ireland_search_migrations.sql
+
+psql -d <database_name> \
+  -v ON_ERROR_STOP=1 \
+  -f tests/Search/runners/run_ireland_search_validation.sql
+```
+
+The implemented DB entry points are:
+
+```sql
+search_requests(...)
+search_users(...)
+search_organizations(...)
+```
+
+See `tests/Search/README.md` for complete local clone setup and `tests/Search/QA_VALIDATION.md` for the QA/RDS validation flow.
 
 ### Running Phase 2 Implementation
 
@@ -710,17 +712,11 @@ WHERE tablename IN ('request', 'users', 'volunteer_details');
 # 1. Enable pgvector
 \i database/ddl/Search/05_pgvector_setup.sql
 
-# 2. Generate embeddings (Python script)
+# 2. Generate embeddings
 python scripts/generate_embeddings.py --batch-size 1000
 
 # 3. Implement hybrid search
 \i database/ddl/Search/06_hybrid_search.sql
-
-# 4. Test semantic search
-SELECT * FROM search_requests_hybrid(
-  'need help with groceries',
-  get_embedding('need help with groceries')
-);
 ```
 
 ---
@@ -735,57 +731,68 @@ SELECT * FROM search_requests_hybrid(
 
 ### Implementation Guides
 
-- `database/ddl/Search/00_pgvector_integration_guide.md` - Detailed pgvector integration
-- API documentation (to be created in Phase 1, Stage 5)
+- `tests/Search/README.md` - Local search setup and validation flow
+- `tests/Search/QA_VALIDATION.md` - QA/RDS validation runbook
+- `ddl/Search/` - Phase 1 production search migrations
+- API integration documentation remains part of the backend/API search work
 
 ### Support
 
 - PostgreSQL community forums
 - pgvector GitHub issues
-- OpenAI API documentation (for embeddings)
-
-
-
-### **Security & DevSecOps Action Plan**
-
-**1. Implement Row-Level Security (RLS)**
-* **Action:** Enable RLS on core tables (`request`, `users`).
-* **Goal:** Create a policy that forces the DB to check a `user_id` context on every query. If the backend tries to pull a row it shouldn't, the DB returns zero results.
-
-**2. Standardize "User Context" Passing**
-* **Action:** Define a secure method for the backend to pass identity (e.g., `SET LOCAL app.user_id = '...'`).
-* **Goal:** Ensure this context is read-only for the session so it can’t be tampered with by the caller.
-
-**3. Shift to IAM Database Authentication**
-* **Action:** Move away from static DB passwords in the search service.
-* **Goal:** Use **AWS IAM Auth** so the backend uses short-lived tokens. This ensures only our specific AWS resources can hit the RDS search functions.
-
-**4. Enable pgAudit & Monitoring**
-* **Action:** Turn on the `pgAudit` extension in the RDS Parameter Group.
-* **Goal:** Log search queries and set up a **CloudWatch Alarm** to alert us if the DB "gatekeeper" blocks an unauthorized attempt (this acts as an early warning for IDOR bugs).
-
-**5. Enforce Encryption in Transit**
-* **Action:** Set `rds.force_ssl = 1`.
-* **Goal:** Protect the identity tokens and search parameters from being intercepted between the backend and the database.
+- OpenAI API documentation for future embeddings work
 
 ---
 
-### **Summary of Responsibility**
-While the Dev team focuses on **how** to search (FTS, vectors, performance), we focus on **who** is allowed to see the results. We essentially provide the **infrastructure-level locks** that make their "gatekeeper" logic a reality.
+## Security & DevSecOps Action Plan
+
+The Phase 1 DB search functions include authorization-aware filtering.
+
+**Implemented:**
+
+- Search functions accept caller identity and access context.
+- Admin-level callers can receive broader results.
+- Non-admin results can be restricted to self-scope or allowed IDs.
+- Missing non-admin scope returns zero rows.
+- Authorization filtering is validated in the local test suite.
+
+The backend remains responsible for authenticating the caller and securely passing trusted context into the DB functions.
+
+**Production hardening pending with Backend and DevSecOps:**
+
+1. **Implement Row-Level Security**
+   - Evaluate RLS policies for core tables such as `request` and `users`.
+2. **Standardize User Context Passing**
+   - Finalize a trusted method such as `SET LOCAL app.user_id`.
+   - Ensure caller context cannot be supplied directly by an untrusted client.
+3. **Use IAM Database Authentication**
+   - Use short-lived AWS IAM authentication instead of static database credentials where applicable.
+4. **Enable pgAudit and Monitoring**
+   - Configure the required RDS parameter group settings.
+   - Send relevant database and security events to CloudWatch.
+5. **Enforce Encryption in Transit**
+   - Confirm `rds.force_ssl = 1` for the deployed RDS environment.
+
+### Summary of Responsibility
+
+The DB layer provides full-text search, fuzzy matching, ranking, indexes, and authorization-aware result filtering.
+
+The backend/API layer is responsible for authentication, API routing, trusted caller-context mapping, and formatting or combining search results.
+
 ---
-
-
 
 ## Implementation Summary
 
-Phase 1 (FTS + pg_trgm):
+**Phase 1 (FTS + pg_trgm):**
 
-- Stage 1: Setup & Foundation
+- Stage 1: Setup and Foundation
 - Stage 2: Request Search
-- Stage 3: User & Volunteer Search
-- Stage 4: Categories & Advanced Features
-- Stage 5: Testing & Optimization
-- Total: 5 Stages, Production-ready
+- Stage 3: User Search
+- Stage 4: Organization and Category-Backed Search
+- Stage 5: Testing and Optimization
+- DB implementation complete and locally validated
+- Local p95 latency baseline meets the documented target
+- Ready for QA/RDS deployment and validation
 
 **Phase 2 (+ pgvector):**
 
