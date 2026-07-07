@@ -414,6 +414,7 @@ EXECUTE FUNCTION virginia_dev_saayam_rdbms.generate_sid();
 6. Change the language attributes (3) type from VARCHAR to BIGINT and have a foreign key link to the supporting_languages table
 7. CHANGES TO THE SEQ GENERATOR
 8. add attribute dob with type date
+9. add is_eu for differentiating - comes from the front-end
 
 **Table after changes:**
 ```sql
@@ -456,6 +457,7 @@ CREATE TABLE IF NOT EXISTS ireland_dev_saayam_rdbms.users (
     promotion_wizard_last_updated_at TIMESTAMP WITHOUT TIME ZONE DEFAULT (now() AT TIME ZONE 'UTC'),
     external_auth_provider VARCHAR(20) NULL,
     dob date, 
+    is_eu BOOLEAN DEFAULT FALSE,
     FOREIGN KEY (country_id) REFERENCES ireland_dev_saayam_rdbms.country (country_id) ON DELETE SET NULL,
     FOREIGN KEY (state_id) REFERENCES ireland_dev_saayam_rdbms.state (state_id) ON DELETE SET NULL,
     FOREIGN KEY (user_status_id) REFERENCES ireland_dev_saayam_rdbms.user_status (user_status_id),
@@ -475,34 +477,139 @@ BEFORE UPDATE ON ireland_dev_saayam_rdbms.users
 FOR EACH ROW
 EXECUTE FUNCTION ireland_dev_saayam_rdbms.set_promo_wizard_updated_at();
 
--- Sequence generator for Users # Updated as on 05/21/2026
-CREATE SEQUENCE user_id_seq
+-- Sequence generator for Users # Updated as on 07/07/2026
+CREATE SEQUENCE virginia_dev_saayam_rdbms.user_id_seq
 START WITH 1
 INCREMENT BY 1
-NO MINVALUE
-NO MAXVALUE
-CACHE 1;
+MINVALUE 1
+MAXVALUE 19999999999
+NO CYCLE;
 
--- EU ID Function: "EU-000001", "EU-000002", etc.
-CREATE FUNCTION ireland_dev_saayam_rdbms.generate_eu_id()
+CREATE OR REPLACE FUNCTION virginia_dev_saayam_rdbms.generate_sid()
 RETURNS TRIGGER AS $$
 DECLARE
-    seq_id INT;
-    new_id VARCHAR(20);
+seq_id BIGINT;
+padded TEXT;
 BEGIN
-    seq_id := nextval('user_id_seq');
-    new_id := 'SID-EU-00-' || LPAD(FLOOR(seq_id / 1000000)::TEXT, 3, '0') || '-' || 
-              LPAD(FLOOR((seq_id % 1000000) / 1000)::TEXT, 3, '0') || '-' || 
-              LPAD((seq_id % 1000)::TEXT, 3, '0');
-    NEW.user_id := new_id;
-    RETURN NEW;
+seq_id := nextval('virginia_dev_saayam_rdbms.user_id_seq');
+padded := LPAD(seq_id::TEXT, 15, '0');
+NEW.user_id := 'SID-00-' ||
+SUBSTRING(padded FROM 1 FOR 3) || '-' ||
+SUBSTRING(padded FROM 4 FOR 3) || '-' ||
+SUBSTRING(padded FROM 7 FOR 3) || '-' ||
+SUBSTRING(padded FROM 10 FOR 3) || '-' ||
+SUBSTRING(padded FROM 13 FOR 3);
+RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER before_insert_users
+BEFORE INSERT ON virginia_dev_saayam_rdbms.users
+FOR EACH ROW
+EXECUTE FUNCTION virginia_dev_saayam_rdbms.generate_sid();
+```
+
+FOR OTHER REGIONS:
+```sql
+-- ============================================================
+-- IRELAND
+-- Normal EU -> SID-EU-, range 1 → 20B
+-- DR Virginia (non-EU failover) -> SID-00-, range 20B → 40B
+-- ============================================================
+
+CREATE SEQUENCE ireland_dev_saayam_rdbms.user_id_eu_seq
+START WITH 1
+INCREMENT BY 1
+MINVALUE 1
+MAXVALUE 19999999999
+NO CYCLE;
+
+CREATE SEQUENCE ireland_dev_saayam_rdbms.user_id_dr_seq
+START WITH 20000000000
+INCREMENT BY 1
+MINVALUE 20000000000
+MAXVALUE 39999999999
+NO CYCLE;
+
+CREATE OR REPLACE FUNCTION ireland_dev_saayam_rdbms.generate_sid()
+RETURNS TRIGGER AS $$
+DECLARE
+seq_id BIGINT;
+padded TEXT;
+prefix TEXT;
+BEGIN
+IF NEW.is_eu THEN
+seq_id := nextval('ireland_dev_saayam_rdbms.user_id_eu_seq');
+prefix := 'SID-EU-';
+ELSE
+seq_id := nextval('ireland_dev_saayam_rdbms.user_id_dr_seq');
+prefix := 'SID-00-';
+END IF;
+padded := LPAD(seq_id::TEXT, 15, '0');
+NEW.user_id := prefix ||
+SUBSTRING(padded FROM 1 FOR 3) || '-' ||
+SUBSTRING(padded FROM 4 FOR 3) || '-' ||
+SUBSTRING(padded FROM 7 FOR 3) || '-' ||
+SUBSTRING(padded FROM 10 FOR 3) || '-' ||
+SUBSTRING(padded FROM 13 FOR 3);
+RETURN NEW;
 END;
 $$ LANGUAGE plpgsql;
 
 CREATE TRIGGER before_insert_users
 BEFORE INSERT ON ireland_dev_saayam_rdbms.users
 FOR EACH ROW
-EXECUTE FUNCTION ireland_dev_saayam_rdbms.generate_eu_id();
+EXECUTE FUNCTION ireland_dev_saayam_rdbms.generate_sid();
+
+-- ============================================================
+-- STOCKHOLM
+-- DR Virginia (non-EU failover) -> SID-00-, range 40B → 60B
+-- DR Ireland (EU failover) -> SID-EU-, range 20B → 40B
+-- ============================================================
+
+CREATE SEQUENCE stockholm_dev_saayam_rdbms.user_id_dr_seq
+START WITH 40000000000
+INCREMENT BY 1
+MINVALUE 40000000000
+MAXVALUE 59999999999
+NO CYCLE;
+
+CREATE SEQUENCE stockholm_dev_saayam_rdbms.user_id_eu_dr_seq
+START WITH 20000000000
+INCREMENT BY 1
+MINVALUE 20000000000
+MAXVALUE 39999999999
+NO CYCLE;
+
+CREATE OR REPLACE FUNCTION stockholm_dev_saayam_rdbms.generate_sid()
+RETURNS TRIGGER AS $$
+DECLARE
+seq_id BIGINT;
+padded TEXT;
+prefix TEXT;
+BEGIN
+IF NEW.is_eu THEN
+seq_id := nextval('stockholm_dev_saayam_rdbms.user_id_eu_dr_seq');
+prefix := 'SID-EU-';
+ELSE
+seq_id := nextval('stockholm_dev_saayam_rdbms.user_id_dr_seq');
+prefix := 'SID-00-';
+END IF;
+padded := LPAD(seq_id::TEXT, 15, '0');
+NEW.user_id := prefix ||
+SUBSTRING(padded FROM 1 FOR 3) || '-' ||
+SUBSTRING(padded FROM 4 FOR 3) || '-' ||
+SUBSTRING(padded FROM 7 FOR 3) || '-' ||
+SUBSTRING(padded FROM 10 FOR 3) || '-' ||
+SUBSTRING(padded FROM 13 FOR 3);
+RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER before_insert_users
+BEFORE INSERT ON stockholm_dev_saayam_rdbms.users
+FOR EACH ROW
+EXECUTE FUNCTION stockholm_dev_saayam_rdbms.generate_sid();
 ```
 
 ### [user_additional_details](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_user_additional_details.sql)
@@ -911,7 +1018,7 @@ EXECUTE FUNCTION virginia_dev_saayam_rdbms.generate_request_id();
 **Needed Changes:**
 1. last_updated_date -> last_updated_at 
 2. add set_updated_at() trigger - already declared in DB
-3. https://github.com/saayam-for-all/database/issues/224 
+3. RENAME COLUMN req_user_id TO creator_id, add beneficiary_id and lead_volunteer_id and connect them as foreign keys to users table https://github.com/saayam-for-all/database/issues/224 
 4. Sequence generator
 
 **Table after changes:**
@@ -919,7 +1026,7 @@ EXECUTE FUNCTION virginia_dev_saayam_rdbms.generate_request_id();
 -- DROP TABLE IF EXISTS ireland_dev_saayam_rdbms.request CASCADE;
 CREATE TABLE IF NOT EXISTS ireland_dev_saayam_rdbms.request (
     req_id VARCHAR(255) PRIMARY KEY,
-    req_user_id VARCHAR(255) NOT NULL,
+    creator_id VARCHAR(255) NOT NULL,
 	req_for_id INT NOT NULL,
 	req_islead_id INT NOT NULL,
     req_cat_id VARCHAR(50) NOT NULL,
@@ -936,8 +1043,12 @@ CREATE TABLE IF NOT EXISTS ireland_dev_saayam_rdbms.request (
     serviced_date TIMESTAMP, 						
     last_updated_at TIMESTAMP WITHOUT TIME ZONE DEFAULT (now() AT TIME ZONE 'UTC'),
 	to_public BOOLEAN,
+    beneficiary_id VARCHAR(255),
+    lead_volunteer_id VARCHAR(255);
     UNIQUE (req_id),
-    FOREIGN KEY (req_user_id) REFERENCES ireland_dev_saayam_rdbms.users (user_id),
+    FOREIGN KEY (creator_id) REFERENCES ireland_dev_saayam_rdbms.users (user_id),
+    FOREIGN KEY (beneficiary_id) REFERENCES ireland_dev_saayam_rdbms.users (user_id),
+    FOREIGN KEY (lead_volunteer_id) REFERENCES ireland_dev_saayam_rdbms.users (user_id),
     FOREIGN KEY (req_status_id) REFERENCES ireland_dev_saayam_rdbms.request_status (req_status_id),
     FOREIGN KEY (req_priority_id) REFERENCES ireland_dev_saayam_rdbms.request_priority (req_priority_id),
     FOREIGN KEY (req_type_id) REFERENCES ireland_dev_saayam_rdbms.request_type (req_type_id),
@@ -946,41 +1057,80 @@ CREATE TABLE IF NOT EXISTS ireland_dev_saayam_rdbms.request (
 	FOREIGN KEY (req_islead_id) REFERENCES ireland_dev_saayam_rdbms.request_isleadvol (req_islead_id)
 );
 
--- Create the sequence for request IDs
-CREATE SEQUENCE ireland_dev_saayam_rdbms.request_id_seq
+-- ============================================================
+-- VIRGINIA (Normal) — REQ-, range 1 → 999,999,999,999
+-- ============================================================
+
+CREATE SEQUENCE virginia_dev_saayam_rdbms.request_id_seq
 START WITH 1
 INCREMENT BY 1
-NO MINVALUE
-NO MAXVALUE
-CACHE 1;
+MINVALUE 1
+MAXVALUE 999999999999
+NO CYCLE;
 
--- Create the function to generate the formatted request ID
-CREATE FUNCTION ireland_dev_saayam_rdbms.generate_request_id()
+CREATE OR REPLACE FUNCTION virginia_dev_saayam_rdbms.generate_req_id()
 RETURNS TRIGGER AS $$
 DECLARE
-    seq_id INT;
-    new_id TEXT;
+seq_id BIGINT;
+padded TEXT;
 BEGIN
-    seq_id := nextval('request_id_seq');
-    new_id := 'REQ-' || LPAD(FLOOR(seq_id / 100000000)::TEXT, 2, '0') || '-' || 
-              LPAD(FLOOR((seq_id % 100000000) / 100000)::TEXT, 3, '0') || '-' || 
-              LPAD(FLOOR((seq_id % 100000) / 1000)::TEXT, 3, '0') || '-' || 
-              LPAD((seq_id % 1000)::TEXT, 4, '0');
-    NEW.req_id := new_id;
-    RETURN NEW;
+seq_id := nextval('virginia_dev_saayam_rdbms.request_id_seq');
+padded := LPAD(seq_id::TEXT, 13, '0');
+NEW.req_id := 'REQ-' ||
+SUBSTRING(padded FROM 1 FOR 3) || '-' ||
+SUBSTRING(padded FROM 4 FOR 3) || '-' ||
+SUBSTRING(padded FROM 7 FOR 3) || '-' ||
+SUBSTRING(padded FROM 10 FOR 4);
+RETURN NEW;
 END;
-$$ LANGUAGE plpgsql; 
+$$ LANGUAGE plpgsql;
 
 CREATE TRIGGER before_insert_requests
-BEFORE INSERT ON ireland_dev_saayam_rdbms.request
+BEFORE INSERT ON virginia_dev_saayam_rdbms.requests
 FOR EACH ROW
-EXECUTE FUNCTION ireland_dev_saayam_rdbms.generate_request_id();
+EXECUTE FUNCTION virginia_dev_saayam_rdbms.generate_req_id();
 
 -- DROP TRIGGER IF EXISTS trg_request_updated_at ON ireland_dev_saayam_rdbms.request;
 CREATE TRIGGER trg_request_updated_at
 BEFORE UPDATE ON ireland_dev_saayam_rdbms.request
 FOR EACH ROW
 EXECUTE FUNCTION ireland_dev_saayam_rdbms.set_updated_at();
+```
+
+FOR OTHER REGION
+```sql
+-- ============================================================
+-- IRELAND (DR Virginia) — REQ-, range 1T → 1,999,999,999,999
+-- ============================================================
+
+CREATE SEQUENCE ireland_dev_saayam_rdbms.request_id_dr_seq
+START WITH 1000000000000
+INCREMENT BY 1
+MINVALUE 1000000000000
+MAXVALUE 1999999999999
+NO CYCLE;
+
+CREATE OR REPLACE FUNCTION ireland_dev_saayam_rdbms.generate_req_id()
+RETURNS TRIGGER AS $$
+DECLARE
+seq_id BIGINT;
+padded TEXT;
+BEGIN
+seq_id := nextval('ireland_dev_saayam_rdbms.request_id_dr_seq');
+padded := LPAD(seq_id::TEXT, 13, '0');
+NEW.req_id := 'REQ-' ||
+SUBSTRING(padded FROM 1 FOR 3) || '-' ||
+SUBSTRING(padded FROM 4 FOR 3) || '-' ||
+SUBSTRING(padded FROM 7 FOR 3) || '-' ||
+SUBSTRING(padded FROM 10 FOR 4);
+RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER before_insert_requests
+BEFORE INSERT ON ireland_dev_saayam_rdbms.requests
+FOR EACH ROW
+EXECUTE FUNCTION ireland_dev_saayam_rdbms.generate_req_id();
 ```
 
 ### sentiment_codes
@@ -1620,30 +1770,74 @@ CREATE INDEX idx_org_name ON ireland_dev_saayam_rdbms.organizations(org_name);
 CREATE INDEX idx_org_state_id ON ireland_dev_saayam_rdbms.organizations(state_id);
 CREATE INDEX idx_org_city_state ON ireland_dev_saayam_rdbms.organizations(city_name, state_id);
 
-CREATE OR REPLACE FUNCTION ireland_dev_saayam_rdbms.generate_org_id()
-    RETURNS trigger
-    LANGUAGE 'plpgsql'
-    COST 100
-    VOLATILE NOT LEAKPROOF
-AS $BODY$
-DECLARE
-    seq_id INT;
-    new_id VARCHAR(20);
-BEGIN
-    seq_id := nextval('org_id_seq');
-    new_id := 'ORG-00-' || LPAD(FLOOR(seq_id / 1000000)::TEXT, 3, '0') || '-' || 
-              LPAD(FLOOR((seq_id % 1000000) / 1000)::TEXT, 3, '0') || '-' || 
-              LPAD((seq_id % 1000)::TEXT, 3, '0');
-    NEW.org_id := new_id;
-    RETURN NEW;
-END;
-$BODY$;
+-- ============================================================
+-- VIRGINIA (Normal) — ORG-, range 1 → 999,999,999,999
+-- ============================================================
 
-CREATE OR REPLACE TRIGGER before_insert_organizations
-    BEFORE INSERT
-    ON ireland_dev_saayam_rdbms.organizations
-    FOR EACH ROW
-    EXECUTE FUNCTION ireland_dev_saayam_rdbms.generate_org_id();
+CREATE SEQUENCE virginia_dev_saayam_rdbms.org_id_seq
+START WITH 1
+INCREMENT BY 1
+MINVALUE 1
+MAXVALUE 999999999999
+NO CYCLE;
+
+CREATE OR REPLACE FUNCTION virginia_dev_saayam_rdbms.generate_org_id()
+RETURNS TRIGGER AS $$
+DECLARE
+seq_id BIGINT;
+padded TEXT;
+BEGIN
+seq_id := nextval('virginia_dev_saayam_rdbms.org_id_seq');
+padded := LPAD(seq_id::TEXT, 13, '0');
+NEW.org_id := 'ORG-' ||
+SUBSTRING(padded FROM 1 FOR 3) || '-' ||
+SUBSTRING(padded FROM 4 FOR 3) || '-' ||
+SUBSTRING(padded FROM 7 FOR 3) || '-' ||
+SUBSTRING(padded FROM 10 FOR 4);
+RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER before_insert_organizations
+BEFORE INSERT ON virginia_dev_saayam_rdbms.organizations
+FOR EACH ROW
+EXECUTE FUNCTION virginia_dev_saayam_rdbms.generate_org_id();
+```
+
+FOR OTHER REGIONS
+```sql
+-- ============================================================
+-- IRELAND (DR Virginia) — ORG-, range 1T → 1,999,999,999,999
+-- ============================================================
+
+CREATE SEQUENCE ireland_dev_saayam_rdbms.org_id_dr_seq
+START WITH 1000000000000
+INCREMENT BY 1
+MINVALUE 1000000000000
+MAXVALUE 1999999999999
+NO CYCLE;
+
+CREATE OR REPLACE FUNCTION ireland_dev_saayam_rdbms.generate_org_id()
+RETURNS TRIGGER AS $$
+DECLARE
+seq_id BIGINT;
+padded TEXT;
+BEGIN
+seq_id := nextval('ireland_dev_saayam_rdbms.org_id_dr_seq');
+padded := LPAD(seq_id::TEXT, 13, '0');
+NEW.org_id := 'ORG-' ||
+SUBSTRING(padded FROM 1 FOR 3) || '-' ||
+SUBSTRING(padded FROM 4 FOR 3) || '-' ||
+SUBSTRING(padded FROM 7 FOR 3) || '-' ||
+SUBSTRING(padded FROM 10 FOR 4);
+RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER before_insert_organizations
+BEFORE INSERT ON ireland_dev_saayam_rdbms.organizations
+FOR EACH ROW
+EXECUTE FUNCTION ireland_dev_saayam_rdbms.generate_org_id();
 ```
 
 ### 
