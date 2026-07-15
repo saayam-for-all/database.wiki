@@ -40,7 +40,7 @@ FOR EACH ROW
 EXECUTE FUNCTION ireland_dev_saayam_rdbms.set_updated_at();
 ```
 
-### [country](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_country.sql)
+### 2. [country](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_country.sql)
 ```sql
 CREATE TABLE IF NOT EXISTS virginia_dev_saayam_rdbms.country (
     country_id SERIAL PRIMARY KEY,
@@ -74,7 +74,7 @@ FOR EACH ROW
 EXECUTE FUNCTION ireland_dev_saayam_rdbms.set_updated_at();
 ```
 
-### [identity_type](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_identity_type.sql)
+### 3. [identity_type](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_identity_type.sql)
 ```sql
 CREATE TABLE IF NOT EXISTS virginia_dev_saayam_rdbms.identity_type (
     identity_type_id SERIAL PRIMARY KEY,
@@ -107,7 +107,7 @@ FOR EACH ROW
 EXECUTE FUNCTION ireland_dev_saayam_rdbms.set_updated_at();
 ```
 
-### [request_priority](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_request_priority.sql)
+### 4. [request_priority](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_request_priority.sql)
 ```sql
 CREATE TABLE IF NOT EXISTS virginia_dev_saayam_rdbms.request_priority (
     req_priority_id SERIAL PRIMARY KEY,
@@ -139,7 +139,7 @@ FOR EACH ROW
 EXECUTE FUNCTION ireland_dev_saayam_rdbms.set_updated_at();
 ```
 
-### [user_status](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_user_status.sql)
+### 5. [user_status](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_user_status.sql)
 ```sql
 CREATE TABLE IF NOT EXISTS virginia_dev_saayam_rdbms.user_status (
     user_status_id SERIAL PRIMARY KEY,
@@ -171,7 +171,7 @@ FOR EACH ROW
 EXECUTE FUNCTION ireland_dev_saayam_rdbms.set_updated_at();
 ```
 
-### [user_category](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_user_category.sql)
+### 6. [user_category](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_user_category.sql)
 ```sql
 CREATE TABLE IF NOT EXISTS virginia_dev_saayam_rdbms.user_category (
 user_category_id SERIAL PRIMARY KEY,
@@ -209,7 +209,7 @@ FOR EACH ROW
 EXECUTE FUNCTION ireland_dev_saayam_rdbms.set_updated_at();
 ```
 
-### [state](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_state.sql)
+### 7. [state](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_state.sql)
 ```sql
 CREATE TABLE IF NOT EXISTS virginia_dev_saayam_rdbms.state (
     state_id VARCHAR(50) PRIMARY KEY,
@@ -243,7 +243,7 @@ FOR EACH ROW
 EXECUTE FUNCTION ireland_dev_saayam_rdbms.set_updated_at();
 ```
 
-### [city](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_city.sql) Keep hold on inserting data in this table
+### 8. [city](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_city.sql) Keep hold on inserting data in this table
 ```sql
 CREATE TABLE IF NOT EXISTS virginia_dev_saayam_rdbms.city (
     city_id SERIAL PRIMARY KEY,
@@ -280,7 +280,7 @@ FOR EACH ROW
 EXECUTE FUNCTION ireland_dev_saayam_rdbms.set_updated_at();
 ```
 
-### [supporting_languages](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_supporting_languages.sql)
+### 9. [supporting_languages](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_supporting_languages.sql)
 ```sql
 CREATE TABLE IF NOT EXISTS virginia_dev_saayam_rdbms.supporting_languages (
     language_id       BIGSERIAL PRIMARY KEY,
@@ -339,7 +339,7 @@ FOR EACH ROW
 EXECUTE FUNCTION ireland_dev_saayam_rdbms.set_updated_at();
 ```
 
-### [users](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_users.sql)
+### 10. [users](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_users.sql)
 ```sql
 -- Table: users (Main table for user details)
 CREATE TABLE IF NOT EXISTS virginia_dev_saayam_rdbms.users (
@@ -612,7 +612,7 @@ FOR EACH ROW
 EXECUTE FUNCTION stockholm_dev_saayam_rdbms.generate_sid();
 ```
 
-### [user_additional_details](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_user_additional_details.sql)
+### 11. [user_additional_details](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_user_additional_details.sql)
 ```sql
 CREATE TABLE IF NOT EXISTS virginia_dev_saayam_rdbms.user_additional_details (
     additional_detail_id SERIAL PRIMARY KEY,
@@ -709,7 +709,7 @@ $$ LANGUAGE plpgsql;
 **Needed Changes:**
 NO CHANGES NEEDED
 
-### [request_status](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_request_status.sql)
+### 12. [request_status](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_request_status.sql)
 ```sql
 CREATE TABLE IF NOT EXISTS virginia_dev_saayam_rdbms.request_status (
     req_status_id SERIAL PRIMARY KEY,
@@ -738,7 +738,7 @@ FOR EACH ROW
 EXECUTE FUNCTION ireland_dev_saayam_rdbms.set_updated_at();
 ```
 
-### [request_type](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_request_type.sql)
+### 13. [request_type](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_request_type.sql)
 ```sql
 CREATE TABLE IF NOT EXISTS virginia_dev_saayam_rdbms.request_type (
     req_type_id SERIAL PRIMARY KEY,
@@ -768,7 +768,7 @@ FOR EACH ROW
 EXECUTE FUNCTION ireland_dev_saayam_rdbms.set_updated_at();
 ```
 
-### [request_for](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_request_for.sql)
+### 14. [request_for](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_request_for.sql)
 ```sql
 CREATE TABLE IF NOT EXISTS virginia_dev_saayam_rdbms.request_for (
     req_for_id SERIAL PRIMARY KEY,
@@ -798,7 +798,7 @@ FOR EACH ROW
 EXECUTE FUNCTION ireland_dev_saayam_rdbms.set_updated_at();
 ```
 
-### [request_isleadvol](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_request_isleadvol.sql)
+### 15. [request_isleadvol](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_request_isleadvol.sql)
 ```sql
 CREATE TABLE IF NOT EXISTS virginia_dev_saayam_rdbms.request_isleadvol (
     req_islead_id SERIAL PRIMARY KEY,
@@ -828,7 +828,7 @@ FOR EACH ROW
 EXECUTE FUNCTION ireland_dev_saayam_rdbms.set_updated_at();
 ```
 
-### [help_categories](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_help_categories.sql)
+### 16. [help_categories](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_help_categories.sql)
 ```sql
 CREATE TABLE IF NOT EXISTS ireland_dev_saayam_rdbms.help_categories (
     cat_id VARCHAR(50) PRIMARY KEY,           -- e.g., '1', '1.1', '1.1.1'
@@ -856,7 +856,7 @@ FOR EACH ROW
 EXECUTE FUNCTION ireland_dev_saayam_rdbms.set_updated_at();
 ```
 
-### [help_category_map](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_help_categories_map.sql)
+### 17. [help_category_map](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_help_categories_map.sql)
 ```sql
 CREATE TABLE IF NOT EXISTS ireland_dev_saayam_rdbms.help_category_map (
     parent_id VARCHAR(50),
@@ -887,7 +887,7 @@ FOR EACH ROW
 EXECUTE FUNCTION ireland_dev_saayam_rdbms.set_updated_at();
 ```
 
-### [req_add_info_metadata](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_req_add_info_metadata.sql)
+### 18. [req_add_info_metadata](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_req_add_info_metadata.sql)
 ```sql
 CREATE TABLE IF NOT EXISTS ireland_dev_saayam_rdbms.req_add_info_metadata(
     field_id VARCHAR(70) PRIMARY KEY,                         --  primary key
@@ -921,7 +921,7 @@ BEFORE UPDATE ON ireland_dev_saayam_rdbms.req_add_info_metadata
 FOR EACH ROW
 EXECUTE FUNCTION ireland_dev_saayam_rdbms.set_updated_at();
 ```
-### [list_item_metadata](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_list_item_metadata.sql)
+### 19. [list_item_metadata](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_list_item_metadata.sql)
 ```sql
 CREATE TABLE ireland_dev_saayam_rdbms.list_item_metadata (
     item_id VARCHAR(100) PRIMARY KEY,
@@ -953,7 +953,7 @@ FOR EACH ROW
 EXECUTE FUNCTION ireland_dev_saayam_rdbms.set_updated_at();
 ```
 
-### [request](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_request.sql)
+### 20. [request](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_request.sql)
 ```sql
 CREATE TABLE IF NOT EXISTS virginia_dev_saayam_rdbms.request (
     req_id VARCHAR(255) PRIMARY KEY,
@@ -1133,7 +1133,7 @@ FOR EACH ROW
 EXECUTE FUNCTION ireland_dev_saayam_rdbms.generate_req_id();
 ```
 
-### sentiment_codes
+### 21. sentiment_codes
 ```sql
 CREATE TABLE IF NOT EXISTS ireland_dev_saayam_rdbms.sentiment_codes (
     code INT PRIMARY KEY, -- 0, 1, 2, 3
@@ -1171,7 +1171,7 @@ VALUES
     (3,   'Threatening',         'Request contains threatening language or references to weapons.');
 ```
 
-### fraud_requests
+### 22. fraud_requests
 ```sql
 CREATE TABLE IF NOT EXISTS ireland_dev_saayam_rdbms.fraud_requests (
     req_id VARCHAR(255) PRIMARY KEY,
@@ -1233,7 +1233,7 @@ FOR EACH ROW
 EXECUTE FUNCTION ireland_dev_saayam_rdbms.set_updated_at();
 ```
 
-### [volunteers_assigned](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_volunteers_assigned.sql)
+### 23. [volunteers_assigned](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_volunteers_assigned.sql)
 ```sql
 CREATE TABLE IF NOT EXISTS virginia_dev_saayam_rdbms.volunteers_assigned (
     volunteers_assigned_id SERIAL PRIMARY KEY,
@@ -1269,9 +1269,9 @@ BEFORE UPDATE ON ireland_dev_saayam_rdbms.volunteers_assigned
 FOR EACH ROW
 EXECUTE FUNCTION ireland_dev_saayam_rdbms.set_updated_at();
 ```
-### HOLD ON [volunteer_organizations](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_volunteer_organizations.sql) 
+### 24. HOLD ON [volunteer_organizations](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_volunteer_organizations.sql) 
 
-### [notification_channels](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_notification_channels.sql)
+### 25. [notification_channels](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_notification_channels.sql)
 ```sql
 CREATE TABLE IF NOT EXISTS ireland_dev_saayam_rdbms.notification_channels (
     channel_id SERIAL PRIMARY KEY,
@@ -1280,7 +1280,7 @@ CREATE TABLE IF NOT EXISTS ireland_dev_saayam_rdbms.notification_channels (
 );
 ```
 
-### [notification_types](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_notification_types.sql)
+### 26. [notification_types](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_notification_types.sql)
 ```sql
 CREATE TABLE IF NOT EXISTS ireland_dev_saayam_rdbms.notification_types (
     type_id SERIAL PRIMARY KEY,
@@ -1289,7 +1289,7 @@ CREATE TABLE IF NOT EXISTS ireland_dev_saayam_rdbms.notification_types (
 );
 ```
 
-### [notifications ](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_notifications.sql)
+### 27. [notifications ](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_notifications.sql)
 ```sql
 CREATE TYPE status_type AS ENUM('unread', 'read');
 -- Table: notifications
@@ -1347,7 +1347,7 @@ FOR EACH ROW
 EXECUTE FUNCTION ireland_dev_saayam_rdbms.set_updated_at();
 ```
 
-### [user_notification_preferences](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_user_notification_preferences.sql)
+### 28. [user_notification_preferences](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_user_notification_preferences.sql)
 ```sql
 CREATE TYPE preference_type AS ENUM('email', 'text', 'both');
 -- Table: user_notification_preferences
@@ -1388,7 +1388,7 @@ FOR EACH ROW
 EXECUTE FUNCTION ireland_dev_saayam_rdbms.set_updated_at();
 ```
 
-### [sla](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_sla.sql)
+### 29. [sla](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_sla.sql)
 ```sql
 CREATE TABLE IF NOT EXISTS virginia_dev_saayam_rdbms.sla (
     sla_id SERIAL PRIMARY KEY,
@@ -1420,7 +1420,7 @@ FOR EACH ROW
 EXECUTE FUNCTION ireland_dev_saayam_rdbms.set_updated_at();
 ```
 
-### user_skills
+### 30. user_skills
 ```sql
 -- DROP TABLE IF EXISTS virginia_dev_saayam_rdbms.user_skills CASCADE;
 CREATE TABLE virginia_dev_saayam_rdbms.user_skills (
@@ -1469,7 +1469,7 @@ EXECUTE FUNCTION ireland_dev_saayam_rdbms.set_updated_at();
 CREATE INDEX idx_user_skills_cat_id  ON ireland_dev_saayam_rdbms.user_skills (cat_id);
 ```
 
-### [volunteer_rating](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_volunteer_rating.sql)
+### 31. [volunteer_rating](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_volunteer_rating.sql)
 ```sql
 -- Create ENUM type for rating values (0 to 5 stars)
 CREATE TYPE rating_enum AS ENUM ('0', '1', '2', '3', '4', '5');
@@ -1522,7 +1522,7 @@ FOR EACH ROW
 EXECUTE FUNCTION ireland_dev_saayam_rdbms.set_updated_at();
 ```
 
-### [user_availability](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_user_availability.sql)
+### 32. [user_availability](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_user_availability.sql)
 ```sql
 -- Table: user_availability
 CREATE TABLE IF NOT EXISTS virginia_dev_saayam_rdbms.user_availability (
@@ -1564,7 +1564,7 @@ FOR EACH ROW
 EXECUTE FUNCTION ireland_dev_saayam_rdbms.set_updated_at();
 ```
 
-### emergency_numbers
+### 33. emergency_numbers
 ```sql
 --DROP TABLE IF EXISTS virginia_dev_saayam_rdbms.emergency_numbers;
 
@@ -1668,7 +1668,7 @@ FOR EACH ROW
 EXECUTE FUNCTION ireland_dev_saayam_rdbms.set_updated_at();
 ```
 
-### [organization](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_organizations.sql)
+### 34. [organization](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_organizations.sql)
 ```sql
 -- Create ENUM types
 CREATE TYPE org_type_enum AS ENUM ('non_profit', 'for_profit');
@@ -1840,7 +1840,7 @@ FOR EACH ROW
 EXECUTE FUNCTION ireland_dev_saayam_rdbms.generate_org_id();
 ```
 
-### [req_add_info](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_req_add_info.sql)
+### 35. [req_add_info](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_req_add_info.sql)
 ```sql
 CREATE TABLE req_add_info (
     id               SERIAL         PRIMARY KEY,       
@@ -1880,7 +1880,7 @@ FOR EACH ROW
 EXECUTE FUNCTION ireland_dev_saayam_rdbms.set_updated_at();
 ```
 
-### [req_guest_details](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_request_guest_details.sql) 
+### 36. [req_guest_details](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_request_guest_details.sql) 
 ```sql
 -- This table is only populated when req_for is 1/OTHER  in the 'request' table.
 CREATE TABLE IF NOT EXISTS virginia_dev_saayam_rdbms.request_guest_details (
@@ -1929,7 +1929,7 @@ EXECUTE FUNCTION ireland_dev_saayam_rdbms.set_updated_at();
 ```
 NOTE: THINKING ABOUT THE SCHEMA FOR THE OTHER REQUEST, THERE NEEDS TO BE A [CONFIRMATION](https://github.com/saayam-for-all/database/issues/224)IF THE USER CHECK IS DONE AFTER OR DURING THE REQUEST CREATION TIME. IF IT'S DONE AT THE TIME OF REQ CREATION, THE TABLE ISN'T NEEDED, SINCE EVERYTHING WOULD BE COVERED BY THE REQUEST TABLE AND THE DETAILS WOULD BE ADDED AS A NEW USER. IF THAT'S NOT DONE, THEN WE NEED THIS TABLE.
 
-### [user_locations](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_user_locations.sql)
+### 37. [user_locations](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_user_locations.sql)
 ```sql
 -- User locations table
 DROP TABLE IF EXISTS virginia_dev_saayam_rdbms.user_locations CASCADE;
@@ -2067,7 +2067,7 @@ FOR EACH ROW
 EXECUTE FUNCTION ireland_dev_saayam_rdbms.fn_locations_insert_as_upsert_user(); 
 ```
 
-### [user_notification_status](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_user_notification_status.sql)
+### 38. [user_notification_status](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_user_notification_status.sql)
 ```sql
 CREATE TABLE virginia_dev_saayam_rdbms.user_notification_status (
     user_id VARCHAR(255) PRIMARY KEY,
@@ -2078,7 +2078,7 @@ CREATE TABLE virginia_dev_saayam_rdbms.user_notification_status (
 **Needed Changes:**
 NO CHANGE
 
-### [user_org_map]
+### 39. [user_org_map]
 ```sql
 CREATE TABLE virginia_dev_saayam_rdbms.user_org_map (
     user_id VARCHAR(255) NOT NULL,
@@ -2116,7 +2116,7 @@ FOR EACH ROW
 EXECUTE FUNCTION ireland_dev_saayam_rdbms.set_updated_at();
 ```
 
-### [user_signoff](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_user_signoff.sql)
+### 40. [user_signoff](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_user_signoff.sql)
 ```sql
 -- Table: user_signoff
 CREATE TABLE IF NOT EXISTS virginia_dev_saayam_rdbms.user_signoff (
@@ -2143,7 +2143,7 @@ FOR EACH ROW
 EXECUTE FUNCTION ireland_dev_saayam_rdbms.set_updated_at();
 ```
 
-### [volunteer_locations](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_volunteer_locations.sql)
+### 41. [volunteer_locations](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_volunteer_locations.sql)
 ```sql
 -- Volunteer locations table
 DROP TABLE IF EXISTS virginia_dev_saayam_rdbms.volunteer_locations CASCADE;
@@ -2292,7 +2292,7 @@ FOR EACH ROW
 EXECUTE FUNCTION ireland_dev_saayam_rdbms.fn_locations_insert_as_upsert_volunteer();
 ```
 
-### [req_comments](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_req_comments.sql)
+### 42. [req_comments](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_req_comments.sql)
 ```sql
 CREATE TABLE IF NOT EXISTS virginia_dev_saayam_rdbms.req_comments (
     -- comment_id is the primary key, using a BIGINT and auto-generated identity (like SERIAL)
@@ -2373,7 +2373,7 @@ FOR EACH ROW
 EXECUTE FUNCTION ireland_dev_saayam_rdbms.set_updated_at();
 ```
 
-### [news_snippet](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_news_snippets.sql)
+### 43. [news_snippet](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_news_snippets.sql)
 ```sql
 CREATE TABLE IF NOT EXISTS virginia_dev_saayam_rdbms.news_snippets (
 -- Unique ID for each news entry
@@ -2433,7 +2433,7 @@ FOR EACH ROW
 EXECUTE FUNCTION ireland_dev_saayam_rdbms.set_updated_at();
 ```
 
-### [org_skills](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_org_skills.sql)
+### 44. [org_skills](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_org_skills.sql)
 ```sql
 DROP TABLE IF EXISTS virginia_dev_saayam_rdbms.org_skills CASCADE;
 
@@ -2479,7 +2479,7 @@ FOR EACH ROW
 EXECUTE FUNCTION ireland_dev_saayam_rdbms.set_updated_at();
 ```
 
-### [volunteer_applications](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_volunteer_applications.sql)
+### 45. [volunteer_applications](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_volunteer_applications.sql)
 ```sql
 -- ENUM for application status
 CREATE TYPE virginia_dev_saayam_rdbms.app_status_type AS ENUM ('STARTED', 'IN_REVIEW', 'ACCEPTED', 'REJECTED');
@@ -2593,7 +2593,7 @@ ALTER TABLE virginia_dev_saayam_rdbms.volunteer_applications ENABLE TRIGGER trg_
 **Needed Changes:**
 NO CHANGES
 
-### [meetings]() 
+### 46. [meetings]() 
 ```postgresql
 CREATE TABLE IF NOT EXISTS virginia_dev_saayam_rdbms.meetings
 (
@@ -2647,7 +2647,7 @@ FOR EACH ROW
 EXECUTE FUNCTION ireland_dev_saayam_rdbms.set_updated_at();
 ```
 
-### [meeting_participants]() 
+### 47. [meeting_participants]() 
 ```postgresql
 CREATE TABLE IF NOT EXISTS virginia_dev_saayam_rdbms.meeting_participants
 (
@@ -2706,7 +2706,7 @@ FOR EACH ROW
 EXECUTE FUNCTION ireland_dev_saayam_rdbms.set_updated_at();
 ```
 
-### [user_category_map]() 
+### 48. [user_category_map]() 
 ```sql
 -- DROP TABLE IF EXISTS ireland_dev_saayam_rdbms.user_category_map CASCADE;
 CREATE TABLE IF NOT EXISTS ireland_dev_saayam_rdbms.user_category_map (
