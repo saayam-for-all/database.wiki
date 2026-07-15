@@ -4,7 +4,7 @@
 
 Following the proposal, the schema changes are being implemented in the database:
 
-### 1. [action](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_action.sql)
+### 0. [action](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_action.sql)
 ```sql
 CREATE TABLE IF NOT EXISTS virginia_dev_saayam_rdbms.action (
     action_id SERIAL PRIMARY KEY,
@@ -40,7 +40,7 @@ FOR EACH ROW
 EXECUTE FUNCTION ireland_dev_saayam_rdbms.set_updated_at();
 ```
 
-### 2. [country](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_country.sql)
+### 1. [country](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_country.sql)
 ```sql
 CREATE TABLE IF NOT EXISTS virginia_dev_saayam_rdbms.country (
     country_id SERIAL PRIMARY KEY,
@@ -74,7 +74,7 @@ FOR EACH ROW
 EXECUTE FUNCTION ireland_dev_saayam_rdbms.set_updated_at();
 ```
 
-### 3. [identity_type](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_identity_type.sql)
+### 2. [identity_type](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_identity_type.sql)
 ```sql
 CREATE TABLE IF NOT EXISTS virginia_dev_saayam_rdbms.identity_type (
     identity_type_id SERIAL PRIMARY KEY,
@@ -107,7 +107,7 @@ FOR EACH ROW
 EXECUTE FUNCTION ireland_dev_saayam_rdbms.set_updated_at();
 ```
 
-### 4. [request_priority](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_request_priority.sql)
+### 3. [request_priority](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_request_priority.sql)
 ```sql
 CREATE TABLE IF NOT EXISTS virginia_dev_saayam_rdbms.request_priority (
     req_priority_id SERIAL PRIMARY KEY,
@@ -139,7 +139,7 @@ FOR EACH ROW
 EXECUTE FUNCTION ireland_dev_saayam_rdbms.set_updated_at();
 ```
 
-### 5. [user_status](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_user_status.sql)
+### 4. [user_status](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_user_status.sql)
 ```sql
 CREATE TABLE IF NOT EXISTS virginia_dev_saayam_rdbms.user_status (
     user_status_id SERIAL PRIMARY KEY,
@@ -171,7 +171,7 @@ FOR EACH ROW
 EXECUTE FUNCTION ireland_dev_saayam_rdbms.set_updated_at();
 ```
 
-### 6. [user_category](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_user_category.sql)
+### 5. [user_category](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_user_category.sql)
 ```sql
 CREATE TABLE IF NOT EXISTS virginia_dev_saayam_rdbms.user_category (
 user_category_id SERIAL PRIMARY KEY,
@@ -209,7 +209,7 @@ FOR EACH ROW
 EXECUTE FUNCTION ireland_dev_saayam_rdbms.set_updated_at();
 ```
 
-### 7. [state](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_state.sql)
+### 6. [state](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_state.sql)
 ```sql
 CREATE TABLE IF NOT EXISTS virginia_dev_saayam_rdbms.state (
     state_id VARCHAR(50) PRIMARY KEY,
@@ -243,7 +243,7 @@ FOR EACH ROW
 EXECUTE FUNCTION ireland_dev_saayam_rdbms.set_updated_at();
 ```
 
-### 8. [city](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_city.sql) Keep hold on inserting data in this table
+### 7. [city](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_city.sql) Keep hold on inserting data in this table
 ```sql
 CREATE TABLE IF NOT EXISTS virginia_dev_saayam_rdbms.city (
     city_id SERIAL PRIMARY KEY,
@@ -280,7 +280,7 @@ FOR EACH ROW
 EXECUTE FUNCTION ireland_dev_saayam_rdbms.set_updated_at();
 ```
 
-### 9. [supporting_languages](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_supporting_languages.sql)
+### 8. [supporting_languages](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_supporting_languages.sql)
 ```sql
 CREATE TABLE IF NOT EXISTS virginia_dev_saayam_rdbms.supporting_languages (
     language_id       BIGSERIAL PRIMARY KEY,
@@ -339,7 +339,7 @@ FOR EACH ROW
 EXECUTE FUNCTION ireland_dev_saayam_rdbms.set_updated_at();
 ```
 
-### 10. [users](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_users.sql)
+### 9. [users](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_users.sql)
 ```sql
 -- Table: users (Main table for user details)
 CREATE TABLE IF NOT EXISTS virginia_dev_saayam_rdbms.users (
@@ -612,7 +612,7 @@ FOR EACH ROW
 EXECUTE FUNCTION stockholm_dev_saayam_rdbms.generate_sid();
 ```
 
-### 11. [user_additional_details](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_user_additional_details.sql)
+### 10. [user_additional_details](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_user_additional_details.sql)
 ```sql
 CREATE TABLE IF NOT EXISTS virginia_dev_saayam_rdbms.user_additional_details (
     additional_detail_id SERIAL PRIMARY KEY,
@@ -628,7 +628,7 @@ CREATE TABLE IF NOT EXISTS virginia_dev_saayam_rdbms.user_additional_details (
 **Needed Changes:**
 NO CHANGES NEEDED
 
-### [volunteer_details](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_volunteer_details.sql)
+### 11. [volunteer_details](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_volunteer_details.sql)
 ```sql
 -- DROP TABLE IF EXISTS virginia_dev_saayam_rdbms.volunteer_details CASCADE;
 
