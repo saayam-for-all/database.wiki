@@ -1840,31 +1840,458 @@ FOR EACH ROW
 EXECUTE FUNCTION ireland_dev_saayam_rdbms.generate_org_id();
 ```
 
+### [req_add_info](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_req_add_info.sql)
+```sql
+CREATE TABLE req_add_info (
+    id               SERIAL         PRIMARY KEY,       
+    req_id           VARCHAR(255)   NOT NULL,
+    field_id         VARCHAR(70)    NOT NULL,
+    item_id          VARCHAR(100)   NULL,               -- FK to list_item_metadata (list-type fields)
+    field_value VARCHAR(255)   NULL,               -- for string/int/float type fields
+    UNIQUE (req_id, field_id, item_id),                 -- prevents duplicate answers
+    FOREIGN KEY (req_id)   REFERENCES request(req_id),
+    FOREIGN KEY (field_id) REFERENCES req_add_info_metadata(field_id),
+    FOREIGN KEY (item_id)  REFERENCES list_item_metadata(item_id)  
+);
+```
+
+**Needed Changes:**
+1. add last_updated_at, and its trigger
+
+**Table after changes:**
+```sq
+-- DROP TABLE IF EXISTS ireland_dev_saayam_rdbms.req_add_info CASCADE;
+CREATE TABLE IF NOT EXISTS ireland_dev_saayam_rdbms.req_add_info (
+    info_id               SERIAL         PRIMARY KEY,       
+    req_id           VARCHAR(255)   NOT NULL,
+    field_id         VARCHAR(70)    NOT NULL,
+    item_id          VARCHAR(100)   NULL,               -- FK to list_item_metadata (list-type fields)
+    field_value VARCHAR(255)   NULL,
+	last_updated_at TIMESTAMP WITHOUT TIME ZONE DEFAULT (now() AT TIME ZONE 'UTC'),  -- for string/int/float type fields
+    UNIQUE (req_id, field_id, item_id),                 -- prevents duplicate answers
+    FOREIGN KEY (req_id)   REFERENCES ireland_dev_saayam_rdbms.request(req_id),
+    FOREIGN KEY (field_id) REFERENCES ireland_dev_saayam_rdbms.req_add_info_metadata(field_id),
+    FOREIGN KEY (item_id)  REFERENCES ireland_dev_saayam_rdbms.list_item_metadata(item_id)  
+);
+-- DROP TRIGGER IF EXISTS trg_req_add_info_updated_at ON ireland_dev_saayam_rdbms.req_add_info;
+CREATE TRIGGER trg_req_add_info_updated_at
+BEFORE UPDATE ON ireland_dev_saayam_rdbms.req_add_info
+FOR EACH ROW
+EXECUTE FUNCTION ireland_dev_saayam_rdbms.set_updated_at();
+```
+
+### [req_guest_details](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_request_guest_details.sql) 
+```sql
+-- This table is only populated when req_for is 1/OTHER  in the 'request' table.
+CREATE TABLE IF NOT EXISTS virginia_dev_saayam_rdbms.request_guest_details (
+    -- The primary key is the foreign key to the request table (one-to-one relationship)
+    req_id VARCHAR(255) PRIMARY KEY,
+    req_fname VARCHAR(100) NOT NULL,
+    req_lname VARCHAR(100) NOT NULL,
+    req_email VARCHAR(100),
+    req_phone VARCHAR(20) NOT NULL,
+    req_age INT,
+    req_gender VARCHAR(50),
+    req_pref_lang VARCHAR(50),
+    FOREIGN KEY (req_id) REFERENCES virginia_dev_saayam_rdbms.request (req_id) ON DELETE CASCADE
+);
+```
+
+**Needed Changes:**
+1. Change table name to req_other_details
+2. add last_updated_at, and its trigger
+3. reference to user_id
+
+**Table after changes:**
+```sql
+-- DROP TABLE IF EXISTS ireland_dev_saayam_rdbms.request_other_details CASCADE;
+CREATE TABLE IF NOT EXISTS ireland_dev_saayam_rdbms.request_other_details (
+    -- The primary key is the foreign key to the request table (one-to-one relationship)
+    req_id VARCHAR(255) PRIMARY KEY,
+    req_fname VARCHAR(100),
+    req_lname VARCHAR(100),
+    req_email VARCHAR(100),
+    req_phone VARCHAR(20),
+    req_age INT,
+    req_gender VARCHAR(50),
+    req_pref_lang VARCHAR(50),
+	last_updated_at TIMESTAMP WITHOUT TIME ZONE DEFAULT (now() AT TIME ZONE 'UTC'),
+    user_id VARCHAR(255) PRIMARY KEY,
+    FOREIGN KEY (req_id) REFERENCES ireland_dev_saayam_rdbms.request (req_id) ON DELETE CASCADE,
+FOREIGN KEY (req_id) REFERENCES ireland_dev_saayam_rdbms.request (req_id) ON DELETE CASCADE
+);
+
+-- DROP TRIGGER IF EXISTS trg_request_other_details_updated_at ON ireland_dev_saayam_rdbms.request_other_details;
+CREATE TRIGGER trg_request_other_details_updated_at
+BEFORE UPDATE ON ireland_dev_saayam_rdbms.request_other_details
+FOR EACH ROW
+EXECUTE FUNCTION ireland_dev_saayam_rdbms.set_updated_at();
+```
+NOTE: THINKING ABOUT THE SCHEMA FOR THE OTHER REQUEST, THERE NEEDS TO BE A [CONFIRMATION](https://github.com/saayam-for-all/database/issues/224)IF THE USER CHECK IS DONE AFTER OR DURING THE REQUEST CREATION TIME. IF IT'S DONE AT THE TIME OF REQ CREATION, THE TABLE ISN'T NEEDED, SINCE EVERYTHING WOULD BE COVERED BY THE REQUEST TABLE AND THE DETAILS WOULD BE ADDED AS A NEW USER. IF THAT'S NOT DONE, THEN WE NEED THIS TABLE.
+
+### [user_locations](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_user_locations.sql)
+```sql
+-- User locations table
+DROP TABLE IF EXISTS virginia_dev_saayam_rdbms.user_locations CASCADE;
+CREATE TABLE IF NOT EXISTS virginia_dev_saayam_rdbms.user_locations (
+    user_id VARCHAR(255) NOT NULL PRIMARY KEY,
+    prev_loc geography(Point, 4326),
+    curr_loc geography(Point, 4326),
+    updated_at timestamptz NOT NULL DEFAULT now(),
+    CONSTRAINT user_locations_user_fk
+        FOREIGN KEY (user_id)
+        REFERENCES virginia_dev_saayam_rdbms.users (user_id)
+        ON DELETE CASCADE
+);
+
+CREATE INDEX IF NOT EXISTS idx_user_locations_curr_gist
+    ON virginia_dev_saayam_rdbms.user_locations USING GIST (curr_loc); 
+CREATE INDEX IF NOT EXISTS idx_user_locations_prev_gist
+    ON virginia_dev_saayam_rdbms.user_locations USING GIST (prev_loc);
+
+CREATE OR REPLACE FUNCTION virginia_dev_saayam_rdbms.fn_shift_prev_loc_user() 
+RETURNS trigger
+LANGUAGE plpgsql 
+AS $$
+BEGIN
+    IF TG_OP = 'UPDATE' AND NEW.curr_loc IS DISTINCT FROM OLD.curr_loc THEN
+        NEW.prev_loc := OLD.curr_loc; 
+        NEW.updated_at := now();
+    END IF;
+    RETURN NEW;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS trg_shift_prev_loc_user ON virginia_dev_saayam_rdbms.user_locations; 
+CREATE TRIGGER trg_shift_prev_loc_user
+BEFORE UPDATE ON virginia_dev_saayam_rdbms.user_locations 
+FOR EACH ROW
+EXECUTE FUNCTION virginia_dev_saayam_rdbms.fn_shift_prev_loc_user();
+
+CREATE OR REPLACE FUNCTION virginia_dev_saayam_rdbms.fn_locations_insert_as_upsert_user() 
+RETURNS trigger
+LANGUAGE plpgsql 
+AS $$ 
+DECLARE 
+    k BIGINT;
+BEGIN
+    k := hashtextextended(NEW.user_id, 0);
+    PERFORM pg_advisory_xact_lock(k);
+    
+    UPDATE virginia_dev_saayam_rdbms.user_locations l
+       SET curr_loc = NEW.curr_loc 
+    WHERE l.user_id = NEW.user_id;
+    
+    IF FOUND THEN
+        RETURN NULL;
+    END IF;
+    
+    RETURN NEW;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS trg_locations_insert_as_upsert_user ON virginia_dev_saayam_rdbms.user_locations; 
+CREATE TRIGGER trg_locations_insert_as_upsert_user
+BEFORE INSERT ON virginia_dev_saayam_rdbms.user_locations 
+FOR EACH ROW
+EXECUTE FUNCTION virginia_dev_saayam_rdbms.fn_locations_insert_as_upsert_user(); 
+```
+
+**Needed Changes:**
+1. Change updated_at to last_updated_at, that chnages the triggers too
+
+**Table after changes:**
+```sql
+-- DROP TABLE IF EXISTS ireland_dev_saayam_rdbms.user_locations CASCADE;
+CREATE TABLE IF NOT EXISTS ireland_dev_saayam_rdbms.user_locations (
+    user_id VARCHAR(255) NOT NULL PRIMARY KEY,
+    prev_loc geography(Point, 4326),
+    curr_loc geography(Point, 4326),
+    last_updated_at TIMESTAMP WITHOUT TIME ZONE DEFAULT (now() AT TIME ZONE 'UTC'),
+    CONSTRAINT user_locations_user_fk
+        FOREIGN KEY (user_id)
+        REFERENCES ireland_dev_saayam_rdbms.users (user_id)
+        ON DELETE CASCADE
+);
+
+CREATE INDEX IF NOT EXISTS idx_user_locations_curr_gist
+    ON ireland_dev_saayam_rdbms.user_locations USING GIST (curr_loc); 
+CREATE INDEX IF NOT EXISTS idx_user_locations_prev_gist
+    ON ireland_dev_saayam_rdbms.user_locations USING GIST (prev_loc);
+
+CREATE OR REPLACE FUNCTION ireland_dev_saayam_rdbms.fn_shift_prev_loc_user() 
+RETURNS trigger
+LANGUAGE plpgsql 
+AS $$
+BEGIN
+    IF TG_OP = 'UPDATE' AND NEW.curr_loc IS DISTINCT FROM OLD.curr_loc THEN
+        NEW.prev_loc := OLD.curr_loc; 
+        NEW.last_updated_at := now();
+    END IF;
+    RETURN NEW;
+END;
+$$;
+
+--DROP TRIGGER IF EXISTS trg_shift_prev_loc_user ON ireland_dev_saayam_rdbms.user_locations; 
+CREATE TRIGGER trg_shift_prev_loc_user
+BEFORE UPDATE ON ireland_dev_saayam_rdbms.user_locations 
+FOR EACH ROW
+EXECUTE FUNCTION ireland_dev_saayam_rdbms.fn_shift_prev_loc_user();
+
+CREATE OR REPLACE FUNCTION ireland_dev_saayam_rdbms.fn_locations_insert_as_upsert_user() 
+RETURNS trigger
+LANGUAGE plpgsql 
+AS $$ 
+DECLARE 
+    k BIGINT;
+BEGIN
+    k := hashtextextended(NEW.user_id, 0);
+    PERFORM pg_advisory_xact_lock(k);
+    
+    UPDATE user_locations l
+       SET curr_loc = NEW.curr_loc 
+    WHERE l.user_id = NEW.user_id;
+    
+    IF FOUND THEN
+        RETURN NULL;
+    END IF;
+    
+    RETURN NEW;
+END;
+$$;
+
+-- DROP TRIGGER IF EXISTS trg_locations_insert_as_upsert_user ON user_locations; 
+CREATE TRIGGER trg_locations_insert_as_upsert_user
+BEFORE INSERT ON ireland_dev_saayam_rdbms.user_locations 
+FOR EACH ROW
+EXECUTE FUNCTION ireland_dev_saayam_rdbms.fn_locations_insert_as_upsert_user(); 
+```
+
+### [user_notification_status](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_user_notification_status.sql)
+```sql
+CREATE TABLE virginia_dev_saayam_rdbms.user_notification_status (
+    user_id VARCHAR(255) PRIMARY KEY,
+    last_accessed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES virginia_dev_saayam_rdbms.users(user_id) ON DELETE CASCADE
+);
+```
+**Needed Changes:**
+NO CHANGE
+
+### [user_org_map]
+```sql
+CREATE TABLE virginia_dev_saayam_rdbms.user_org_map (
+    user_id VARCHAR(255) NOT NULL,
+    org_id VARCHAR(255) NOT NULL,
+    user_role VARCHAR(50),        -- e.g. 'ADMIN', 'STAFF', 'VOLUNTEER'
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    last_updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT user_org_map_pk PRIMARY KEY (user_id, org_id),
+    FOREIGN KEY (user_id) REFERENCES virginia_dev_saayam_rdbms.users(user_id) ON DELETE CASCADE,
+    FOREIGN KEY (org_id) REFERENCES virginia_dev_saayam_rdbms.organizations(org_id) ON DELETE CASCADE
+);
+```
+
+**Needed Changes:**
+1. Add the defaults for created_at and last_updated_at
+2. last_updated_at trigger
+
+**Table after changes:**
+```sql
+-- DROP TABLE IF EXISTS ireland_dev_saayam_rdbms.user_org_map CASCADE;
+CREATE TABLE ireland_dev_saayam_rdbms.user_org_map (
+    user_id VARCHAR(255) NOT NULL,
+    org_id VARCHAR(255) NOT NULL,
+    user_role VARCHAR(50),        -- e.g. 'ADMIN', 'STAFF', 'VOLUNTEER'
+    created_at TIMESTAMP WITHOUT TIME ZONE DEFAULT (now() AT TIME ZONE 'UTC'),
+    last_updated_at TIMESTAMP WITHOUT TIME ZONE DEFAULT (now() AT TIME ZONE 'UTC'),
+    CONSTRAINT user_org_map_pk PRIMARY KEY (user_id, org_id),
+    FOREIGN KEY (user_id) REFERENCES ireland_dev_saayam_rdbms.users(user_id) ON DELETE CASCADE,
+    FOREIGN KEY (org_id) REFERENCES ireland_dev_saayam_rdbms.organizations(org_id) ON DELETE CASCADE
+);
+-- DROP TRIGGER IF EXISTS trg_user_org_map_updated_at ON ireland_dev_saayam_rdbms.user_org_map;
+CREATE TRIGGER trg_user_org_map_updated_at
+BEFORE UPDATE ON ireland_dev_saayam_rdbms.user_org_map
+FOR EACH ROW
+EXECUTE FUNCTION ireland_dev_saayam_rdbms.set_updated_at();
+```
+
+### [user_signoff](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_user_signoff.sql)
+```sql
+-- Table: user_signoff
+CREATE TABLE IF NOT EXISTS virginia_dev_saayam_rdbms.user_signoff (
+	signoff_id SERIAL PRIMARY KEY,
+    reason VARCHAR(250)
+);
+```
+**Needed Changes:**
+1. add last_updated_at and its trigger
+
+**Table after changes:**
+```sql
+-- DROP TABLE IF EXISTS ireland_dev_saayam_rdbms.user_signoff CASCADE;
+CREATE TABLE IF NOT EXISTS ireland_dev_saayam_rdbms.user_signoff (
+	signoff_id SERIAL PRIMARY KEY,
+    reason VARCHAR(250),
+	is_external_auth BOOLEAN,
+	last_updated_at TIMESTAMP WITHOUT TIME ZONE DEFAULT (now() AT TIME ZONE 'UTC')
+);
+-- DROP TRIGGER IF EXISTS trg_user_signoff_updated_at ON ireland_dev_saayam_rdbms.user_signoff;
+CREATE TRIGGER trg_user_signoff_updated_at
+BEFORE UPDATE ON ireland_dev_saayam_rdbms.user_signoff
+FOR EACH ROW
+EXECUTE FUNCTION ireland_dev_saayam_rdbms.set_updated_at();
+```
+
+### [volunteer_locations](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_volunteer_locations.sql)
+```sql
+-- Volunteer locations table
+DROP TABLE IF EXISTS virginia_dev_saayam_rdbms.volunteer_locations CASCADE;
+CREATE TABLE IF NOT EXISTS virginia_dev_saayam_rdbms.volunteer_locations (
+    user_id VARCHAR(255) NOT NULL PRIMARY KEY, 
+    prev_loc geography(Point, 4326),
+    curr_loc geography(Point, 4326),
+    updated_at timestamptz NOT NULL DEFAULT now(),
+    CONSTRAINT volunteer_locations_user_fk
+        FOREIGN KEY (user_id)
+        REFERENCES virginia_dev_saayam_rdbms.volunteer_details (user_id)
+        ON DELETE CASCADE
+);
+
+CREATE INDEX IF NOT EXISTS idx_volunteer_locations_curr_gist
+    ON virginia_dev_saayam_rdbms.volunteer_locations USING GIST (curr_loc); 
+CREATE INDEX IF NOT EXISTS idx_volunteer_locations_prev_gist
+    ON virginia_dev_saayam_rdbms.volunteer_locations USING GIST (prev_loc);
+
+-- Trigger function to shift old curr_loc -> prev_loc on update
+CREATE OR REPLACE FUNCTION virginia_dev_saayam_rdbms.fn_shift_prev_loc_volunteer() 
+RETURNS trigger
+LANGUAGE plpgsql 
+AS $$
+BEGIN
+    IF TG_OP = 'UPDATE' AND NEW.curr_loc IS DISTINCT FROM OLD.curr_loc THEN
+        NEW.prev_loc := OLD.curr_loc; 
+        NEW.updated_at := now();
+    END IF;
+    RETURN NEW;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS trg_shift_prev_loc_volunteer ON virginia_dev_saayam_rdbms.volunteer_locations; 
+CREATE TRIGGER trg_shift_prev_loc_volunteer
+BEFORE UPDATE ON virginia_dev_saayam_rdbms.volunteer_locations 
+FOR EACH ROW
+EXECUTE FUNCTION virginia_dev_saayam_rdbms.fn_shift_prev_loc_volunteer();
+
+-- Trigger function for INSERT upsert behavior
+CREATE OR REPLACE FUNCTION virginia_dev_saayam_rdbms.fn_locations_insert_as_upsert_volunteer() 
+RETURNS trigger
+LANGUAGE plpgsql 
+AS $$ 
+DECLARE 
+    k BIGINT;
+BEGIN
+    -- Serialize concurrent inserts for the same user
+    k := hashtextextended(NEW.user_id, 0);
+    PERFORM pg_advisory_xact_lock(k);
+    
+    -- If row exists, UPDATE only curr_loc (shift handled by BEFORE UPDATE trigger)
+    UPDATE virginia_dev_saayam_rdbms.volunteer_locations l
+       SET curr_loc = NEW.curr_loc 
+    WHERE l.user_id = NEW.user_id;
+    
+    IF FOUND THEN
+        RETURN NULL;  -- suppress the original INSERT
+    END IF;
+    
+    -- No row yet → proceed with INSERT
+    RETURN NEW;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS trg_locations_insert_as_upsert_volunteer ON virginia_dev_saayam_rdbms.volunteer_locations; 
+CREATE TRIGGER trg_locations_insert_as_upsert_volunteer
+BEFORE INSERT ON virginia_dev_saayam_rdbms.volunteer_locations 
+FOR EACH ROW
+EXECUTE FUNCTION virginia_dev_saayam_rdbms.fn_locations_insert_as_upsert_volunteer();
+```
+
+**Needed Changes:**
+1. change updated_at to last_updated_at and change in triggers too
+
+**Table after changes:**
+```sql
+-- DROP TABLE IF EXISTS ireland_dev_saayam_rdbms.volunteer_locations CASCADE;
+CREATE TABLE IF NOT EXISTS ireland_dev_saayam_rdbms.volunteer_locations (
+    user_id VARCHAR(255) NOT NULL PRIMARY KEY, 
+    prev_loc geography(Point, 4326),
+    curr_loc geography(Point, 4326),
+    last_updated_at TIMESTAMP WITHOUT TIME ZONE DEFAULT (now() AT TIME ZONE 'UTC'),
+    CONSTRAINT volunteer_locations_user_fk
+        FOREIGN KEY (user_id)
+        REFERENCES ireland_dev_saayam_rdbms.volunteer_details (user_id)
+        ON DELETE CASCADE
+);
+
+CREATE INDEX IF NOT EXISTS idx_volunteer_locations_curr_gist
+    ON ireland_dev_saayam_rdbms.volunteer_locations USING GIST (curr_loc); 
+CREATE INDEX IF NOT EXISTS idx_volunteer_locations_prev_gist
+    ON ireland_dev_saayam_rdbms.volunteer_locations USING GIST (prev_loc);
+
+-- Trigger function to shift old curr_loc -> prev_loc on update
+CREATE OR REPLACE FUNCTION ireland_dev_saayam_rdbms.fn_shift_prev_loc_volunteer() 
+RETURNS trigger
+LANGUAGE plpgsql 
+AS $$
+BEGIN
+    IF TG_OP = 'UPDATE' AND NEW.curr_loc IS DISTINCT FROM OLD.curr_loc THEN
+        NEW.prev_loc := OLD.curr_loc; 
+        NEW.last_updated_at := now();
+    END IF;
+    RETURN NEW;
+END;
+$$;
+
+-- DROP TRIGGER IF EXISTS trg_shift_prev_loc_volunteer ON ireland_dev_saayam_rdbms.volunteer_locations; 
+CREATE TRIGGER trg_shift_prev_loc_volunteer
+BEFORE UPDATE ON ireland_dev_saayam_rdbms.volunteer_locations 
+FOR EACH ROW
+EXECUTE FUNCTION ireland_dev_saayam_rdbms.fn_shift_prev_loc_volunteer();
+
+-- Trigger function for INSERT upsert behavior
+
+CREATE OR REPLACE FUNCTION ireland_dev_saayam_rdbms.fn_locations_insert_as_upsert_volunteer() 
+RETURNS trigger
+LANGUAGE plpgsql 
+AS $$ 
+DECLARE 
+    k BIGINT;
+BEGIN
+    -- Serialize concurrent inserts for the same user
+    k := hashtextextended(NEW.user_id, 0);
+    PERFORM pg_advisory_xact_lock(k);
+    
+    -- If row exists, UPDATE only curr_loc (shift handled by BEFORE UPDATE trigger)
+    UPDATE volunteer_locations l
+       SET curr_loc = NEW.curr_loc 
+    WHERE l.user_id = NEW.user_id;
+    
+    IF FOUND THEN
+        RETURN NULL;  -- suppress the original INSERT
+    END IF;
+    
+    -- No row yet → proceed with INSERT
+    RETURN NEW;
+END;
+$$;
+
+-- DROP TRIGGER IF EXISTS trg_locations_insert_as_upsert_volunteer ON volunteer_locations; 
+CREATE TRIGGER trg_locations_insert_as_upsert_volunteer
+BEFORE INSERT ON ireland_dev_saayam_rdbms.volunteer_locations 
+FOR EACH ROW
+EXECUTE FUNCTION ireland_dev_saayam_rdbms.fn_locations_insert_as_upsert_volunteer();
+```
 ### 
-**Needed Changes:**
-**Table after changes:**
-###
-**Needed Changes:**
-**Table after changes:**
-###
-**Needed Changes:**
-**Table after changes:**
-###
-**Needed Changes:**
-**Table after changes:**
-###
-**Needed Changes:**
-**Table after changes:**
-###
-**Needed Changes:**
-**Table after changes:**
-###
-**Needed Changes:**
-**Table after changes:**
-###
-**Needed Changes:**
-**Table after changes:**
-###
 **Needed Changes:**
 **Table after changes:**
 ###
