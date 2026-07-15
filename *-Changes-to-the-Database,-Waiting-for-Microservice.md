@@ -2611,8 +2611,117 @@ CREATE TABLE IF NOT EXISTS virginia_dev_saayam_rdbms.meetings
 )
 ```
 **Needed Changes:**
+1. Add last_updated_at and its trigger
+2. A couple of indexes do well
+
 **Table after changes:**
-### [meeting_participants]() NEW
+```sql
+CREATE TABLE IF NOT EXISTS ireland_dev_saayam_rdbms.meetings (
+meeting_id VARCHAR(255) NOT NULL,
+meeting_date DATE NOT NULL, 
+start_time TIME WITHOUT TIME ZONE NOT NULL,
+end_time TIME WITHOUT TIME ZONE NOT NULL,
+cohost_id VARCHAR(255) NOT NULL,
+last_updated_at TIMESTAMP WITHOUT TIME ZONE DEFAULT (now() AT TIME ZONE 'UTC'),
+-- Primary key constraint 
+CONSTRAINT meetings_pk 
+PRIMARY KEY(meeting_id, cohost_id),
 
-### [user_category_map]() NEW
+--Unique idenitifer for table 
+CONSTRAINT meetings_meeting_id_unique
+UNIQUE(meeting_id), 
 
+-- Foreign key constraint
+CONSTRAINT meetings_fk
+FOREIGN KEY (cohost_id)
+REFERENCES ireland_dev_saayam_rdbms.users(user_id),
+
+-- Time check constraint
+CONSTRAINT meetings_time_chk 
+CHECK (end_time>start_time)
+ );
+
+CREATE TRIGGER trg_meetings_updated_at
+BEFORE UPDATE ON ireland_dev_saayam_rdbms.meetings
+FOR EACH ROW
+EXECUTE FUNCTION ireland_dev_saayam_rdbms.set_updated_at();
+```
+
+### [meeting_participants]() 
+```postgresql
+CREATE TABLE IF NOT EXISTS virginia_dev_saayam_rdbms.meeting_participants
+(
+    meeting_id integer NOT NULL DEFAULT nextval('virginia_dev_saayam_rdbms.meeting_participants_meeting_id_seq'::regclass),
+    participant_id character varying(255) COLLATE pg_catalog."default" NOT NULL,
+    CONSTRAINT meeting_participants_pkey PRIMARY KEY (meeting_id, participant_id),
+    CONSTRAINT meeting_participants_meeting_id_fkey FOREIGN KEY (meeting_id)
+        REFERENCES virginia_dev_saayam_rdbms.meetings (meeting_id) MATCH SIMPLE
+        ON UPDATE NO ACTION
+        ON DELETE NO ACTION,
+    CONSTRAINT meeting_participants_participant_id_fkey FOREIGN KEY (participant_id)
+        REFERENCES virginia_dev_saayam_rdbms.users (user_id) MATCH SIMPLE
+        ON UPDATE NO ACTION
+        ON DELETE NO ACTION
+)
+CREATE INDEX IF NOT EXISTS mp_meeting_id_idx
+    ON virginia_dev_saayam_rdbms.meeting_participants USING btree
+    (meeting_id ASC NULLS LAST)
+    TABLESPACE pg_default;
+```
+
+**Needed Changes:**
+1. Add last_updated_at and its trigger
+2. A couple of indexes do well
+
+**Table after changes:**
+```sql
+-- DROP TABLE IF EXISTS ireland_dev_saayam_rdbms.meeting_participants CASCADE;
+CREATE TABLE IF NOT EXISTS ireland_dev_saayam_rdbms.meeting_participants(
+    meeting_id VARCHAR(255) NOT NULL,
+    participant_id VARCHAR(255) NOT NULL, 
+    last_updated_at TIMESTAMP WITHOUT TIME ZONE DEFAULT (now() AT TIME ZONE 'UTC'),
+
+    --Unique identifer for table 
+    CONSTRAINT meeting_participant_pk 
+    PRIMARY KEY (meeting_id, participant_id),
+
+    -- Foreign key constraint for meeting_id
+    CONSTRAINT meeting_participant_meetingid_fk
+    FOREIGN KEY (meeting_id) 
+    REFERENCES ireland_dev_saayam_rdbms.meetings(meeting_id),
+
+    -- Foreign key constraint for participant_id
+    CONSTRAINT meeting_participant_participant_fk
+    FOREIGN KEY (participant_id)
+    REFERENCES ireland_dev_saayam_rdbms.users(user_id)
+
+);
+-- Index to pull participants for a particular meeting
+CREATE INDEX IF NOT EXISTS mp_meeting_id_idx
+ON ireland_dev_saayam_rdbms.meeting_participants(meeting_id); 
+
+CREATE TRIGGER trg_meeting_participants_updated_at
+BEFORE UPDATE ON ireland_dev_saayam_rdbms.meeting_participants
+FOR EACH ROW
+EXECUTE FUNCTION ireland_dev_saayam_rdbms.set_updated_at();
+```
+
+### [user_category_map]() 
+```sql
+-- DROP TABLE IF EXISTS ireland_dev_saayam_rdbms.user_category_map CASCADE;
+CREATE TABLE IF NOT EXISTS ireland_dev_saayam_rdbms.user_category_map (
+user_id VARCHAR(255) NOT NULL, 
+user_category_id INT NOT NULL, 
+last_updated_at TIMESTAMP WITHOUT TIME ZONE DEFAULT (now() AT TIME ZONE 'UTC'),
+PRIMARY KEY (user_id, user_category_id), 
+FOREIGN KEY (user_id) REFERENCES ireland_dev_saayam_rdbms.users (user_id) ON DELETE CASCADE, 
+FOREIGN KEY (user_category_id) REFERENCES ireland_dev_saayam_rdbms.user_category (user_category_id) ON DELETE CASCADE ); 
+
+CREATE TRIGGER trg_user_category_map_updated_at
+BEFORE UPDATE ON ireland_dev_saayam_rdbms.user_category_map
+FOR EACH ROW
+EXECUTE FUNCTION ireland_dev_saayam_rdbms.set_updated_at();
+```
+
+**Needed Changes:**
+NO CHANGES
