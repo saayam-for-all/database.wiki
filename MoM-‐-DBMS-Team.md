@@ -13,6 +13,108 @@ The minutes of each meeting will be documented and uploaded to the respective re
 Date & Time: Wednesday (Weekly) - 09:00 AM PST - Pacific Time (USA)
 <details>
 
+Minutes of Meeting
+Saayam for All - Database Team
+
+Date: 07/15/2026
+Attendees: Pallavi (Lead), Srishti (PM), Mohith, Uday, Suhas, Vanshika, Pavan
+
+1. Mohith
+•	PR #243 updated with requested changes and test cases. 
+•	Assigned Tables 31–40(volunteer rating to user signoff). 
+•	To prepare SQL scripts and test cases based on Wiki schema changes. 
+•	ETA: This weekend. 
+2. Uday
+•	PR #244 submitted with test cases. 
+•	Assigned Tables 11–20(volunteer details to request table).
+•	To prepare SQL scripts and test cases. 
+•	ETA: This weekend. 
+3. Vanshika
+•	Assigned Tables 21–30. 
+•	To prepare SQL scripts and test cases from proposed schema changes. 
+•	ETA: This weekend. 
+4. Pavan
+•	Assigned Tables 41–48. 
+•	GitHub access/issue assignment pending from Pallavi. 
+•	To prepare SQL scripts and test cases. 
+•	ETA: This weekend. 
+5. Suhas
+•	Updated User Table based on review comments. 
+•	Added test cases and raised the corresponding PR 241, review pending from pallavi
+•	Assigned Tables 0–10 (action to user details). 
+•	ETA: Complete remaining SQL scripts and test cases by this weekend. 
+6. Pallavi
+•	Reviewed PRs and assigned remaining database migration tasks. 
+•	Instructed members to prepare SQL scripts and test cases based on the Wiki schema changes. 
+•	Requested deliverables as separate files attached to PR comments. 
+•	Confirmed all assigned work must be completed by this weekend for the microservices implementation. 
+7. Srishti (PM)
+•	Clarified the status of ~39 open GitHub issues for ScrumBan/MVP tracking. 
+•	Reminded members to update GitHub issues and mention correct issue numbers in weekly timesheets. 
+•	Scheduled a follow-up review meeting for Sunday, 9:00 AM PST.
+
+---------------------------------------------------------------------------
+Project Meeting Notes
+Project: Sequence Generator
+Date: July 1 2026
+Attendees:
+•	Mohith
+•	Pallavi
+•	Uday
+•	Vanshika
+•	Vikashini
+•	Suhas
+•	Priya Shah
+Discussion Summary
+Sequence Generator
+The team discussed the overall approach for the Sequence Generator, with a focus on simplifying the migration process and standardizing implementation across regions.
+Suhas
+•	Revised the implementation approach.
+•	Removed the descending approach and half-point logic.
+•	Confirmed the Virginia region implementation does not require a prefix.
+•	No migration scripts are required for existing users.
+Uday
+•	Do not implement prefixes.
+•	Use one common solution across all regions.
+•	Use sequence numbers with 12 leading zeros.
+•	Six files require updates.
+•	A cleanup script will be needed.
+•	Pallavi will provide the required dynamic tables.
+Mohith
+•	Working on the Organization and HR tables.
+•	Pallavi needs the Organization table by 07/02/2026.
+•	Pallavi will review the HR tables.
+Vanshika
+•	Working on the Stockholm region application.
+•	Progress is positive.
+•	Pallavi has updated the issue.
+•	Continuing work related to DOB.
+Vikashini
+•	Working on database cleanup.
+Vishaka
+•	Will provide deliverables to Pallavi by Saturday.
+Open Items
+No communication with Gauthami for approximately one month. Follow-up may be required.
+Action Items
+Owner	Action	Due Date	Status
+Mohith	Complete Organization table	07/02/2026	In Progress
+Pallavi	Review HR tables	07/02/2026	Pending
+Pallavi	Provide dynamic tables	TBD	Pending
+Team	Update 6 files	TBD	Pending
+Team	Execute cleanup script	After dynamic tables	Pending
+Vanshika	Continue Stockholm region work	Ongoing	In Progress
+Vikashini	Complete database cleanup	Ongoing	In Progress
+Vishaka	Submit deliverables to Pallavi	Saturday	Pending
+Team	Follow up with Gauthami	TBD	Open
+Key Decisions
+•	No prefixes will be used.
+•	No migration scripts are required for existing users.
+•	One common implementation will be used across all regions.
+•	Sequence numbers will use 12 leading zeros.
+•	Six files require updates before implementation.
+
+---------------------------------------------------------------------------
+
 Date: 06/24/2026
 Attendees: Pallavi (Lead), Srishti (PM), Mohith, Pavan, Uday, Dhanush, Suhas, Tanvi 
 
