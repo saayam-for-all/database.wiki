@@ -15,6 +15,25 @@ Date & Time: Wednesday (Weekly) - 09:00 AM PST - Pacific Time (USA)
 
 Minutes of Meeting
 Saayam for All - Database Team
+Date: 08/08/2026
+Attendees: Pallavi (Lead), Srishti (PM), Mohith, Uday
+Discussion
+•	The primary focus of the meeting was the ongoing database architectural changes, sequence generators, and database script updates required for the MVP.
+•	Pallavi discussed the need to ensure that the CREATE and ALTER scripts are consistent and that any changes made to the database are accurately reflected in the corresponding scripts, repository, and documentation.
+•	The sequence generators were reviewed and confirmed to be functioning. The team was asked to validate the generators against the updated schema changes before the changes are finalized.
+•	Pallavi planned to work on the required database alterations over the weekend, with the expectation of completing the database changes by Sunday/Monday morning and updating the main branch accordingly. The team would then proceed with validation and related follow-up work.
+•	The team discussed performing the required testing locally first and ensuring the database scripts are reviewed and aligned with the latest documentation before applying changes to the server database.
+•	The team also discussed the additional-field schema changes, including defaultValue and isRequired, and the related database updates required for the MVP.
+•	The search functionality was discussed but remains on hold, as the required database-side setup still needs to be completed. Given the current limited team capacity and availability of team members, priority will remain on the database architectural changes and sequence generators.
+•	Pallavi also highlighted the need for available/new members to complete onboarding and coordinate with her before taking up pending database tasks.
+•	Post-meeting update: Pallavi subsequently completed the planned Virginia database alterations with the new sequence generators and shared the updated scripts. The remaining follow-up includes the Ireland and Stockholm scripts, PRs, and FK rechecks.
+
+
+
+
+---------------------------------------------------------------------------------------------------------------------------------------------
+Minutes of Meeting
+Saayam for All - Database Team
 
 Date: 07/15/2026
 Attendees: Pallavi (Lead), Srishti (PM), Mohith, Uday, Suhas, Vanshika, Pavan
