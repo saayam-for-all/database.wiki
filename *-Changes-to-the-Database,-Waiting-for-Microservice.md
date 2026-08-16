@@ -4,6 +4,21 @@
 
 Following the proposal, the schema changes are being implemented in the database:
 
+### Pluralization
+`ALTER TABLE virginia_dev_saayam_rdbms.action RENAME TO actions;`
+`ALTER TABLE virginia_dev_saayam_rdbms.city RENAME TO cities;`
+`ALTER TABLE virginia_dev_saayam_rdbms.country RENAME TO countries;`
+`ALTER TABLE virginia_dev_saayam_rdbms.identity_type RENAME TO identity_types;`
+`ALTER TABLE virginia_dev_saayam_rdbms.request RENAME TO requests;`
+`ALTER TABLE virginia_dev_saayam_rdbms.request_priority RENAME TO request_priorities;`
+`ALTER TABLE virginia_dev_saayam_rdbms.request_status RENAME TO request_statuses;`
+`ALTER TABLE virginia_dev_saayam_rdbms.request_type RENAME TO request_types;`
+`ALTER TABLE virginia_dev_saayam_rdbms.state RENAME TO states;`
+`ALTER TABLE virginia_dev_saayam_rdbms.user_category RENAME TO user_categories;`
+`ALTER TABLE virginia_dev_saayam_rdbms.user_notification_prefer RENAME TO user_notification_preferences;`
+`ALTER TABLE virginia_dev_saayam_rdbms.user_notification_status RENAME TO user_notification_statuses;`
+`ALTER TABLE virginia_dev_saayam_rdbms.volunteer_rating RENAME TO volunteer_ratings;`
+
 ### 0. [action](https://github.com/saayam-for-all/database/blob/main/ddl/Tables/ddl_action.sql)
 ```sql
 CREATE TABLE IF NOT EXISTS virginia_dev_saayam_rdbms.action (
