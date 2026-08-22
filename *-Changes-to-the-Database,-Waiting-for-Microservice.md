@@ -2638,6 +2638,7 @@ CREATE TABLE IF NOT EXISTS virginia_dev_saayam_rdbms.meetings
 **Needed Changes:**
 1. Add last_updated_at and its trigger
 2. A couple of indexes do well
+3. Add join_url, start_url in text datatype (8/22/2026)
 
 **Table after changes:**
 ```sql
@@ -2648,6 +2649,8 @@ start_time TIME WITHOUT TIME ZONE NOT NULL,
 end_time TIME WITHOUT TIME ZONE NOT NULL,
 cohost_id VARCHAR(255) NOT NULL,
 last_updated_at TIMESTAMP WITHOUT TIME ZONE DEFAULT (now() AT TIME ZONE 'UTC'),
+join_url TEXT,
+start_url TEXT,
 -- Primary key constraint 
 CONSTRAINT meetings_pk 
 PRIMARY KEY(meeting_id, cohost_id),
