@@ -4,7 +4,7 @@
 
 Following the proposal, the schema changes are being implemented in the database:
 
-### Pluralization
+### Pluralization (done on 8/9/2026)
 ```sql
 ALTER TABLE virginia_dev_saayam_rdbms.action RENAME TO actions;
 ALTER TABLE virginia_dev_saayam_rdbms.city RENAME TO cities;
