@@ -3,8 +3,10 @@
 ## [Architectural Decision Record: User Identity & Multi‐Region Data Residency](https://github.com/saayam-for-all/database/wiki/**-Architectural-Decision-Record:-User-Identity-&-Multi%E2%80%90Region-Data-Residency)
 
 Following the proposal, the schema changes are being implemented in the database:
+Phase 1 - Architecture & MVP-Level DB Upgrades (Sequence Generators & Naming Conventions) - 2026-08-09 20:38 IST
+Phase 2: Microservices Functionality & Pluralization - 2026-08-17 00:13 IST
 
-### Pluralization (done on 8/9/2026)
+### Pluralization (done on 8/17/2026)
 ```sql
 ALTER TABLE virginia_dev_saayam_rdbms.action RENAME TO actions;
 ALTER TABLE virginia_dev_saayam_rdbms.city RENAME TO cities;
