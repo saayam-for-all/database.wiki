@@ -13,6 +13,27 @@ The minutes of each meeting will be documented and uploaded to the respective re
 Date & Time: Wednesday (Weekly) - 09:00 AM PST - Pacific Time (USA)
 <details>
 
+Date: August 29, 2026
+Members Attended: Pallavi, Srishti, Mohith, Hitesh, Suhas, Pooja
+
+The Database Team is working across 4 phases. Phase 1 (Sequence Generators & Database Changes) and Phase 2 (Microservices Functionality & Normalization) have been completed, and the team is now proceeding with Phase 3 - Ireland and Stockholm regional database updates. Phase 4 will focus on CI/CD pipelines and search functionality.
+
+•	Phase 3: The team will update the Ireland and Stockholm regions to align with the existing Virginia-region database structure, including tables, naming conventions, sequence generators, attributes, and data types.
+•	Task assignments:
+o	#255 – Ireland Tables 0–17: Suhas
+o	#256 – Ireland Tables 18–35: Mohith
+o	#257 – Ireland Tables 36–48: Hitesh
+•	Suhas, Mohith, and Hitesh will work on the assigned table scripts, with other members supporting them as needed. Changes should be developed and tested locally before raising PRs.
+•	By Sunday morning EST(Aug 30): Pallavi will provide the Ireland-region create scripts/credentials so the team can use them as a reference and compare their scripts against the existing setup.
+•	By Friday morning EST (Sep 4): Suhas, Mohith, and Hitesh are expected to complete the scripting work and raise the required PRs for review. Try by Thursday EOD
+•	Monday/Tuesday (Aug 31–Sep 1): Pallavi will coordinate with the Microservices Team regarding the Ireland/Stockholm updates. Since the Microservices Team is expected to need approximately 5 days to complete their current fixes/recovery work, the discussion will be initiated in advance so both teams can coordinate the next steps.
+•	Pallavi will review the Phase 3 PRs and coordinate the deployment after approval, with the goal of completing the Phase 3 work within the current month to avoid impacting the MVP timeline.
+•	Phase 4: Pooja (DevSecOps) will continue working with the team on CI/CD-related work. The initial database CI/CD pipeline was started through PR #254 with Ashirwad.
+•	Srishti will coordinate with Nujita, Vipsa, and Karthik regarding their task assignments and collaboration with the assigned Phase 3 members.
+•	All members should update their weekly work reports with completed and assigned tasks by EOD tomorrow (Aug 30th). 
+
+-----------------------------------------------------------------------------------------------------------------------------------
+
 Minutes of Meeting
 Saayam for All - Database Team
 Date: 08/08/2026
