@@ -182,4 +182,17 @@ _First Call: 9/6/2026 - 10:19 PM_ Exec, Leads, Microservices
 
 _Second Call with poll to microservices - 9/7/2026 - 4:14 AM_ Exec, Leads
 
+### Modifications
+_Section 1: RENAME TABLES_ - 10:51 PM IST
+_Section 2: ADD MISSING COLUMNS_ - 11:07 PM IST
+_Section 3: RENAME / RELABEL COLUMNS_ - 11:09 PM IST
+_Section 4: COLUMN TYPE / LENGTH FIXES_ - 11:11 PM IST
+_Section 5: last_updated_at PRECISION FIX  (timestamp -> timestamp(6))_ - 11:13 PM IST
+_Section 6: NOT NULL / DEFAULT FIXES_ - 11:15 PM IST
+_Section 7: ADD MISSING CONSTRAINTS (PK / UNIQUE / FK)_ - 11:16 PM IST
+_Section 8: ADD MISSING INDEXES_ - 11:16 PM IST
+_Section 9: SEQUENCES_ - 11:24 PM IST
+_Section 10: FUNCTION_  -  generate_fraud_req_id() - 11:24 PM IST
+_Section 11: TRIGGERS_ - 11:24 PM IST
+_Section 12: NEW TABLE  -  donors - 11:26 PM IST
 
