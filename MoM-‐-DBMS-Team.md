@@ -13,6 +13,48 @@ The minutes of each meeting will be documented and uploaded to the respective re
 Date & Time: Wednesday (Weekly) - 09:00 AM PST - Pacific Time (USA)
 <details>
 
+-----------------------------------------------------------------------------------------------------------------------------------------
+Date: September 20, 2026
+Members Attended: Pallavi, Srishti, Rahul, Suhas, Karthik
+
+•	Rahul & Suhas – Search Functionality
+o	Continue work on the search functionality previously handled by Arup, GenAi issue(MVP P1) #190
+o	Review the existing database against the current PR/search implementation, considering recent changes to table names, attributes, pluralization, and other schema updates.
+o	Validate compatibility and run required testing on the database.
+o	Prepare a brief report documenting any differences/issues between the current DB and the PR.
+o	Update the related GenAI P1/MVP issue with the progress/status.
+o	Deadline by Wednesday EOD.
+
+•	Hitesh & Karthik – Ireland, Virginia & Stockholm DB Validation
+o	Recheck the database scripts/table structures across Ireland, Virginia, and Stockholm.
+o	Validate table names, attribute names, data types, lengths, defaults, triggers, and sequences.
+o	The expected differences should primarily be the sequence generator start/end values; Ireland also has the relevant DR/main-node sequence setup.
+o	Divide the tables between Hitesh and Karthik and complete the review.
+o	Deadline by Tuesday morning.
+o	Karthik to support the review as needed, particularly if Mohit is unavailable.
+
+•	Mohit – CI/CD Phase 4
+o	Review the CI/CD Phase 4/pipeline proposal of Ashirwad and provide sign-off.
+o	Priority is to complete the review within the current week; latest communication requests Thursday EOD for sign-off.
+
+•	Nujitha – Pulumi
+o	Review the updated Pulumi scripts and validate the changes.
+o	Nujitha to begin the Pulumi review and provide sign-off by Wednesday.
+o	Pulumi work can remain secondary to the urgent Ireland/Virginia/Stockholm validation.
+
+•	Srishti – Coordinate 
+o	Srishti will coordinate with the DevOps PM to identify the appropriate owner for AWS Services and clarify the process for the required service setup.
+o	Database credentials will be shared with active Database team members only when required.
+o	Srishti need to maintain a list of members who have been provided credentials & take confirmation from Pallavi before providing the credentials for safety.
+
+Priorities
+1.	Ireland, Virginia & Stockholm recheck – Tuesday morning
+2.	Search functionality review/sign-off – Wednesday EOD
+3.	Pulumi review/sign-off – Wednesday
+4.	CI/CD proposal review/sign-off – Thursday EOD
+5.	AWS Services coordination
+
+-----------------------------------------------------------------------------------------------------------------------------------------
 Date: August 29, 2026
 Members Attended: Pallavi, Srishti, Mohith, Hitesh, Suhas, Pooja
 
