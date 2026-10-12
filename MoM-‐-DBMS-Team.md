@@ -10,10 +10,42 @@ The minutes of each meeting will be documented and uploaded to the respective re
 
 **Guidelines for Documentation:**
 
-Date & Time: Wednesday (Weekly) - 09:00 AM PST - Pacific Time (USA)
+Date & Time: Saturday (Weekly) - 10:00 AM PST - Pacific Time (USA)
 <details>
 
 -----------------------------------------------------------------------------------------------------------------------------------------
+
+Date: October 10, 2026
+Team: Database
+Members Attended: Srishti, Mohit, Suhas, Nujitha
+
+Mohit 
+•	Last week: Completed and shared the CI/CD PoC documentation with Ashirwad; sign-off for Phase 1 is complete
+•	Coming week: Follow up with Pallavi on Phase 1 next steps and continue cost & risk analysis for CI/CD
+
+Suhas 
+•	Last week: Continued search implementation using the existing DDL, as no DDL update was available
+•	Coming week: Raise the PR and update Pallavi, the GitHub issue, and the weekly task tracker
+
+Nujitha 
+•	Coming week: Support Karthik with the folder-structure task if required and update the weekly tracker
+
+
+Text Update -
+Hitesh 
+•	Last week: Progress update was not provided during the meeting.
+•	Coming week: Work on DMS setup for all three regions and identify required code modifications.
+
+Karthik 
+•	Last week: Regional GitHub folder structure is still pending; only Virginia DDL/DML scripts are currently in Git
+•	Coming week: Complete the folder structure and add DDL/DML scripts for all 3 regions. Nujitha to support Karthik if needed. Deadline: EOD today
+
+
+
+
+
+
+----------------------------------------------------------------------------------------------------------------
 Date: September 20, 2026
 Members Attended: Pallavi, Srishti, Rahul, Suhas, Karthik
 
