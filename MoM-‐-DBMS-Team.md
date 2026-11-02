@@ -15,6 +15,53 @@ Date & Time: Saturday (Weekly) - 10:00 AM PST - Pacific Time (USA)
 
 -----------------------------------------------------------------------------------------------------------------------------------------
 
+Date: October 31, 2026
+Attendees: Mohit, Suhas, Priya, Srishti, Pallavi
+
+Current Team Updates & Assignments
+ * Mohith (Task #260 - CI/CD)
+   * Working with the ashirwad-suggestion document.
+   * @Ashirwad Srivastava Saayam Rdbms - Once the folder structure is merged by karthik by monday, this can be to proceed with the folder-structured CI/CD approach (where the main branch merges into respective instances).
+   * Continuing work on automated scripts for the CI/CD pipeline.
+ * Pulimi Hitesh (Task #261)
+   * Current status: Pending review by the lead.
+ * Karthik (Task #261 - GitHub Folder Structure)
+   * Deadline: This Monday (raise the PR to dev)
+ * Suhas (Search Implementation)
+   * Action item: Document and outline the key differences across the various instances.
+
+Upcoming Tasks (Next Weekend)
+ * Task: Create a script for each instance by executing sequence sort (seq sort).
+ * Task (Assigned to @Nujitha Madala Saayam Database Team): Create an insert script for all static tables by executing sequence sort (seq sort).
+
+-----------------------------------------------------------------------------------------------------------------------------------------
+
+Date: October 24, 2026
+Attendees: Mohit, Suhas, Rahul, Srishti
+
+1. Mohit
+•	Issue #260 – CI/CD Cost and Risk Analysis: Documentation completed and shared with Ashirwad.
+•	Awaiting Pallavi’s review and sign-off; Ashirwad’s queries need clarification.
+•	ETA: Within 2 days, subject to review and any required changes.
+2. Suhas & Rahul
+•	Issue #220 – Global Search: PR raised; awaiting Pallavi’s review of the proposed schema and implementation.
+•	After approval, implement required function updates and coordinate downstream changes and testing with the GenAI team.
+•	Blocker: Pending review and confirmation from Pallavi.
+3. Hitesh – Need to followup
+•	Pulumi Script: Srishti to follow up on progress and request PR submission within 1 day.
+4. Karthik – Need to followup
+•	Issue #261 – Database Folder Structure: Proposal prepared and documented in GitHub.
+•	Pending confirmation of GitHub organization access, file submission, and Pallavi’s review.
+•	Srishti to confirm the status and ensure the GitHub issue is updated.
+5. Srishti
+•	Create a team poll and compare responses with timesheets to identify active members and resource gaps.
+•	Follow up with Hitesh and Karthik on pending deliverables.
+•	Coordinate a review call with Pallavi and Mohit to discuss pending approvals, Ashirwad’s queries, issue closures, priorities, and ETAs.
+•	Review open GitHub issues and clarify which completed issues can be closed.
+•	Discuss team housekeeping and potential additional resources with Mohit and Pallavi during the next PM meeting.
+
+
+------------------------------------------------------------------------------------------------------------------------------------------
 Date: October 10, 2026
 Team: Database
 Members Attended: Srishti, Mohit, Suhas, Nujitha
@@ -39,10 +86,6 @@ Hitesh
 Karthik 
 •	Last week: Regional GitHub folder structure is still pending; only Virginia DDL/DML scripts are currently in Git
 •	Coming week: Complete the folder structure and add DDL/DML scripts for all 3 regions. Nujitha to support Karthik if needed. Deadline: EOD today
-
-
-
-
 
 
 ----------------------------------------------------------------------------------------------------------------
