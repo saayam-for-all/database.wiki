@@ -13,6 +13,37 @@ The minutes of each meeting will be documented and uploaded to the respective re
 Date & Time: Saturday (Weekly) - 10:00 AM PST - Pacific Time (USA)
 <details>
 
+----------------------------------------------------------------------------------------------------------------------------
+Date: November 14, 2026
+Project Status: Saayam for All
+Current Team Updates & Assignments
+•	Sai Manvija Cherukuri – Health Categories Database Updates
+o	Assigned to add two required fields and prepare the related insert script for the health categories.
+o	Review the database schema and health category documentation on the database wiki. Mohith sent the Virginia database credentials by email.
+o	Share the script with Pallavi for review and approval before making changes directly in the database.
+o	Confirm whether the fields belong in List Item Metadata or Request Item Metadata, and verify the correct IDs and order.
+o	Deadline: Wednesday, as the frontend and backend teams need the updates.
+•	Mohith – Issue #29 (Healthcare and Well-Being)
+o	Completed initial metadata corrections in the Virginia development database, updated three dropdown values, and marked the prescription type field inactive.
+o	The BA team is verifying the changes. Confirm whether any additional metadata updates are needed for integration.
+o	Share the change documentation and scripts with Pallavi and the team. Pallavi will review the script and coordinate any required updates for Ireland and Stockholm.
+•	Karthik / CI/CD Folder Structure
+o	The folder structure PR has been raised but is awaiting Pallavi’s review and merge.
+o	Mohith can begin the CI/CD pipeline work from the existing PR; he does not need to wait for it to be merged.
+o	Pallavi will review the folder structure and related PRs.
+•	Suhas – Database Updates
+o	Suhas is working with the data engineering team on S3 cleanup and insert, delete, and update functions.
+o	Pallavi will follow up with him regarding the pending notification attributes and current database work.
+•	Shared Issue Tracker
+o	Shristi is maintaining an Excel tracker for active issues and updates.
+o	Make the tracker available in a common location so the team can view it.
+Action Items:
+•	Sai: Prepare the health categories insert script and send it to Pallavi for review by Wednesday.
+•	Mohith: Share the Issue #29 documentation and scripts with Pallavi and the team.
+•	Pallavi: Review the submitted scripts and PRs; coordinate database updates across Virginia, Ireland, and Stockholm as needed.
+•	Pallavi: Follow up with Suhas about his current database work.
+•	Priya / Shristi: Make the issue tracker viewable by the team in a shared location.
+
 -----------------------------------------------------------------------------------------------------------------------------------------
 
 Date: October 31, 2026
