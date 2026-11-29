@@ -3,53 +3,65 @@
 **Purpose:**   
 This document serves as a structured record of our weekly meetings, capturing key discussions, attendees, decisions, and action items. By maintaining a clear and organized log, we ensure transparency, accountability, and continuity across our team’s activities.
 
-**Scope & Accessibility:** 
+**Scope & Accessibility:**   
 The minutes of each meeting will be documented and uploaded to the respective repository’s Wiki tab for easy reference. This documentation is publicly visible to maintain openness and facilitate collaboration.
 
+**Meeting Schedule:**   
+Saturday(Weekly) - 8:00 AM PST - Pacific Time (USA)
+
 ---
-
-**Guidelines for Documentation:**
-
-Date & Time: Saturday (Weekly) - 10:00 AM PST - Pacific Time (USA)
 <details>
+<summary>Meeting - 11/14/2026</summary>
 
-----------------------------------------------------------------------------------------------------------------------------
-Date: November 14, 2026
-Project Status: Saayam for All
-Current Team Updates & Assignments
+### Date: 
+November 14, 2026
+
+### Current Team Updates & Assignments:
 •	Sai Manvija Cherukuri – Health Categories Database Updates
 o	Assigned to add two required fields and prepare the related insert script for the health categories.
 o	Review the database schema and health category documentation on the database wiki. Mohith sent the Virginia database credentials by email.
 o	Share the script with Pallavi for review and approval before making changes directly in the database.
 o	Confirm whether the fields belong in List Item Metadata or Request Item Metadata, and verify the correct IDs and order.
 o	Deadline: Wednesday, as the frontend and backend teams need the updates.
+
 •	Mohith – Issue #29 (Healthcare and Well-Being)
 o	Completed initial metadata corrections in the Virginia development database, updated three dropdown values, and marked the prescription type field inactive.
 o	The BA team is verifying the changes. Confirm whether any additional metadata updates are needed for integration.
 o	Share the change documentation and scripts with Pallavi and the team. Pallavi will review the script and coordinate any required updates for Ireland and Stockholm.
-•	Karthik / CI/CD Folder Structure
+
+•	Karthik - CI/CD Folder Structure 
 o	The folder structure PR has been raised but is awaiting Pallavi’s review and merge.
 o	Mohith can begin the CI/CD pipeline work from the existing PR; he does not need to wait for it to be merged.
 o	Pallavi will review the folder structure and related PRs.
+
 •	Suhas – Database Updates
 o	Suhas is working with the data engineering team on S3 cleanup and insert, delete, and update functions.
 o	Pallavi will follow up with him regarding the pending notification attributes and current database work.
-•	Shared Issue Tracker
+
+•	Shared Issue Tracker - 
 o	Shristi is maintaining an Excel tracker for active issues and updates.
 o	Make the tracker available in a common location so the team can view it.
-Action Items:
+
+### Action Items:
 •	Sai: Prepare the health categories insert script and send it to Pallavi for review by Wednesday.
 •	Mohith: Share the Issue #29 documentation and scripts with Pallavi and the team.
 •	Pallavi: Review the submitted scripts and PRs; coordinate database updates across Virginia, Ireland, and Stockholm as needed.
 •	Pallavi: Follow up with Suhas about his current database work.
 •	Priya / Shristi: Make the issue tracker viewable by the team in a shared location.
 
------------------------------------------------------------------------------------------------------------------------------------------
+</details>
 
-Date: October 31, 2026
-Attendees: Mohit, Suhas, Priya, Srishti, Pallavi
+---
+<details>
+<summary>Meeting - 10/31/2026</summary>
 
-Current Team Updates & Assignments
+### Date: 
+October 31, 2026
+
+### Attendees: 
+Mohit, Suhas, Priya, Srishti, Pallavi
+
+### Current Team Updates & Assignments:
  * Mohith (Task #260 - CI/CD)
    * Working with the ashirwad-suggestion document.
    * @Ashirwad Srivastava Saayam Rdbms - Once the folder structure is merged by karthik by monday, this can be to proceed with the folder-structured CI/CD approach (where the main branch merges into respective instances).
@@ -61,14 +73,20 @@ Current Team Updates & Assignments
  * Suhas (Search Implementation)
    * Action item: Document and outline the key differences across the various instances.
 
-Upcoming Tasks (Next Weekend)
+### Upcoming Tasks (Next Weekend):
  * Task: Create a script for each instance by executing sequence sort (seq sort).
  * Task (Assigned to @Nujitha Madala Saayam Database Team): Create an insert script for all static tables by executing sequence sort (seq sort).
+</details>
 
------------------------------------------------------------------------------------------------------------------------------------------
+---
+<details>
+<summary>Meeting - 10/24/2026</summary>
 
-Date: October 24, 2026
-Attendees: Mohit, Suhas, Rahul, Srishti
+### Date: 
+October 24, 2026
+
+### Attendees: 
+Mohit, Suhas, Rahul, Srishti
 
 1. Mohit
 •	Issue #260 – CI/CD Cost and Risk Analysis: Documentation completed and shared with Ashirwad.
@@ -91,11 +109,17 @@ Attendees: Mohit, Suhas, Rahul, Srishti
 •	Review open GitHub issues and clarify which completed issues can be closed.
 •	Discuss team housekeeping and potential additional resources with Mohit and Pallavi during the next PM meeting.
 
+</details>
 
-------------------------------------------------------------------------------------------------------------------------------------------
-Date: October 10, 2026
-Team: Database
-Members Attended: Srishti, Mohit, Suhas, Nujitha
+---
+<details>
+<summary>Meeting - 10/10/2026</summary>
+
+### Date: 
+October 10, 2026
+
+### Members Attended: 
+Srishti, Mohit, Suhas, Nujitha
 
 Mohit 
 •	Last week: Completed and shared the CI/CD PoC documentation with Ashirwad; sign-off for Phase 1 is complete
@@ -118,10 +142,17 @@ Karthik
 •	Last week: Regional GitHub folder structure is still pending; only Virginia DDL/DML scripts are currently in Git
 •	Coming week: Complete the folder structure and add DDL/DML scripts for all 3 regions. Nujitha to support Karthik if needed. Deadline: EOD today
 
+</details>
 
-----------------------------------------------------------------------------------------------------------------
-Date: September 20, 2026
-Members Attended: Pallavi, Srishti, Rahul, Suhas, Karthik
+---
+<details>
+<summary>Meeting - 09/20/2026</summary>
+
+### Date:
+September 20, 2026
+
+### Members Attended: 
+Pallavi, Srishti, Rahul, Suhas, Karthik
 
 •	Rahul & Suhas – Search Functionality
 o	Continue work on the search functionality previously handled by Arup, GenAi issue(MVP P1) #190
@@ -153,12 +184,44 @@ o	Srishti will coordinate with the DevOps PM to identify the appropriate owner f
 o	Database credentials will be shared with active Database team members only when required.
 o	Srishti need to maintain a list of members who have been provided credentials & take confirmation from Pallavi before providing the credentials for safety.
 
-Priorities
+### Priorities:
 1.	Ireland, Virginia & Stockholm recheck – Tuesday morning
 2.	Search functionality review/sign-off – Wednesday EOD
 3.	Pulumi review/sign-off – Wednesday
 4.	CI/CD proposal review/sign-off – Thursday EOD
 5.	AWS Services coordination
+
+</details>
+
+---
+<details>
+<summary>Meeting - xx/xx/2026</summary>
+
+Content here
+
+</details>
+
+---
+<details>
+<summary>Meeting - xx/xx/2026</summary>
+
+Content here
+
+</details>
+
+---
+<details>
+<summary>Meeting - xx/xx/2026</summary>
+
+Content here
+
+</details>
+
+---
+
+<details>
+------------------------------------------------------------------------------------------------------------------------------------------
+
 
 -----------------------------------------------------------------------------------------------------------------------------------------
 Date: August 29, 2026
