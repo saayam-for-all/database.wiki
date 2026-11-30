@@ -195,37 +195,13 @@ o	Srishti need to maintain a list of members who have been provided credentials 
 
 ---
 <details>
-<summary>Meeting - xx/xx/2026</summary>
+<summary>Meeting - 08/29/2026</summary>
 
-Content here
+### Date: 
+August 29, 2026
 
-</details>
-
----
-<details>
-<summary>Meeting - xx/xx/2026</summary>
-
-Content here
-
-</details>
-
----
-<details>
-<summary>Meeting - xx/xx/2026</summary>
-
-Content here
-
-</details>
-
----
-
-<details>
-------------------------------------------------------------------------------------------------------------------------------------------
-
-
------------------------------------------------------------------------------------------------------------------------------------------
-Date: August 29, 2026
-Members Attended: Pallavi, Srishti, Mohith, Hitesh, Suhas, Pooja
+### Members Attended: 
+Pallavi, Srishti, Mohith, Hitesh, Suhas, Pooja
 
 The Database Team is working across 4 phases. Phase 1 (Sequence Generators & Database Changes) and Phase 2 (Microservices Functionality & Normalization) have been completed, and the team is now proceeding with Phase 3 - Ireland and Stockholm regional database updates. Phase 4 will focus on CI/CD pipelines and search functionality.
 
@@ -243,13 +219,19 @@ o	#257 – Ireland Tables 36–48: Hitesh
 •	Srishti will coordinate with Nujita, Vipsa, and Karthik regarding their task assignments and collaboration with the assigned Phase 3 members.
 •	All members should update their weekly work reports with completed and assigned tasks by EOD tomorrow (Aug 30th). 
 
------------------------------------------------------------------------------------------------------------------------------------
+</details>
 
-Minutes of Meeting
-Saayam for All - Database Team
-Date: 08/08/2026
-Attendees: Pallavi (Lead), Srishti (PM), Mohith, Uday
-Discussion
+---
+<details>
+<summary>Meeting - 08/08/2026</summary>
+
+### Date: 
+08/08/2026
+
+### Attendees: 
+Pallavi (Lead), Srishti (PM), Mohith, Uday
+
+### Discussion:
 •	The primary focus of the meeting was the ongoing database architectural changes, sequence generators, and database script updates required for the MVP.
 •	Pallavi discussed the need to ensure that the CREATE and ALTER scripts are consistent and that any changes made to the database are accurately reflected in the corresponding scripts, repository, and documentation.
 •	The sequence generators were reviewed and confirmed to be functioning. The team was asked to validate the generators against the updated schema changes before the changes are finalized.
@@ -260,15 +242,17 @@ Discussion
 •	Pallavi also highlighted the need for available/new members to complete onboarding and coordinate with her before taking up pending database tasks.
 •	Post-meeting update: Pallavi subsequently completed the planned Virginia database alterations with the new sequence generators and shared the updated scripts. The remaining follow-up includes the Ireland and Stockholm scripts, PRs, and FK rechecks.
 
+</details>
 
+---
+<details>
+<summary>Meeting - 07/15/2026</summary>
 
+### Date: 
+07/15/2026
 
----------------------------------------------------------------------------------------------------------------------------------------------
-Minutes of Meeting
-Saayam for All - Database Team
-
-Date: 07/15/2026
-Attendees: Pallavi (Lead), Srishti (PM), Mohith, Uday, Suhas, Vanshika, Pavan
+### Attendees: 
+Pallavi (Lead), Srishti (PM), Mohith, Uday, Suhas, Vanshika, Pavan
 
 1. Mohith
 •	PR #243 updated with requested changes and test cases. 
@@ -304,11 +288,16 @@ Attendees: Pallavi (Lead), Srishti (PM), Mohith, Uday, Suhas, Vanshika, Pavan
 •	Reminded members to update GitHub issues and mention correct issue numbers in weekly timesheets. 
 •	Scheduled a follow-up review meeting for Sunday, 9:00 AM PST.
 
----------------------------------------------------------------------------
-Project Meeting Notes
-Project: Sequence Generator
-Date: July 1 2026
-Attendees:
+</details>
+
+---
+<details>
+<summary>Meeting - 07/01/2026</summary>
+
+### Date: 
+July 1 2026
+
+### Attendees:
 •	Mohith
 •	Pallavi
 •	Uday
@@ -316,9 +305,11 @@ Attendees:
 •	Vikashini
 •	Suhas
 •	Priya Shah
-Discussion Summary
+
+### Discussion Summary:
 Sequence Generator
 The team discussed the overall approach for the Sequence Generator, with a focus on simplifying the migration process and standardizing implementation across regions.
+
 Suhas
 •	Revised the implementation approach.
 •	Removed the descending approach and half-point logic.
@@ -344,9 +335,11 @@ Vikashini
 •	Working on database cleanup.
 Vishaka
 •	Will provide deliverables to Pallavi by Saturday.
-Open Items
+
+### Open Items:
 No communication with Gauthami for approximately one month. Follow-up may be required.
-Action Items
+
+### Action Items:
 Owner	Action	Due Date	Status
 Mohith	Complete Organization table	07/02/2026	In Progress
 Pallavi	Review HR tables	07/02/2026	Pending
@@ -357,17 +350,25 @@ Vanshika	Continue Stockholm region work	Ongoing	In Progress
 Vikashini	Complete database cleanup	Ongoing	In Progress
 Vishaka	Submit deliverables to Pallavi	Saturday	Pending
 Team	Follow up with Gauthami	TBD	Open
-Key Decisions
+
+### Key Decisions:
 •	No prefixes will be used.
 •	No migration scripts are required for existing users.
 •	One common implementation will be used across all regions.
 •	Sequence numbers will use 12 leading zeros.
 •	Six files require updates before implementation.
 
----------------------------------------------------------------------------
+</details>
 
-Date: 06/24/2026
-Attendees: Pallavi (Lead), Srishti (PM), Mohith, Pavan, Uday, Dhanush, Suhas, Tanvi 
+---
+<details>
+<summary>Meeting - 06/24/2026</summary>
+
+### Date: 
+06/24/2026
+
+### Attendees: 
+Pallavi (Lead), Srishti (PM), Mohith, Pavan, Uday, Dhanush, Suhas, Tanvi 
 
 1. Mohith
 
@@ -429,18 +430,25 @@ Action Item: Complete scripts and validation test cases for Issues #224 and #222
 • Requested to review database documentation updates in the Wiki - https://github.com/saayam-for-all/database/wiki/*-Changes-to-the-Database,-Waiting-for-Microservice
 • Priority: High
 
-Discussion & Action Items
+### Discussion & Action Items:
 • CI/CD documentation expected to be completed before the next meeting.
 • Multiple high-priority items require completion within 24 hours.
 • Pallavi continuing database documentation updates and API-related database changes.
 
---------------------------------------------------------------------------------------------------------------------------------------------
+</details>
 
-Date: June 19, 2026
-Team: Database Sector
+---
+<details>
+<summary>Meeting - 06/19/2026</summary>
+
+### Date: 
+June 19, 2026
+
 Prepared By: Priya Shah, Project Manager
-Executive Summary
+
+### Executive Summary:
 The team reviewed progress on active issues, ongoing development work, cleanup scripts, and documentation efforts. Key focus areas included Issue 210, Issues 222 and 224, cleanup script development, AWS Wiki documentation, and attribute testing activities. Several items remain pending review or follow-up actions.
+
 Mohith
 • Working on Error 227 with Vishaka.
 • Responsible for HR Table updates and maintenance.
@@ -468,7 +476,8 @@ Suhas
 Vikashni
 • Working on cleanup-related tasks.
 • Managing user table activities and additional PM assignments.
-Action Items
+
+### Action Items:
 1. Pallavi to review Issue 210 file.
 2. Rajmi to attach Issue 210 file.
 3. Pallavi to provide productivity credentials.
@@ -476,10 +485,17 @@ Action Items
 5. Team to respond to Uday's ticket questions.
 6. Suhas to complete attribute testing.
 
-------------------------------------------------------------------------------------------------------------------------------------------------
+</details>
 
-Date: 06/10/2026
-Attendees: Tanvi (Lead), Srishti (PM), Vikashini, Uday, Pavan, Mohith, Vishakha, Vanshika, Arup 
+---
+<details>
+<summary>Meeting - 06/10/2026</summary>
+
+### Date:
+06/10/2026
+
+### Attendees: 
+Tanvi (Lead), Srishti (PM), Vikashini, Uday, Pavan, Mohith, Vishakha, Vanshika, Arup 
 
 1. Vikashini
 • Issue #179 – Development completed; unable to create PR due to "26 commits left" issue. Waiting for repository access/permissions. Follow-up with Pallavi pending.
@@ -519,7 +535,7 @@ Attendees: Tanvi (Lead), Srishti (PM), Vikashini, Uday, Pavan, Mohith, Vishakha,
 • Issue #36 / #42 – Follow-up required on AWS User Group creation and Pulumi script integration with RDS instances.
 • Action Item: Check status with Pallavi/DevOps team and continue Pulumi implementation once infrastructure prerequisites are available.
 
-Discussion & Action Items
+### Discussion & Action Items:
 • Srishti to follow up with Suhas regarding pending dynamic cleanup script work.
 • Uday and Vikashini to collaborate on Issue #214.
 • Pavan to expedite access requests through the team communication channel.
@@ -528,10 +544,18 @@ Discussion & Action Items
 • Arup to verify AWS User Group creation status and coordinate Pulumi deployment activities.
 • Srishti to prepare and upload pending MoMs and follow up on contributor activity and timesheet validation.
 
-----------------------------------------------------------------------------------------------------------------------------------------------------
+</details>
 
-Date: 05/27/2026
-Attendees: Pallavi(Lead), Srishti(PM), Mohith, Dhanush, Vishakha, Vikashini, Joshitha, Uday, Pavan, Tanvi, Vanshika
+---
+<details>
+<summary>Meeting - 05/27/2026</summary>
+
+### Date: 
+05/27/2026
+
+### Attendees: 
+Pallavi(Lead), Srishti(PM), Mohith, Dhanush, Vishakha, Vikashini, Joshitha, Uday, Pavan, Tanvi, Vanshika
+
 1. Mohith
 • Issue #218 – HR tables & organization schema updates in progress
 • S3 keys in volunteer table is necessary, need to go for TEXT datatype for this 
@@ -583,6 +607,28 @@ Attendees: Pallavi(Lead), Srishti(PM), Mohith, Dhanush, Vishakha, Vikashini, Jos
 10. Vanshika (text update)
 • Working on one implementation issue
 • Test scripts pending
+
+</details>
+
+---
+
+<details>
+
+----------------------------------
+
+### Template:
+
+---
+<details>
+<summary>Meeting - xx/xx/2026</summary>
+
+Content here
+
+</details>
+
+---
+
+------------------------------------------------------------------------------------------------------------------------------------------------
 
 ------------------------------------------------------------------------------------------------------------------------------------------------------
 
