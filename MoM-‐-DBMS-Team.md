@@ -611,29 +611,14 @@ Pallavi(Lead), Srishti(PM), Mohith, Dhanush, Vishakha, Vikashini, Joshitha, Uday
 </details>
 
 ---
-
 <details>
+<summary>Meeting - 04/22/2026</summary>
 
-----------------------------------
+### Date: 
+04/22/2026
 
-### Template:
-
----
-<details>
-<summary>Meeting - xx/xx/2026</summary>
-
-Content here
-
-</details>
-
----
-
-------------------------------------------------------------------------------------------------------------------------------------------------
-
-------------------------------------------------------------------------------------------------------------------------------------------------------
-
-Date: 04/22/2026
-Attendees: Pallavi(Lead), Srishti(PM), Mohith, Vikashini, Sahil, Shrivatsav, Ritika, Tanvi, Joshitha, Vishakha
+### Attendees: 
+Pallavi(Lead), Srishti(PM), Mohith, Vikashini, Sahil, Shrivatsav, Ritika, Tanvi, Joshitha, Vishakha
 
 1. Overall Tasks in Progress (Pallavi Update)
 •	Stockholm region is set up; need to create PIR data (user & personal data tables)
@@ -692,7 +677,7 @@ Attendees: Pallavi(Lead), Srishti(PM), Mohith, Vikashini, Sahil, Shrivatsav, Rit
 •	Pallavi will assign next issue start working from tomorrow
 •	Next: Work on test cases
 
-Actions Required from Pallavi (Lead)
+### Actions Required from Pallavi (Lead)
 
 •	Share credentials (Ireland & Stockholm) with Joshitha & Tanvi
 •	Assign a few issues to Joshitha & Tanvi and remove yourself from those; they will handle PR reviews
@@ -703,6 +688,28 @@ Actions Required from Pallavi (Lead)
 •	Start member removal process with Srishti (PM)
 •	Review tracker (priorities, ETA) once prepared by Srishti
 •	Attend CI/CD pipeline discussion meeting (Issue #206) tomorrow 4/23/2026 9am PST
+
+</details>
+
+---
+
+<details>
+
+----------------------------------
+
+### Template:
+
+---
+<details>
+<summary>Meeting - xx/xx/2026</summary>
+
+Content here
+
+</details>
+
+---
+
+------------------------------------------------------------------------------------------------------------------------------------------------
 
 --------------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -1291,7 +1298,7 @@ needed.
 Report Gaurav Parmar and Lokesh Jeswani to HR regarding self-assignment and time 
 sheets. Ensure meeting links are updated.
 
----------------------------------------------------------------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------
 Date: 1/12/2025
 Attendees:
 Pallavi, Swayansiddha (Swan), Vikashini, Joshitha, Tanvi, Ashutosh
